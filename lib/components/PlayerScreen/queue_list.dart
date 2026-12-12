@@ -92,6 +92,7 @@ class _QueueListState extends ConsumerState<QueueList> {
 
   QueueItemSource? _source;
   late int _previousTrackCount;
+  late final StreamSubscription<FinampQueueInfo?> _queueUpdates;
 
   bool _performInitialJump = true;
 
@@ -105,7 +106,7 @@ class _QueueListState extends ConsumerState<QueueList> {
   void initState() {
     super.initState();
 
-    _queueService.getQueueStream().listen((queueInfo) {
+    _queueUpdates = _queueService.getQueueStream().listen((queueInfo) {
       _source = queueInfo?.source;
       _previousTrackCount = queueInfo?.previousTracks.length ?? 0;
     });
@@ -127,6 +128,13 @@ class _QueueListState extends ConsumerState<QueueList> {
         FinampSetters.setPreviousTracksExpanded(true);
         break;
     }
+  }
+
+  @override
+  void dispose() {
+    _queueUpdates.cancel();
+    widget.scrollController.removeListener(_updateJumpToTop);
+    super.dispose();
   }
 
   void _updateJumpToTop() {

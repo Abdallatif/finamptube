@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = Finamp
+PRODUCT_NAME = FinampTube
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.unicornsonlsd.finamp
+PRODUCT_BUNDLE_IDENTIFIER = com.abdallatif.finamptube
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2024 com.unicornsonlsd. All rights reserved.

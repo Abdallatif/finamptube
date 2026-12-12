@@ -3,11 +3,11 @@
     "@startupErrorTitle": {
         "description": "The title for the error screen that shows when startup fails."
     },
-    "finamp": "Finamp",
+    "finamp": "FinampTube",
     "@finamp": {
-        "description": "App name, possibly translated"
+        "description": "App name"
     },
-    "startupErrorCallToAction": "Por favor, crea unha incidencia en \"github.com/jmshrv/finamp\" cos rexistros (usa o botón de embaixo) e unha captura de esta páxina, para que poidamos arregla-lo tan cedo como posíbel.",
+    "startupErrorCallToAction": "Para informar dun problema de inicio, garda os rexistros e fai unha captura desta pantalla.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -15,7 +15,8 @@
     "@startupErrorWorkaround": {
         "description": "The subtitle for how to manually recover from a startup error"
     },
-    "about": "Acerca Finamp",
+    "aboutBasedOnFinamp": "Baseado en Finamp.",
+    "about": "Acerca FinampTube",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -23,19 +24,19 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutContributionLink": "Contribúe a Finamp en Github:",
+    "aboutContributionLink": "Contribúe a FinampTube en Github",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "Lee as últimas notas de versión:",
     "@aboutReleaseNotes": {
         "description": "Link to the release notes, shown in the about screen."
     },
-    "aboutTranslations": "Axuda a traducir Finamp ao teu idioma:",
+    "aboutTranslations": "Axuda a traducir FinampTube ao teu idioma:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
-    "aboutThanks": "Grazas por usar Finamp!",
+    "aboutThanks": "Grazas por usar FinampTube!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -45,7 +46,7 @@
         "placeholders": {
             "styledName": {
                 "type": "String",
-                "example": "Finamp"
+                "example": "FinampTube"
             }
         }
     },

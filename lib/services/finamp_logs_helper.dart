@@ -15,6 +15,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 class FinampLogsHelper {
+  static const _logFileName = 'finamptube-logs.txt';
+  static const _rotatedLogFileName = 'finamptube-logs-old.txt';
+
   final List<LogRecord> logs = [];
   IOSink? _logFileWriter;
 
@@ -23,11 +26,20 @@ class FinampLogsHelper {
     final basePath = (Platform.isAndroid || Platform.isIOS)
         ? await getApplicationDocumentsDirectory()
         : await getApplicationSupportDirectory();
-    final logFile = File(path_helper.join(basePath.path, "finamp-logs.txt"));
+    final logFile = File(path_helper.join(basePath.path, _logFileName));
+    final rotatedLogFile = File(path_helper.join(basePath.path, _rotatedLogFileName));
+    _renameLegacyLog(basePath, 'finamp-logs.txt', logFile);
+    _renameLegacyLog(basePath, 'finamp-logs-old.txt', rotatedLogFile);
     if (logFile.existsSync() && logFile.lengthSync() >= 1024 * 1024 * 10) {
-      logFile.renameSync(path_helper.join(basePath.path, "finamp-logs-old.txt"));
+      logFile.renameSync(rotatedLogFile.path);
     }
     _logFileWriter = logFile.openWrite(mode: FileMode.writeOnlyAppend);
+  }
+
+  void _renameLegacyLog(Directory basePath, String oldName, File destination) {
+    if (destination.existsSync()) return;
+    final oldLog = File(path_helper.join(basePath.path, oldName));
+    if (oldLog.existsSync()) oldLog.renameSync(destination.path);
   }
 
   void addLog(LogRecord log) {
@@ -74,8 +86,8 @@ class FinampLogsHelper {
       final basePath = (Platform.isAndroid || Platform.isIOS)
           ? await getApplicationDocumentsDirectory()
           : await getApplicationSupportDirectory();
-      var oldLogs = File(path_helper.join(basePath.path, "finamp-logs-old.txt"));
-      var newLogs = File(path_helper.join(basePath.path, "finamp-logs.txt"));
+      var oldLogs = File(path_helper.join(basePath.path, _rotatedLogFileName));
+      var newLogs = File(path_helper.join(basePath.path, _logFileName));
       if (oldLogs.existsSync()) {
         fullLogsBuffer.write(await oldLogs.readAsString());
       }
@@ -126,7 +138,7 @@ class FinampLogsHelper {
   }
 
   (String, String) _logExportName() {
-    final baseName = "finamp-logs-${DateTime.now().toIso8601String().replaceAll(RegExp(r'[/?<>:*|.\\"]'), "-")}";
+    final baseName = "finamptube-logs-${DateTime.now().toIso8601String().replaceAll(RegExp(r'[/?<>:*|.\\"]'), "-")}";
     return ("$baseName.zip", "$baseName.txt");
   }
 }

@@ -3,14 +3,13 @@ import 'package:finamp/services/datetime_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:get_it/get_it.dart';
 
 import '../../extensions/localizations.dart';
 import '../../models/jellyfin_models.dart';
 import '../../screens/album_screen.dart';
-import '../../services/downloads_service.dart';
+import '../global_snackbar.dart';
 import '../../services/finamp_settings_helper.dart';
-import '../../services/jellyfin_api_helper.dart';
+import '../../services/item_by_id_provider.dart';
 
 final _borderRadius = BorderRadius.circular(4);
 
@@ -117,9 +116,6 @@ class _AlbumChipContent extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final jellyfinApiHelper = GetIt.instance<JellyfinApiHelper>();
-    final isarDownloader = GetIt.instance<DownloadsService>();
-
     final albumName = item.album ?? AppLocalizations.of(context)!.noAlbum;
 
     return Semantics.fromProperties(
@@ -133,30 +129,33 @@ class _AlbumChipContent extends ConsumerWidget {
           borderRadius: _borderRadius,
           onTap: item.albumId != null
               ? () async {
-                  if (FinampSettingsHelper.finampSettings.isOffline) {
-                    var stub = await isarDownloader.getCollectionInfo(id: item.albumId!);
-                    if (stub?.baseItem != null && context.mounted) {
-                      await Navigator.of(context).pushNamed(AlbumScreen.routeName, arguments: stub!.baseItem!);
+                  try {
+                    final album = await ref.read(itemByIdProvider(item.albumId!).future);
+                    if (!context.mounted) return;
+                    if (album == null) {
+                      GlobalSnackbar.message((context) => context.l10n.notAvailableInOfflineMode);
+                      return;
                     }
-                  } else {
-                    var album = await jellyfinApiHelper.getItemById(item.albumId!);
-                    if (context.mounted) {
-                      await Navigator.of(context).pushNamed(AlbumScreen.routeName, arguments: album);
-                    }
+                    await Navigator.of(context).pushNamed(AlbumScreen.routeName, arguments: album);
+                  } catch (error) {
+                    GlobalSnackbar.error(error);
                   }
                 }
               : null,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               spacing: 2.0,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text(
-                  albumName,
-                  overflow: TextOverflow.ellipsis,
-                  softWrap: false,
-                  style: TextStyle(color: color ?? Theme.of(context).textTheme.bodySmall!.color ?? Colors.white),
+                Flexible(
+                  child: Text(
+                    albumName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: color ?? Theme.of(context).textTheme.bodySmall!.color ?? Colors.white),
+                  ),
                 ),
                 if ((includeReleaseDate ?? ref.watch(finampSettingsProvider.showAlbumReleaseDateOnPlayerScreen)) &&
                     ReleaseDateHelper.autoFormat(item) != null)

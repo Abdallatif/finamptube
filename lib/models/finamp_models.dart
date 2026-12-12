@@ -119,7 +119,8 @@ class DefaultSettings {
   // These consts are so that we can easily keep the same default for
   // FinampSettings's constructor and Hive's defaultValue.
   static const isOffline = false;
-  static const themeMode = ThemeMode.system;
+  static const themeMode = ThemeMode.dark;
+  static const homeSongMix = 'forYou';
   static const amoledTheme = false;
   static const Locale? locale = null;
   static const Color? accentColor = null;
@@ -160,15 +161,14 @@ class DefaultSettings {
   static const bufferSizeMegabytes = 50;
   static const tabOrder = [
     ContentType.home,
-    ContentType.albums,
+    ContentType.tracks,
+    ContentType.playlists,
     ContentType.genericArtists,
+    ContentType.genres,
+    ContentType.albums,
     // Hidden by default
     ContentType.albumArtists,
-    // Hidden by default
     ContentType.performingArtists,
-    ContentType.playlists,
-    ContentType.tracks,
-    ContentType.genres,
   ];
   static const showTabs = {
     ContentType.home: true,
@@ -218,7 +218,7 @@ class DefaultSettings {
   static const hasDownloadedPlaylistInfo = false;
   static const transcodingStreamingFormat = FinampTranscodingStreamingFormat.aacFragmentedMp4;
   static const featureChipsConfiguration = FinampFeatureChipsConfiguration(
-    enabled: true,
+    enabled: false,
     features: [
       FinampFeatureChipType.explicit,
       FinampFeatureChipType.additionalPeople,
@@ -231,7 +231,7 @@ class DefaultSettings {
     migrated: true,
   );
   static const showCoversOnAlbumScreen = false;
-  static const allowSplitScreen = true;
+  static const allowSplitScreen = false;
   static const requireWifiForDownloads = true;
   static const onlyShowFullyDownloaded = false;
   static const preferQuickSyncs = true;
@@ -329,7 +329,7 @@ class DefaultSettings {
   static int get gridImageSize => isDesktop ? gridImageSizeDesktop : gridImageSizeMobile;
   static const useAndroidGainEffect = true;
   static const ClientCertificate? clientCertificate = null;
-  static const showQuickActionsBanner = true;
+  static const showQuickActionsBanner = false;
   static const closeToTray = false;
   static const minimizeToTray = false;
   static const startMinimizedToTray = false;
@@ -481,6 +481,7 @@ class FinampSettings {
     this.verboseLogging = DefaultSettings.verboseLogging,
     this.previousTracksPersistenceMode = DefaultSettings.previousTracksPersistenceMode,
     required this.homeScreenConfiguration,
+    this.homeSongMix = DefaultSettings.homeSongMix,
     required this.gridImageSize,
     required this.homeScreenImageSize,
     this.useAndroidGainEffect = DefaultSettings.useAndroidGainEffect,
@@ -1018,6 +1019,9 @@ class FinampSettings {
   /// The maximum size we want a queue to reach.  We will not hard-enforce this, but individual items will be trimmed
   /// when adding to queue and we will cancel auto-restore for queues over this size.
   int? playerQueueLimit;
+
+  @HiveField(167, defaultValue: DefaultSettings.homeSongMix)
+  String homeSongMix;
 
   static Future<FinampSettings> create() async {
     final downloadLocation = await DownloadLocation.create(

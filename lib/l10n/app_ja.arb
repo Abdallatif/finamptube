@@ -193,7 +193,7 @@
     "name": "曲名",
     "bufferDuration": "バッファ容量",
     "language": "言語",
-    "finamp": "フィンアンプ",
+    "finamp": "FinampTube",
     "areYouSure": "よろしいですか？",
     "appDirectory": "Appのディレクトリ",
     "shuffleAllTrackCount": "曲がシャッフル化される回数",
@@ -220,7 +220,7 @@
             }
         }
     },
-    "noMusicLibrariesBody": "Finamp は音楽ライブラリを見つけることができませんでした。Jellyfin サーバーに、コンテンツ タイプが「音楽」に設定されているライブラリが少なくとも 1 つ含まれていることを確認してください。",
+    "noMusicLibrariesBody": "FinampTube は音楽ライブラリを見つけることができませんでした。Jellyfin サーバーに、コンテンツ タイプが「音楽」に設定されているライブラリが少なくとも 1 つ含まれていることを確認してください。",
     "showUncensoredLogMessage": "このログはあなたのログイン情報を含みます。表示しますか？",
     "applicationLegalese": "Mozilla Public License 2.0 のもとでライセンスされています。\nソースコードは {sourceCodeLink} で入手できます。",
     "customLocationsBuggy": "カスタムの場所は、非常にバグが多くなるかも知れないので 、ほとんどの場合お勧めません。ＯＳ制限 ので 、「Music」ディレクトリの仲に場所は、ジャケット画像をセーブのが止めされる。",
@@ -271,7 +271,8 @@
     "@confirmDownloadStarted": {
         "description": "A confirmation message that is shown after successfully adding an item to the download queue, before it starts being processed and enqueued for download"
     },
-    "about": "「フィンアンプ」について",
+    "aboutBasedOnFinamp": "Finamp をベースにしています。",
+    "about": "「FinampTube」について",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -279,9 +280,9 @@
     "@finampTagline": {
         "description": "Tagline / short description for the app"
     },
-    "aboutContributionLink": "GitHub で「フィンアンプ」に貢献する:",
+    "aboutContributionLink": "GitHub で「FinampTube」に貢献する",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "最新のリリースノートを読む：",
     "@aboutReleaseNotes": {
@@ -291,11 +292,11 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutTranslations": "「フィンアンプ」をあなたの言語に翻訳する：",
+    "aboutTranslations": "「FinampTube」をあなたの言語に翻訳する：",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
-    "aboutThanks": "「フィンアンプ」をご利用いただきありがとうございます！",
+    "aboutThanks": "「FinampTube」をご利用いただきありがとうございます！",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -444,7 +445,7 @@
         "placeholders": {
             "styledName": {
                 "type": "String",
-                "example": "Finamp"
+                "example": "FinampTube"
             }
         }
     },
@@ -452,7 +453,7 @@
     "@apply": {
         "description": "Used for a button in the playback speed menu"
     },
-    "startupErrorCallToAction": "下のボタンからログとこのページのスクリーンショットを添えて「github.com/jmshrv/finamp」にIssueを作成してください。できるだけ早く修正できるよう対応します。",
+    "startupErrorCallToAction": "起動時の問題を報告する場合は、ログを保存して、このページのスクリーンショットを撮ってください。",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -534,7 +535,7 @@
     "@startupErrorWorkaround": {
         "description": "The subtitle for how to manually recover from a startup error"
     },
-    "playbackSpeedControlSettingDescription": "自動:\n「フィンアンプ」は、再生中のトラックがポッドキャストかオーディオブック（の一部）かを識別しようとします。トラックの長さが {trackDuration} 分を超える場合、トラックのアルバムの長さが {albumDuration} 時間を超える場合、またはトラックに以下のジャンル（{genreList}）の少なくとも 1 つが割り当てられている場合、ポッドキャストまたはオーディオブックとみなされます。\n再生速度コントロールは、プレーヤー画面のメニューに表示されます。\n\n表示:\n再生速度コントロールは、プレーヤー画面のメニューに常に表示されます。\n\n非表示:\nプレーヤー画面のメニューの再生速度コントロールは常に非表示です。",
+    "playbackSpeedControlSettingDescription": "自動:\n「FinampTube」は、再生中のトラックがポッドキャストかオーディオブック（の一部）かを識別しようとします。トラックの長さが {trackDuration} 分を超える場合、トラックのアルバムの長さが {albumDuration} 時間を超える場合、またはトラックに以下のジャンル（{genreList}）の少なくとも 1 つが割り当てられている場合、ポッドキャストまたはオーディオブックとみなされます。\n再生速度コントロールは、プレーヤー画面のメニューに表示されます。\n\n表示:\n再生速度コントロールは、プレーヤー画面のメニューに常に表示されます。\n\n非表示:\nプレーヤー画面のメニューの再生速度コントロールは常に非表示です。",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -943,7 +944,7 @@
     "@reportQueueToServer": {
         "description": "Label for the setting that toggles reporting of the current queue to the Jellyfin server"
     },
-    "reportQueueToServerSubtitle": "有効にすると、「フィンアンプ」は現在のキューをサーバーに送信します。これにより、リモート操作が向上し、サーバー側でキューを復元できるようになります。「再生先」機能が有効な場合は常に有効になります。",
+    "reportQueueToServerSubtitle": "有効にすると、「FinampTube」は現在のキューをサーバーに送信します。これにより、リモート操作が向上し、サーバー側でキューを復元できるようになります。「再生先」機能が有効な場合は常に有効になります。",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -971,7 +972,7 @@
     "@enablePlayonTitle": {
         "description": "Label for the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
-    "enablePlayonSubtitle": "Jellyfin の「遠端再生」機能（他のクライアントから「フィンアンプ」をリモート操作）を有効にします。リバースプロキシやサーバーが WebSocket に対応していない場合は無効にしてください。",
+    "enablePlayonSubtitle": "Jellyfin の「遠端再生」機能（他のクライアントから「FinampTube」をリモート操作）を有効にします。リバースプロキシやサーバーが WebSocket に対応していない場合は無効にしてください。",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -1007,35 +1008,35 @@
     "favoriteTracks": "お気に入りの曲",
     "favoriteAlbums": "お気に入りのアルバム",
     "favoriteArtists": "お気に入りのアーティスト",
-    "discordRPCIconLight": "フィンアンプ - ホワイト",
+    "discordRPCIconLight": "FinampTube - ホワイト",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a White Background"
     },
-    "discordRPCIconTransparent": "フィンアンプ - 透明",
+    "discordRPCIconTransparent": "FinampTube - 透明",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "ホワイトフィンアンプ - 透明",
+    "discordRPCIconWhiteTransparent": "ホワイトFinampTube - 透明",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white FinampTube logo with a Transparent Background"
     },
-    "discordRPCIconBlack": "フィンアンプ - ブラック",
+    "discordRPCIconBlack": "FinampTube - ブラック",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Black Background"
     },
-    "discordRPCIconDark": "フィンアンプ - ダーク",
+    "discordRPCIconDark": "FinampTube - ダーク",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with the Dark-Theme Background"
     },
-    "autoReloadQueueSubtitle": "ソースが変更されたとき（例：オフラインモードを有効化／サーバーアドレスを切り替えたとき）に、キューを自動で再読み込みします。無効にすると、代わりにフィンアンプが確認を求めます。",
+    "autoReloadQueueSubtitle": "ソースが変更されたとき（例：オフラインモードを有効化／サーバーアドレスを切り替えたとき）に、キューを自動で再読み込みします。無効にすると、代わりにFinampTubeが確認を求めます。",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "serverSharingMenuConfirmationDialogText": "オフラインモード中にもかかわらず、サーバー共有を有効にしてもよろしいですか？ 有効にすると、フィンアンプがローカルネットワーク経由でデータを送信します。",
+    "serverSharingMenuConfirmationDialogText": "オフラインモード中にもかかわらず、サーバー共有を有効にしてもよろしいですか？ 有効にすると、FinampTubeがローカルネットワーク経由でデータを送信します。",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
-    "serverSharingMenuDetails": "これは、ローカルネットワーク上の他のクライアントからのサーバー探索リクエストを受信し、それに対して設定済みの Jellyfin サーバーのアドレスで応答することで動作します。\nローカルアドレスとパブリックアドレスの両方が設定されている場合、フィンアンプはリクエスト元のクライアントに両方を提供します。",
+    "serverSharingMenuDetails": "これは、ローカルネットワーク上の他のクライアントからのサーバー探索リクエストを受信し、それに対して設定済みの Jellyfin サーバーのアドレスで応答することで動作します。\nローカルアドレスとパブリックアドレスの両方が設定されている場合、FinampTubeはリクエスト元のクライアントに両方を提供します。",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -1059,7 +1060,7 @@
     "@quickConnectAuthorizationMenuStateTitleSuccess": {
         "description": "Title for the quick connect authorization menu state info (above the input field) when the authorization was successful"
     },
-    "quickConnectAuthorizationMenuDescription": "クイックコネクトを使って他の Jellyfin クライアントにサインインするには、上の欄に6桁のコードを入力または貼り付けてください。入力後、そのクライアントのサインインが承認され、Finamp で使用しているのと同じアカウントでログインされます。",
+    "quickConnectAuthorizationMenuDescription": "クイックコネクトを使って他の Jellyfin クライアントにサインインするには、上の欄に6桁のコードを入力または貼り付けてください。入力後、そのクライアントのサインインが承認され、FinampTube で使用しているのと同じアカウントでログインされます。",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -1250,11 +1251,11 @@
     },
     "useMonochromeIcon": "モノクロのロゴを使用する",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "これはアプリ内のアイコンにのみ影響し、ランチャーのアイコンには影響しません。",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "defaultWord": "デフォルト",
     "useDefaultButton": "デフォルトのアクセントカラーにリセット",
@@ -2742,7 +2743,7 @@
     "@autoplayRestoredQueueSubtitle": {
         "description": "Subtitle for the setting that controls if restored queues automatically play."
     },
-    "missingBlurhashWarning": "警告: Jellyfin サーバーの構成が間違っているようで、ブラーハッシュを計算していません。 これにより、Finamp によるイメージのダウンロードの重複が防止されます。 サーバーを修正し、ダウンロード修復を実行してください。",
+    "missingBlurhashWarning": "警告: Jellyfin サーバーの構成が間違っているようで、ブラーハッシュを計算していません。 これにより、FinampTube によるイメージのダウンロードの重複が防止されます。 サーバーを修正し、ダウンロード修復を実行してください。",
     "@missingBlurhashWarning": {
         "description": "A warning message displayed on the downloads screen if the jellyfin server is missing blurhashes."
     },

@@ -8,6 +8,7 @@ import 'package:chopper/chopper.dart';
 import 'package:collection/collection.dart';
 import 'package:finamp/components/global_snackbar.dart';
 import 'package:finamp/services/downloads_service.dart';
+import 'package:finamp/utils/app_identity.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:get_it/get_it.dart';
 import 'package:isar/isar.dart';
@@ -1567,6 +1568,12 @@ class DownloadsSyncService {
   /// [_downloadImage] for human readable download locations.
   String? _filesystemSafe(String? unsafe) => unsafe?.replaceAll(RegExp(r'[/?<>:*|.\\"]'), "_");
 
+  String _getHumanReadableDownloadSubdirectory(DownloadLocation location, String subDirectory) {
+    final folderName = path_helper.basename(location.currentPath).toLowerCase();
+    if (folderName == appDisplayName.toLowerCase() || folderName == 'finamp') return subDirectory;
+    return path_helper.join(appDisplayName, subDirectory);
+  }
+
   /// Builds the subdirectory ($1) and base filename ($2) for tracks
   /// Used by [_downloadTrack] for a consistent directory structure.
   (String, String) _getTrackDownloadPath(DownloadItem downloadItem) {
@@ -1587,9 +1594,7 @@ class DownloadsSyncService {
       //   pathSegments.add(_filesystemSafe("Disc ${item.parentIndexNumber}"));
       // }
       subDirectory = path_helper.joinAll(pathSegments.nonNulls);
-      if (path_helper.split(downloadLocation.currentPath).lastOrNull?.toLowerCase() != "finamp") {
-        subDirectory = path_helper.join("Finamp", subDirectory);
-      }
+      subDirectory = _getHumanReadableDownloadSubdirectory(downloadLocation, subDirectory);
     } else {
       fileName = item.id.raw;
       subDirectory = finampBaseDownloadDirectory;
@@ -1683,9 +1688,7 @@ class DownloadsSyncService {
     String subDirectory = finampBaseImagesDirectory;
 
     if (downloadLocation.useHumanReadableNames) {
-      if (path_helper.split(downloadLocation.currentPath).lastOrNull?.toLowerCase() != "finamp") {
-        subDirectory = path_helper.join("Finamp", subDirectory);
-      }
+      subDirectory = _getHumanReadableDownloadSubdirectory(downloadLocation, subDirectory);
     }
     if (downloadLocation.baseDirectory.baseDirectory == BaseDirectory.root) {
       subDirectory = path_helper.join(downloadLocation.currentPath, subDirectory);

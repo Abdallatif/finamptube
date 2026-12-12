@@ -1,0 +1,14 @@
+FinampTube is an independent, open source music player for your Jellyfin library. Sign in to your server and start with a song.
+
+Browse artwork and artist portraits in a dark Home feed. Choose For you, Most Played, From playlists or Random, then refresh for another mix.
+
+Search by song or artist in Arabic, English or Arabizi. Try “7abibi” to find “حبيبي”. Search also works with your downloaded music offline.
+
+Follow timed lyrics over animated artwork or open the full lyrics view. Explore the artist and album, or find songs that share an artist, genre or playlist.
+
+Play a song without losing your queue. Tap Play next to line it up and drag tracks into the order you want.
+
+FinampTube builds on Finamp and keeps offline downloads, gapless playback, ReplayGain and transcoding. You need your own Jellyfin server and music library. The app includes no music and does not stream from YouTube.
+
+Source code and build instructions
+https://github.com/Abdallatif/finamptube

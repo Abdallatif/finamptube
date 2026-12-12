@@ -24,15 +24,14 @@ _RpcStatus _status = _RpcStatus.stopped;
 _RpcStatus _targetStatus = _RpcStatus.stopped;
 
 class DiscordRpc {
-  static void initialize() {
-    if (!(Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
-      _rpcLogger.warning("Discord RPC is only supported on Desktop platforms, skipping initialization.");
-      return;
-    }
+  static const _applicationId = String.fromEnvironment('DISCORD_APPLICATION_ID');
+  static bool get isSupported =>
+      _applicationId.isNotEmpty && (Platform.isWindows || Platform.isLinux || Platform.isMacOS);
 
+  static void initialize() {
+    if (!isSupported) return;
     var settingsListener = FinampSettingsHelper.finampSettingsListener;
-    // Chaphasilor owns the Discord App in case of any issues with that :)
-    FlutterDiscordRPC.initialize("1397542416201945221");
+    FlutterDiscordRPC.initialize(_applicationId);
     settingsListener.addListener(_reEvaluate);
     _reEvaluate();
     _rpcLogger.info("Initialized");
@@ -45,9 +44,7 @@ class DiscordRpc {
   }
 
   static Future<void> start() async {
-    if (!(Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
-      return;
-    }
+    if (!isSupported) return;
     _targetStatus = _RpcStatus.running;
     if (_status == _RpcStatus.stopped) {
       _status = _RpcStatus.transition;
@@ -84,9 +81,7 @@ class DiscordRpc {
   }
 
   static Future<void> stop({bool force = false}) async {
-    if (!(Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
-      return;
-    }
+    if (!isSupported) return;
     _targetStatus = _RpcStatus.stopped;
     if (_status == _RpcStatus.running || force) {
       _rpcLogger.info("Stopping RPC");
@@ -113,9 +108,7 @@ class DiscordRpc {
   }
 
   static Future<void> updateRPC() async {
-    if (!(Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
-      return;
-    }
+    if (!isSupported) return;
     if (!FlutterDiscordRPC.instance.isConnected) return;
     RPCActivity? currentState;
     try {

@@ -6,30 +6,9 @@
 #include "flutter_window.h"
 #include "utils.h"
 
-bool SendAppLinkToInstance(const std::wstring& title) {
-  // Find our exact window
-  HWND hwnd = nullptr;
-  struct EnumData {
-    std::wstring needle;
-    HWND found = nullptr;
-  } data{title, nullptr};
-
-  EnumWindows([](HWND w, LPARAM lp) -> BOOL {
-    auto* d = reinterpret_cast<EnumData*>(lp);
-    // Match hidden windows too so a second launch restores Finamp from the system tray.
-    wchar_t cls[256];
-    if (!GetClassName(w, cls, 256)) return TRUE;
-    if (wcscmp(cls, L"FLUTTER_RUNNER_WIN32_WINDOW") != 0) return TRUE;
-    wchar_t buf[512];
-    if (!GetWindowText(w, buf, 512)) return TRUE;
-    if (std::wstring(buf).find(d->needle) != std::wstring::npos) {
-      d->found = w;
-      return FALSE; // stop enumeration
-    }
-    return TRUE; // continue
-  }, reinterpret_cast<LPARAM>(&data));
-
-  hwnd = data.found;
+bool SendAppLinkToInstance() {
+  // This also finds the window when FinampTube is hidden in the system tray.
+  HWND hwnd = FindWindowW(Win32Window::kWindowClassName, nullptr);
 
   if (hwnd) {
     // Dispatch new link to current window
@@ -66,7 +45,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
                       _In_ wchar_t *command_line, _In_ int show_command) {
 
   // You may ignore the result if you need to create another window.
-  if (SendAppLinkToInstance(L"Finamp")) {
+  if (SendAppLinkToInstance()) {
     return EXIT_SUCCESS;
   }
                         
@@ -90,7 +69,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(300, 300);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"Finamp", origin, size)) {
+  if (!window.Create(L"FinampTube", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

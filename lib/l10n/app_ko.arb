@@ -30,7 +30,7 @@
     "music": "음악",
     "clear": "삭제(비우기)",
     "shuffleAll": "임의 재생(모두)",
-    "finamp": "핀앰프(Finamp)",
+    "finamp": "FinampTube",
     "sortOrder": "순서",
     "sortBy": "정렬 기준",
     "budget": "예산",
@@ -182,7 +182,7 @@
     "@noMusicLibrariesTitle": {
         "description": "Title for message that shows on the views screen when no music libraries could be found."
     },
-    "noMusicLibrariesBody": "핀앰프 Finamp가 음악 라이브러리를 찾을 수 없습니다. 귀하의 젤리핀 Jellyfin 서버에 콘텐츠 유형이 \"음악\"으로 설정된 라이브러리가 하나 이상 있는지 확인하세요.",
+    "noMusicLibrariesBody": "FinampTube가 음악 라이브러리를 찾을 수 없습니다. 귀하의 젤리핀 Jellyfin 서버에 콘텐츠 유형이 \"음악\"으로 설정된 라이브러리가 하나 이상 있는지 확인하세요.",
     "startMixNoTracksArtist": "믹스를 시작하기 전에 '아티스트'를 길게 탭하여 아티스트를 믹스 빌더에 추가하거나 빼세요",
     "@startMixNoTracksArtist": {
         "description": "Snackbar message that shows when the user presses the instant mix button with no artists selected"
@@ -230,7 +230,8 @@
         "description": "Popup menu item title for inserting an item into the play queue after the currently-playing item."
     },
     "confirm": "확인",
-    "about": "Finamp(핀앰프) 소개",
+    "aboutBasedOnFinamp": "Finamp를 기반으로 합니다.",
+    "about": "FinampTube 소개",
     "changeLanguage": "언어 변경",
     "@changeLanguage": {
         "description": "Label for button shown during the login process that allows the user to change the app language"
@@ -251,7 +252,7 @@
     "@maxConcurrentDownloads": {
         "description": "Title of setting controlling max concurrent downloads."
     },
-    "aboutThanks": "핀앰프 Finamp와 함께 해주셔서 고맙습니다!",
+    "aboutThanks": "FinampTube와 함께 해주셔서 고맙습니다!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -263,21 +264,21 @@
     "@finampTagline": {
         "description": "Tagline / short description for the app"
     },
-    "aboutContributionLink": "Github의 핀앰프 Finamp에 기여하기:",
+    "aboutContributionLink": "Github의 FinampTube에 기여하기",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "최신 릴리즈 노트 읽어보기:",
     "@aboutReleaseNotes": {
         "description": "Link to the release notes, shown in the about screen."
     },
-    "aboutTranslations": "핀앰프 Finamp를 당신의 언어로 번역해주세요:",
+    "aboutTranslations": "FinampTube를 당신의 언어로 번역해주세요:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
     "loginFlowWelcomeHeading": "환영해요, {styledName} 입니다",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to FinampTube'."
     },
     "loginFlowSlogan": "당신의 음악을 원하는 방식으로 들어보세요.",
     "@loginFlowSlogan": {
@@ -543,7 +544,7 @@
     "@hidden": {
         "description": "Used as an option in the playback speed visibility settings"
     },
-    "playbackSpeedControlSettingDescription": "자동:\n핀앰프 Finamp는 재생중인 곡이 팟캐스트나 오디오북인지 식별을 시도합니다. 곡이 {trackDuration} 분보다 길거나, 앨범이 {albumDuration} 시간보다 길거나, 곡에 장르가 {genreList}중 하나라도 지정된 경우,\n‘재생 속도 제어’가 재생 화면 메뉴에 나타납니다.\n\n보이기:\n‘재생 속도 제어’가 항상 재생 화면 메뉴에 나타납니다.\n\n숨기기:\n‘재생 속도 제어’가 항상 재생 화면 메뉴에 나타나지 않습니다.",
+    "playbackSpeedControlSettingDescription": "자동:\nFinampTube는 재생중인 곡이 팟캐스트나 오디오북인지 식별을 시도합니다. 곡이 {trackDuration} 분보다 길거나, 앨범이 {albumDuration} 시간보다 길거나, 곡에 장르가 {genreList}중 하나라도 지정된 경우,\n‘재생 속도 제어’가 재생 화면 메뉴에 나타납니다.\n\n보이기:\n‘재생 속도 제어’가 항상 재생 화면 메뉴에 나타납니다.\n\n숨기기:\n‘재생 속도 제어’가 항상 재생 화면 메뉴에 나타나지 않습니다.",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -681,7 +682,7 @@
     "@autoloadLastQueueOnStartup": {
         "description": "Setting to restore last queue on startup"
     },
-    "reportQueueToServerSubtitle": "활성화시 핀앰프 Finamp는 현재 대기열을 서버로 보냅니다. 이는 원격 제어를 개선하고 및 서버측이 대기열을 복원할 수 있습니다. '플레이 온' 기능이 활성화되면 본 기능도 항상 활성화됩니다.",
+    "reportQueueToServerSubtitle": "활성화시 FinampTube는 현재 대기열을 서버로 보냅니다. 이는 원격 제어를 개선하고 및 서버측이 대기열을 복원할 수 있습니다. '플레이 온' 기능이 활성화되면 본 기능도 항상 활성화됩니다.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1268,7 +1269,7 @@
     },
     "favorites": "즐겨찾기",
     "exportLogs": "로그 저장",
-    "startupErrorCallToAction": "\"github.com/jmshrv/finamp\"에 문제점을 등록해주세요. 로그와 스크린샷을 함께 등록하시면 우리가 최대한 빠르게 조치할 수 있습니다.",
+    "startupErrorCallToAction": "시작 문제를 신고하려면 로그를 저장하고 이 페이지의 스크린샷을 찍으세요.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -1325,7 +1326,7 @@
     "@enablePlayonTitle": {
         "description": "Label for the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
-    "enablePlayonSubtitle": "Jellyfin의 'Play On'기능 (다른 클라이언트에서 Finamp를 원격 제어함)을 활성화합니다. 리버스 프록시나 리버스 서버가 웹소켓을 지원하지 않을 경우 비활성화 하십시오.",
+    "enablePlayonSubtitle": "Jellyfin의 'Play On'기능 (다른 클라이언트에서 FinampTube를 원격 제어함)을 활성화합니다. 리버스 프록시나 리버스 서버가 웹소켓을 지원하지 않을 경우 비활성화 하십시오.",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -1946,11 +1947,11 @@
     "amoledThemeSubtitle": "검정 색상 구성을 순수한 검정 테마로 교체합니다.",
     "useMonochromeIcon": "흑백 로고를 사용합니다",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "이것은 앱 내의 아이콘에만 영향을 줍니다. 런처 아이콘은 바뀌지 않습니다.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "startRadio": "라디오를 시작합니다",
     "@startRadio": {
@@ -2307,7 +2308,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "autoReloadQueueSubtitle": "출처(소스)가 바뀌면 대기열을 자동으로 다시 불러옵니다 (오프라인 모드가 활성화되거나 서버 주소가 바뀐 경우). 설정을 비활성화 하면 Finamp는 확인 메시지를 띄웁니다.",
+    "autoReloadQueueSubtitle": "출처(소스)가 바뀌면 대기열을 자동으로 다시 불러옵니다 (오프라인 모드가 활성화되거나 서버 주소가 바뀐 경우). 설정을 비활성화 하면 FinampTube는 확인 메시지를 띄웁니다.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -2565,7 +2566,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "오프라인 모드에서도 서버 공유 기능을 활성화 하시겠습니까? Finamp가 근거리 네트워크를 통해 데이터를 송신하게 됩니다.",
+    "serverSharingMenuConfirmationDialogText": "오프라인 모드에서도 서버 공유 기능을 활성화 하시겠습니까? FinampTube가 근거리 네트워크를 통해 데이터를 송신하게 됩니다.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -2609,29 +2610,29 @@
     "@discordRPCIconSettingDescription": {
         "description": "Description for the setting that controls which Icon the discord RPC displays as a Fallback in case no public address is detected (it doenst matter what connection is active)."
     },
-    "discordRPCIconDark": "Finamp - 검은 테마",
+    "discordRPCIconDark": "FinampTube - 검은 테마",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with the Dark-Theme Background"
     },
-    "discordRPCIconBlack": "Finamp - 검은 테마",
+    "discordRPCIconBlack": "FinampTube - 검은 테마",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Black Background"
     },
-    "discordRPCIconLight": "Finamp - 하얀 테마",
+    "discordRPCIconLight": "FinampTube - 하얀 테마",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin - 반투명 로고",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - 반투명 로고",
+    "discordRPCIconTransparent": "FinampTube - 반투명 로고",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "Finamp - 흰색 반투명 로고",
+    "discordRPCIconWhiteTransparent": "FinampTube - 흰색 반투명 로고",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white FinampTube logo with a Transparent Background"
     },
     "preferAddingToFavoritesOverPlaylistsTitle": "하트 아이콘을 탭하여 즐겨찾기에 추가",
     "@preferAddingToFavoritesOverPlaylistsTitle": {
@@ -2689,7 +2690,7 @@
     "@quickConnectAuthorizationMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the quick connect authorization menu"
     },
-    "quickConnectAuthorizationMenuDescription": "빠른 연결 기능으로 다른 Jellyfin 클라이언트에 로그인 하려는 경우 상단 입력란에 6자리 숫자 코드를 입력하세요. 이렇게 하면 다른 클라이언트의 로그인 요청이 승인되고 Finamp에서 사용중인 계정으로 로그인 합니다.",
+    "quickConnectAuthorizationMenuDescription": "빠른 연결 기능으로 다른 Jellyfin 클라이언트에 로그인 하려는 경우 상단 입력란에 6자리 숫자 코드를 입력하세요. 이렇게 하면 다른 클라이언트의 로그인 요청이 승인되고 FinampTube에서 사용중인 계정으로 로그인 합니다.",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -3110,7 +3111,7 @@
         "placeholders": {
             "path": {
                 "type": "String",
-                "example": "/storage/emulated/0/Android/data/com.unicornsonlsd.finamp/files"
+                "example": "/storage/emulated/0/Android/data/com.abdallatif.finamptube/files"
             }
         }
     },
@@ -3134,7 +3135,7 @@
     "@downloadDialogTranscodedIntoSemanticLabel": {
         "description": "Screen reader label for the arrow icon in the download dialog's transcode summary. It sits between the original value and the transcoded value, e.g. 'FLAC, transcoded into, OPUS'."
     },
-    "missingBlurhashWarning": "경고: Jellyfin 서버 설정 오류로 미리보기 이미지 데이터가 누락되었습니다.  이로인해 Finamp가 이미지 다운로드의 중복 제거를 할 수 없습니다.  서버 설정을 수정하고 다운로드 복구를실행하세요.",
+    "missingBlurhashWarning": "경고: Jellyfin 서버 설정 오류로 미리보기 이미지 데이터가 누락되었습니다.  이로인해 FinampTube가 이미지 다운로드의 중복 제거를 할 수 없습니다.  서버 설정을 수정하고 다운로드 복구를실행하세요.",
     "@missingBlurhashWarning": {
         "description": "A warning message displayed on the downloads screen if the jellyfin server is missing blurhashes."
     },
@@ -3264,7 +3265,7 @@
     "@nothingFoundToPlay": {
         "description": "Message if play random item fails"
     },
-    "serverSharingMenuDetails": "이것은 근거리 네트워크에 위치한 다른 클라이언트의 서버 검색 요청을 수신 후 Jellyfin 서버의 설정된 주소로 응답을 회신하면서 작동합니다.\n로컬과 공용 네트워크 주소를 모두 설정한 경우 Finamp는 요청 클라이언트에 두 주소를 모두 제공합니다.",
+    "serverSharingMenuDetails": "이것은 근거리 네트워크에 위치한 다른 클라이언트의 서버 검색 요청을 수신 후 Jellyfin 서버의 설정된 주소로 응답을 회신하면서 작동합니다.\n로컬과 공용 네트워크 주소를 모두 설정한 경우 FinampTube는 요청 클라이언트에 두 주소를 모두 제공합니다.",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -3588,17 +3589,17 @@
     },
     "libraryQualifierActive": "활성화됨",
     "@libraryQualifierActive": {
-        "description": "Label shown next to the currently selected library in the Finamp menu/drawer"
+        "description": "Label shown next to the currently selected library in the FinampTube menu/drawer"
     },
     "voiceSearch": "음성 검색",
     "@voiceSearch": {
         "description": "Heading for the page that prompts the user to perform a voice search."
     },
-    "carPlaySiriHint": "\"시리야, Finamp에서 [노래/아티스트/앨범]을 재생해줘\"라고 말해보세요",
+    "carPlaySiriHint": "\"시리야, FinampTube에서 [노래/아티스트/앨범]을 재생해줘\"라고 말해보세요",
     "@carPlaySiriHint": {
         "description": "Hint text for how to use Siri to search in CarPlay."
     },
-    "carPlayLoginPrompt": "휴대폰으로 Finamp 앱을 열어서 Jellyfin 서버에 로그인 하세요.",
+    "carPlayLoginPrompt": "휴대폰으로 FinampTube 앱을 열어서 Jellyfin 서버에 로그인 하세요.",
     "@carPlayLoginPrompt": {
         "description": "Label shown when the user is trying to use CarPlay without being logged in."
     },
@@ -3746,7 +3747,7 @@
     "perTabGridModeScreen": "탭별 보기 유형 설정",
     "perTabAlbumGrid": "앨범을 그리드 유형으로만 표시",
     "quickSettingsScreen": "빠른 설정",
-    "quickSettingsScreenDescription": "핵심 옵션들을 이용해서 Finamp를 맞춤 설정하세요. 설정 화면에서 언제든 여기로 돌아올 수 있습니다.",
+    "quickSettingsScreenDescription": "핵심 옵션들을 이용해서 FinampTube를 맞춤 설정하세요. 설정 화면에서 언제든 여기로 돌아올 수 있습니다.",
     "quickSettingsTabsLink": "탭을 재정렬 및 숨기기",
     "quickSettingsTranscodeLink": "모든 트랜스코딩 설정",
     "quickSettingsLayoutLink": "모든 레이아웃 및 테마 설정",

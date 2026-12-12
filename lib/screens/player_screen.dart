@@ -1,90 +1,70 @@
-import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:balanced_text/balanced_text.dart';
+import 'package:finamp/components/favorite_button.dart';
+import 'package:finamp/components/PlayerScreen/queue_source_helper.dart';
 import 'package:finamp/components/Buttons/simple_button.dart';
-import 'package:finamp/components/PlayerScreen/control_area.dart';
+import 'package:finamp/components/HomeScreen/song_feed.dart';
+import 'package:finamp/components/PlayerScreen/album_chip.dart';
+import 'package:finamp/components/PlayerScreen/feature_chips.dart';
+import 'package:finamp/components/PlayerScreen/player_buttons.dart';
+import 'package:finamp/components/PlayerScreen/player_buttons_more.dart';
+import 'package:finamp/components/PlayerScreen/progress_slider.dart';
+import 'package:finamp/components/PlayerScreen/remix_stage.dart';
+import 'package:finamp/components/song_card.dart';
+import 'package:finamp/models/jellyfin_models.dart';
+import 'package:finamp/services/song_recommendations.dart';
 import 'package:finamp/components/PlayerScreen/player_screen_album_image.dart';
-import 'package:finamp/components/PlayerScreen/player_screen_appbar_title.dart';
 import 'package:finamp/components/PlayerScreen/player_split_screen_scaffold.dart';
 import 'package:finamp/components/PlayerScreen/queue_button.dart';
 import 'package:finamp/components/PlayerScreen/queue_list.dart';
-import 'package:finamp/components/PlayerScreen/track_name_content.dart';
 import 'package:finamp/components/finamp_app_bar_back_button.dart';
 import 'package:finamp/components/global_snackbar.dart';
 import 'package:finamp/extensions/text_scaler.dart';
-import 'package:finamp/l10n/app_localizations.dart';
 import 'package:finamp/menus/output_menu.dart';
 import 'package:finamp/menus/playlist_actions_menu.dart';
 import 'package:finamp/menus/track_menu.dart';
 import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/screens/blurred_player_screen_background.dart';
 import 'package:finamp/screens/lyrics_screen.dart';
 import 'package:finamp/services/current_track_metadata_provider.dart';
 import 'package:finamp/services/finamp_settings_helper.dart';
 import 'package:finamp/services/music_player_background_task.dart';
 import 'package:finamp/services/queue_service.dart';
-import 'package:finamp/services/theme_provider.dart';
-import 'package:finamp/utils/platform_helper.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:get_it/get_it.dart';
 import 'package:simple_gesture_detector/simple_gesture_detector.dart';
 
 import '../extensions/localizations.dart';
-import '../menus/components/icon_button_with_semantics.dart';
 
 const double _defaultToolbarHeight = 53.0;
-const int _defaultMaxToolbarLines = 2;
 
-class PlayerScreen extends StatelessWidget {
+class PlayerScreen extends ConsumerWidget {
   const PlayerScreen({super.key});
 
   static const routeName = "/nowplaying";
 
   @override
-  Widget build(BuildContext context) {
-    final queueService = GetIt.instance<QueueService>();
-
-    // close the player screen if the queue is empty
-    StreamSubscription<FinampQueueInfo?>? listener;
-    listener = queueService.getQueueStream().listen((currentQueue) {
-      if (!context.mounted) {
-        listener?.cancel();
-        return;
-      }
-      if ((currentQueue == null || (currentQueue.currentTrack == null && !currentQueue.saveState.isRestoring)) &&
-          context.mounted) {
-        Navigator.of(context).popUntil((route) {
-          return ![
+  Widget build(BuildContext context, WidgetRef ref) {
+    final queue = ref.watch(QueueService.queueProvider);
+    ref.listen(QueueService.queueProvider, (previous, next) {
+      if (next == null || (next.currentTrack == null && !next.saveState.isRestoring)) {
+        Navigator.of(context).popUntil(
+          (route) => ![
             PlayerScreen.routeName,
             QueueList.routeName,
             TrackMenu.routeName,
             playlistActionsMenuRouteName,
             LyricsScreen.routeName,
-          ].contains(route.settings.name);
-        });
+          ].contains(route.settings.name),
+        );
       }
     });
-
-    return PlayerScreenTheme(
-      child: StreamBuilder<FinampQueueInfo?>(
-        stream: queueService.getQueueStream(),
-        initialData: queueService.getQueue(),
-        builder: (context, snapshot) {
-          if (snapshot.hasData && snapshot.data!.saveState.isRestoring) {
-            return buildLoadingScreen(context, snapshot.data!.saveState);
-          } else if (snapshot.hasData && snapshot.data!.currentTrack != null) {
-            return _PlayerScreenContent(playerScreen: this);
-          } else {
-            return const SizedBox.shrink();
-          }
-        },
-      ),
-    );
+    if (queue != null && queue.saveState.isRestoring) return buildLoadingScreen(context, queue.saveState);
+    if (queue == null || queue.currentTrack == null) return const SizedBox.shrink();
+    return _PlayerScreenContent(queue: queue);
   }
 
   Widget buildLoadingScreen(BuildContext context, SavedQueueState state) {
@@ -174,335 +154,415 @@ class PlayerScreen extends StatelessWidget {
   }
 }
 
-class _PlayerScreenContent extends ConsumerWidget {
-  const _PlayerScreenContent({required this.playerScreen});
+class _PlayerScreenContent extends ConsumerStatefulWidget {
+  const _PlayerScreenContent({required this.queue});
 
-  final Widget playerScreen;
+  final FinampQueueInfo queue;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final controller = PlayerHideableController();
+  ConsumerState<_PlayerScreenContent> createState() => _PlayerScreenContentState();
+}
 
-    final screenOrientation = MediaQuery.orientationOf(context);
-    final textScaler = MediaQuery.textScalerOf(context);
-    double toolbarHeight = _defaultToolbarHeight;
-    int maxToolbarLines = _defaultMaxToolbarLines;
+class _PlayerScreenContentState extends ConsumerState<_PlayerScreenContent> {
+  bool _fullscreen = false;
 
-    // If in landscape, only show 2 lines in toolbar instead of 3
-    if (screenOrientation == Orientation.landscape || textScaler.scale(14) > 18) {
-      toolbarHeight = 36.0;
-      maxToolbarLines = 1;
+  void _dismiss() {
+    if (_fullscreen) {
+      setState(() => _fullscreen = false);
+    } else if (usingPlayerSplitScreen) {
+      minimizeSplitScreen.value = true;
+    } else {
+      Navigator.of(context).maybePop();
     }
-    toolbarHeight = toolbarHeight + textScaler.heightAdjustment(14) + maxToolbarLines * textScaler.heightAdjustment(16);
+  }
 
-    final metadata = ref.watch(currentTrackMetadataProvider).unwrapPrevious();
-
-    final isLyricsLoading = metadata.isLoading || metadata.isRefreshing;
-    final isLyricsAvailable =
-        (metadata.valueOrNull?.hasLyrics ?? false) &&
-        (metadata.valueOrNull?.lyrics != null || metadata.isLoading) &&
-        !metadata.hasError;
-
-    return SafeArea(
-      bottom: true,
-      top: false,
-      child: SimpleGestureDetector(
-        onVerticalSwipe: (direction) {
-          if (direction == SwipeDirection.down) {
-            if (!FinampSettingsHelper.finampSettings.disableGesture) {
-              Navigator.of(context).pop();
-            }
-          } else if (direction == SwipeDirection.up) {
-            if (!FinampSettingsHelper.finampSettings.disableGesture) {
-              showQueueBottomSheet(context, ref);
-            }
-          }
+  void _openLyrics() {
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        settings: const RouteSettings(name: LyricsScreen.routeName),
+        pageBuilder: (_, _, _) => const LyricsScreen(),
+        transitionsBuilder: (context, animation, _, child) {
+          if (MediaQuery.disableAnimationsOf(context)) return child;
+          return SlideTransition(
+            position: Tween(begin: const Offset(1, 0), end: Offset.zero).animate(animation),
+            child: child,
+          );
         },
-        onHorizontalSwipe: (direction) {
-          if (direction == SwipeDirection.left && isLyricsAvailable) {
-            if (!FinampSettingsHelper.finampSettings.disableGesture) {
-              Navigator.of(context).push(
-                _buildSlideRouteTransition(
-                  playerScreen,
-                  const LyricsScreen(),
-                  routeSettings: const RouteSettings(name: LyricsScreen.routeName),
-                ),
-              );
-            }
-          }
-        },
-        child: ValueListenableBuilder(
-          valueListenable: splitScreenAvailable,
-          builder: (context, allowSplitscreen, _) {
-            final appbarActions = [
-              FinampAppBarBackButton(
-                dismissDirection: AxisDirection.down,
-                onPressed: () {
-                  if (usingPlayerSplitScreen) {
-                    minimizeSplitScreen.value = true;
-                  } else {
-                    assert(GlobalSnackbar.navigatorState == Navigator.of(context));
-                    GlobalSnackbar.navigatorState?.maybePop();
-                  }
-                },
-              ),
-              if (allowSplitscreen && usingPlayerSplitScreen)
-                IconButtonWithSemantics(
-                  // padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                  label: context.l10n.maximizePlayer,
-                  onPressed: () {
-                    // This delays the transition one frame so that the sidebar is removed on the same frame as the
-                    // new player screen is built during maximization
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      FinampSetters.setAllowSplitScreen(false);
-                    });
-                    // If we are currently in splitscreen and want to maximize, push a copy of the player screen directly
-                    // onto the main navigator.
-                    GlobalSnackbar.navigatorState?.pushNamed(PlayerScreen.routeName);
-                  },
-                  icon: TablerIcons.arrows_diagonal_2,
-                  strokeWidth: 1.5,
-                  visualDensity: VisualDensity(horizontal: 0, vertical: -2),
-                ),
-              if (allowSplitscreen && !usingPlayerSplitScreen)
-                IconButtonWithSemantics(
-                  // padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                  label: context.l10n.collapsePlayer,
-                  onPressed: () {
-                    // This delays the transition one frame so that the sidebar is removed on the same frame as the
-                    // new player screen is built during maximization
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      FinampSetters.setAllowSplitScreen(true);
-                    });
-                    // If we are not in splitscreen, immediately pop the player off the main navigator in the
-                    // same frame we enable splitscreen, without waiting for queuePop().
-                    assert(GlobalSnackbar.navigatorState == Navigator.of(context));
-                    GlobalSnackbar.navigatorState?.pop();
-                  },
-                  icon: TablerIcons.layout_sidebar_right_collapse,
-                  strokeWidth: 1.5,
-                  visualDensity: VisualDensity(horizontal: 0, vertical: -2),
-                ),
-            ];
-            return Scaffold(
-              appBar: AppBar(
-                backgroundColor: Colors.transparent,
-                systemOverlayStyle: SystemUiOverlayStyle(
-                  // this is needed to ensure the player screen stays in full screen mode WITHOUT having contrast issues in the status bar
-                  systemNavigationBarColor: Colors.transparent,
-                  systemStatusBarContrastEnforced: false,
-                  statusBarIconBrightness: Theme.brightnessOf(context) == Brightness.dark
-                      ? Brightness.light
-                      : Brightness.dark,
-                ),
-                elevation: 0,
-                scrolledUnderElevation: 0.0, // disable tint/shadow when content is scrolled under the app bar
-                centerTitle: true,
-                toolbarHeight: toolbarHeight,
-                title: PlayerScreenAppBarTitle(maxLines: maxToolbarLines),
-                leadingWidth: (isDesktop ? 40.0 : 48.0) * appbarActions.length,
-                leading: Row(children: appbarActions),
-                actions: [],
-                titleSpacing: 0.0,
-              ),
-              // Required for sleep timer input
-              resizeToAvoidBottomInset: false,
-              extendBodyBehindAppBar: true,
-              body: Stack(
-                children: [
-                  if (ref.watch(finampSettingsProvider.useCoverAsBackground)) const BlurredPlayerScreenBackground(),
-                  SafeArea(
-                    minimum: EdgeInsets.only(top: toolbarHeight),
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        controller.setSize(Size(constraints.maxWidth, constraints.maxHeight), screenOrientation, ref);
-                        if (controller.useLandscape) {
-                          return Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SizedBox(
-                                width: controller.albumSize.width,
-                                height: controller.albumSize.height,
-                                child: Padding(
-                                  // TODO Why does landscape get an additional 3% on top of minAlbumPadding?
-                                  padding: EdgeInsets.only(
-                                    left: constraints.maxHeight * 0.03,
-                                    top: constraints.maxHeight * 0.03,
-                                    bottom: constraints.maxHeight * 0.03,
-                                    right: max(0, constraints.maxHeight * 0.03 - 20),
-                                  ),
-                                  child: Hero(
-                                    tag: "player",
-                                    child: PlayerScreenAlbumImage(
-                                      showHiddenPlayerActions: !controller.shouldShow(PlayerHideable.bottomActions),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const Spacer(),
-                              SizedBox(
-                                width: controller.controlsSize.width,
-                                height: controller.controlsSize.height,
-                                child: Column(
-                                  children: [
-                                    const Spacer(flex: 4),
-                                    TrackNameContent(controller),
-                                    const Spacer(flex: 4),
-                                    ControlArea(controller),
-                                    if (controller.shouldShow(PlayerHideable.bottomActions)) const Spacer(flex: 10),
-                                    if (controller.shouldShow(PlayerHideable.bottomActions))
-                                      _buildBottomActions(
-                                        context,
-                                        controller,
-                                        isLyricsLoading: isLyricsLoading,
-                                        isLyricsAvailable: isLyricsAvailable,
-                                      ),
-                                    const Spacer(flex: 4),
-                                  ],
-                                ),
-                              ),
-                              const Spacer(),
-                            ],
-                          );
-                        } else {
-                          return Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SizedBox(
-                                height: controller.albumSize.height,
-                                width: controller.albumSize.width,
-                                child: PlayerScreenAlbumImage(
-                                  showHiddenPlayerActions: !controller.shouldShow(PlayerHideable.bottomActions),
-                                ),
-                              ),
-                              SizedBox(
-                                height: controller.controlsSize.height,
-                                width: controller.controlsSize.width,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    TrackNameContent(controller),
-                                    ControlArea(controller),
-                                    if (controller.shouldShow(PlayerHideable.bottomActions))
-                                      _buildBottomActions(
-                                        context,
-                                        controller,
-                                        isLyricsLoading: isLyricsLoading,
-                                        isLyricsAvailable: isLyricsAvailable,
-                                      ),
-                                    if (!controller.shouldShow(PlayerHideable.bottomActions)) const SizedBox(height: 5),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
-        ),
       ),
     );
   }
 
-  // This causes the source widget to blink if it does not have a key set.
-  PageRouteBuilder<SlideTransition> _buildSlideRouteTransition(
-    Widget sourceWidget,
-    Widget targetWidget, {
-    RouteSettings? routeSettings,
-  }) {
-    return PageRouteBuilder(
-      settings: routeSettings,
-      pageBuilder: (context, animation, secondaryAnimation) => targetWidget,
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        if (MediaQuery.disableAnimationsOf(context)) {
-          return child;
-        }
-        const curve = Curves.ease;
-        const beginEnter = Offset(1.0, 0.0);
-        const endEnter = Offset.zero;
-        const beginExit = Offset(0.0, 0.0);
-        const endExit = Offset(-1.0, 0.0);
+  void _toggleSplit() {
+    final dock = !usingPlayerSplitScreen;
+    WidgetsBinding.instance.addPostFrameCallback((_) => FinampSetters.setAllowSplitScreen(dock));
+    if (dock) {
+      GlobalSnackbar.navigatorState?.pop();
+    } else {
+      GlobalSnackbar.navigatorState?.pushNamed(PlayerScreen.routeName);
+    }
+  }
 
-        final tweenEnter = Tween(begin: beginEnter, end: endEnter);
-        final tweenExit = Tween(begin: beginExit, end: endExit);
-        final curvedAnimation = CurvedAnimation(parent: animation, curve: curve.flipped);
+  @override
+  Widget build(BuildContext context) {
+    final current = widget.queue.currentTrack!;
+    final track = current.baseItem;
+    final metadata = ref.watch(currentTrackMetadataProvider).unwrapPrevious();
+    final lyrics = metadata.valueOrNull;
+    final hasLyrics = (lyrics?.hasLyrics ?? false) && lyrics?.lyrics != null;
+    final gestures = !ref.watch(finampSettingsProvider.disableGesture);
+    final actions = !ref.watch(finampSettingsProvider.hidePlayerBottomActions) && MediaQuery.heightOf(context) > 340;
+    final stage = PlayerScreenAlbumImage(
+      showHiddenPlayerActions: !actions,
+      child: RemixStage(track: track),
+    );
 
-        return Stack(
-          children: [
-            SlideTransition(position: tweenExit.animate(curvedAnimation), child: sourceWidget),
-            SlideTransition(position: tweenEnter.animate(curvedAnimation), child: child),
-          ],
-        );
+    return PopScope(
+      canPop: !_fullscreen,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped && _fullscreen) _dismiss();
       },
+      child: SimpleGestureDetector(
+        onVerticalSwipe: (direction) {
+          if (!gestures) return;
+          if (direction == SwipeDirection.down) {
+            _dismiss();
+          } else if (direction == SwipeDirection.up) {
+            showQueueBottomSheet(context, ref);
+          }
+        },
+        onHorizontalSwipe: (direction) {
+          if (gestures && direction == SwipeDirection.left && hasLyrics) _openLyrics();
+        },
+        child: _fullscreen
+            ? Scaffold(
+                backgroundColor: Colors.black,
+                body: SafeArea(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Center(
+                        child: AspectRatio(aspectRatio: 16 / 9, child: stage),
+                      ),
+                      PositionedDirectional(
+                        top: 8,
+                        end: 8,
+                        child: IconButton.filled(
+                          tooltip: context.l10n.songFeedExitFullScreen,
+                          style: IconButton.styleFrom(foregroundColor: Colors.white, backgroundColor: Colors.black54),
+                          onPressed: _dismiss,
+                          icon: const Icon(Icons.fullscreen_exit_rounded),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            : Scaffold(
+                resizeToAvoidBottomInset: false,
+                appBar: AppBar(
+                  leading: IconButton(
+                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                    icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 30),
+                    onPressed: _dismiss,
+                  ),
+                  title: Text(
+                    context.l10n.songFeedPlaying,
+                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  ),
+                  titleSpacing: 0,
+                  centerTitle: false,
+                  toolbarHeight: _defaultToolbarHeight,
+                  scrolledUnderElevation: 0,
+                  actions: [
+                    ValueListenableBuilder(
+                      valueListenable: splitScreenAvailable,
+                      builder: (context, available, _) => available
+                          ? IconButton(
+                              tooltip: usingPlayerSplitScreen
+                                  ? context.l10n.maximizePlayer
+                                  : context.l10n.collapsePlayer,
+                              icon: Icon(
+                                usingPlayerSplitScreen
+                                    ? TablerIcons.arrows_diagonal_2
+                                    : TablerIcons.layout_sidebar_right_collapse,
+                              ),
+                              onPressed: _toggleSplit,
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                    IconButton(
+                      tooltip: context.l10n.songFeedFullScreen,
+                      icon: const Icon(Icons.fullscreen_rounded),
+                      onPressed: () => setState(() => _fullscreen = true),
+                    ),
+                    PlayerButtonsMore(item: track, queueItem: current, showHiddenPlayerActions: !actions),
+                    const SizedBox(width: 6),
+                  ],
+                ),
+                body: SafeArea(
+                  top: false,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final wide = constraints.maxWidth >= 920;
+                      final outer = wide ? 24.0 : 0.0;
+                      final sidebar = wide ? (constraints.maxWidth * .33).clamp(342.0, 450.0) : 0.0;
+                      final videoWidth = constraints.maxWidth - sidebar - outer * 3;
+                      final pinStage = videoWidth * 9 / 16 < constraints.maxHeight * .57;
+                      final video = ClipRRect(
+                        borderRadius: BorderRadius.circular(wide ? 15 : 0),
+                        child: AspectRatio(aspectRatio: 16 / 9, child: stage),
+                      );
+                      final details = _SongDetails(
+                        current: current,
+                        track: track,
+                        compact: !wide,
+                        bottomActions: actions ? _buildBottomActions(context, metadata.isLoading, hasLyrics) : null,
+                      );
+                      return Padding(
+                        padding: EdgeInsets.symmetric(horizontal: outer),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  if (pinStage) video,
+                                  Expanded(
+                                    child: CustomScrollView(
+                                      key: ValueKey(current.id),
+                                      primary: false,
+                                      physics: const ClampingScrollPhysics(),
+                                      slivers: [
+                                        if (!pinStage) SliverToBoxAdapter(child: video),
+                                        SliverToBoxAdapter(child: details),
+                                        if (!wide)
+                                          SliverPadding(
+                                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                                            sliver: _SuggestedSongs(track: track),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            if (wide) ...[
+                              SizedBox(width: outer),
+                              SizedBox(
+                                width: sidebar,
+                                child: CustomScrollView(
+                                  key: ValueKey(track.id),
+                                  primary: false,
+                                  slivers: [_SuggestedSongs(track: track)],
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+      ),
     );
   }
 
-  Widget _buildBottomActions(
-    BuildContext context,
-    PlayerHideableController controller, {
-    bool isLyricsLoading = true,
-    bool isLyricsAvailable = false,
-  }) {
-    IconData getLyricsIcon() {
-      if (!isLyricsLoading && !isLyricsAvailable) {
-        return TablerIcons.microphone_2_off;
-      } else {
-        return TablerIcons.microphone_2;
-      }
-    }
+  Widget _buildBottomActions(BuildContext context, bool loading, bool hasLyrics) {
+    final colors = ColorScheme.of(context);
+    return FilledButtonTheme(
+      data: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          padding: EdgeInsets.symmetric(horizontal: MediaQuery.widthOf(context) < 360 ? 7 : 13),
+          minimumSize: const Size(48, 40),
+          backgroundColor: colors.surfaceContainerHigh,
+          foregroundColor: colors.onSurface,
+          iconColor: colors.primary,
+        ),
+      ),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          const QueueButton(),
+          FilledButton.tonalIcon(
+            label: Text(context.l10n.lyricsScreenButtonTitle),
+            icon: Icon(loading || hasLyrics ? TablerIcons.microphone_2 : TablerIcons.microphone_2_off, size: 18),
+            onPressed: _openLyrics,
+          ),
+          FilledButton.tonalIcon(
+            label: Text(context.l10n.outputMenuButtonTitle),
+            icon: const Icon(TablerIcons.device_speaker, size: 18),
+            onPressed: () => showOutputMenu(context: context),
+            onLongPress: () => GetIt.instance<MusicPlayerBackgroundTask>().openBluetoothSettings(),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        const Spacer(flex: 1),
-        Expanded(
-          flex: 16,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+class _SongDetails extends ConsumerWidget {
+  const _SongDetails({required this.current, required this.track, required this.compact, required this.bottomActions});
+
+  final FinampQueueItem current;
+  final BaseItemDto track;
+  final bool compact;
+  final Widget? bottomActions;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = ColorScheme.of(context);
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(compact ? 16 : 0, 6, compact ? 16 : 0, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const ProgressSlider(horizontalPadding: 0),
+          const SizedBox(height: 12),
+          Text(
+            current.item.title,
+            style: TextStyle(
+              fontSize: compact ? 21 : 26,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -.45,
+              height: 1.18,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
             children: [
-              Flexible(
-                fit: FlexFit.tight,
-                child: SimpleButton(
-                  text: AppLocalizations.of(context)!.outputMenuButtonTitle,
-                  icon: TablerIcons.device_speaker,
-                  onPressed: () async {
-                    await showOutputMenu(context: context);
-                  },
-                  onPressedSecondary: () async {
-                    final audioHandler = GetIt.instance<MusicPlayerBackgroundTask>();
-                    await audioHandler.openBluetoothSettings();
-                  },
+              ArtistChannel(track: track, portrait: true, size: 44),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ArtistChannel(
+                      track: track,
+                      style: const TextStyle(fontSize: 16, height: 1.4, fontWeight: FontWeight.w600),
+                    ),
+                    if (track.album?.isNotEmpty ?? false)
+                      AlbumChip(item: track, color: colors.onSurfaceVariant, backgroundColor: Colors.transparent),
+                  ],
                 ),
               ),
-              const Flexible(fit: FlexFit.tight, child: QueueButton()),
-              Flexible(
-                fit: FlexFit.tight,
-                child: SimpleButton(
-                  inactive: !isLyricsAvailable,
-                  text: AppLocalizations.of(context)!.lyricsScreenButtonTitle,
-                  icon: getLyricsIcon(),
-                  onPressed: () {
-                    Navigator.of(context).push(
-                      _buildSlideRouteTransition(
-                        playerScreen,
-                        const LyricsScreen(),
-                        routeSettings: const RouteSettings(name: LyricsScreen.routeName),
-                      ),
-                    );
-                  },
+              FavoriteButton(item: track, color: colors.primary),
+              if (!ref.watch(finampSettingsProvider.isOffline))
+                IconButton(
+                  icon: const Icon(Icons.playlist_add_rounded),
+                  tooltip: context.l10n.addToPlaylistTooltip,
+                  onPressed: () => showPlaylistActionsMenu(
+                    context: context,
+                    items: [track],
+                    parentPlaylist: queueItemInPlaylist(current) ? current.source.item : null,
+                  ),
                 ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Center(
+            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: const PlayerButtons.remix()),
+          ),
+          if (bottomActions != null) ...[const SizedBox(height: 10), Center(child: bottomActions)],
+          if (ref.watch(finampSettingsProvider.featureChipsConfiguration).enabled) ...[
+            const SizedBox(height: 10),
+            const FeatureChips(),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Preview the actual next song separately from recommendations. Opening it
+/// exposes the complete draggable queue without changing playback.
+class _UpNext extends ConsumerWidget {
+  const _UpNext();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final next = ref.watch(
+      QueueService.queueProvider.select((queue) => queue?.nextUp.firstOrNull ?? queue?.queue.firstOrNull),
+    );
+    if (next == null) return const SizedBox.shrink();
+    final colors = ColorScheme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: colors.surfaceContainer,
+        borderRadius: BorderRadius.circular(12),
+        child: ListTile(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          contentPadding: const EdgeInsetsDirectional.only(start: 14, end: 12),
+          leading: Icon(Icons.queue_music_rounded, color: colors.primary),
+          title: Text(
+            context.l10n.nextUp,
+            style: TextStyle(color: colors.primary, fontSize: 13, fontWeight: FontWeight.w600),
+          ),
+          subtitle: Text(
+            next.item.title,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => showQueueBottomSheet(context, ref),
+        ),
+      ),
+    );
+  }
+}
+
+class _SuggestedSongs extends ConsumerWidget {
+  const _SuggestedSongs({required this.track});
+
+  final BaseItemDto track;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = relatedSongsProvider(track);
+    final suggestions = ref.watch(provider);
+    return SliverMainAxisGroup(
+      slivers: [
+        const SliverToBoxAdapter(child: _UpNext()),
+        SliverToBoxAdapter(
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.l10n.songFeedRelated,
+                  style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, letterSpacing: -.3),
+                ),
+              ),
+              IconButton(
+                tooltip: context.l10n.refresh,
+                onPressed: () => ref.invalidate(provider),
+                icon: const Icon(Icons.refresh_rounded, size: 21),
               ),
             ],
           ),
         ),
-        const Spacer(flex: 1),
+        suggestions.when(
+          loading: () => const SliverToBoxAdapter(child: LinearProgressIndicator()),
+          error: (_, _) => SliverToBoxAdapter(
+            child: SongFeedMessage(message: context.l10n.errorLoadingItems, retry: () => ref.invalidate(provider)),
+          ),
+          data: (tracks) {
+            if (tracks.isEmpty) {
+              return SliverToBoxAdapter(child: SongFeedMessage(message: context.l10n.songFeedEmptyRelated));
+            }
+            return SliverList.builder(
+              itemCount: tracks.length,
+              itemBuilder: (context, index) => Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: SongCard(track: tracks[index], compact: true, key: ValueKey(tracks[index].id)),
+              ),
+            );
+          },
+        ),
       ],
     );
   }

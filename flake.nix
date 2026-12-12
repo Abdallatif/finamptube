@@ -1,5 +1,5 @@
 {
-  description = "Flutter 3.27+";
+  description = "FinampTube development environment";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
@@ -101,7 +101,7 @@
         };
       in {
         devShells = let
-          mkFinampShell = { withFenix ? false }: with pkgs; mkShell rec {
+          mkFinampTubeShell = { withFenix ? false }: with pkgs; mkShell rec {
             ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
             ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
             GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdk}/libexec/android-sdk/build-tools/${buildToolsVersion}/aapt2";
@@ -129,8 +129,8 @@
             ]);
           };
         in {
-          default = mkFinampShell {}; # nix develop
-          fenix = mkFinampShell { withFenix = true; }; # nix develop .#fenix
+          default = mkFinampTubeShell {}; # nix develop
+          fenix = mkFinampTubeShell { withFenix = true; }; # nix develop .#fenix
         };
       }
     );

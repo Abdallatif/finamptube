@@ -61,6 +61,7 @@ import 'package:finamp/services/theme_provider.dart';
 import 'package:finamp/services/tray_service.dart';
 import 'package:finamp/services/ui_overlay_setter_observer.dart';
 import 'package:finamp/services/widget_bindings_observer_provider.dart';
+import 'package:finamp/utils/app_identity.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -409,7 +410,7 @@ Future<void> _setupOSIntegration(List<String> commandLineArgs) async {
       titleBarStyle: TitleBarStyle.normal,
       // On Linux, window_manager sets the geometry hints directly on the GdkWindow, where GTK resets them
       // (e.g. when the window is hidden to the tray). The minimum size is set natively on the FlView in
-      // linux/finamp_application.cc instead.
+      // linux/finamptube_application.cc instead.
       minimumSize: Platform.isLinux ? null : const Size(400, 250),
       // This matches the size of the iPhone 5, which is probably the smallest screen size worth testing against
       //minimumSize: Size(336, 607),
@@ -450,7 +451,7 @@ Future<void> _setupOSIntegration(List<String> commandLineArgs) async {
   }
 
   if (Platform.isAndroid) {
-    var themeModeChannel = MethodChannel("com.unicornsonlsd.finamp/set_native_theme");
+    var themeModeChannel = MethodChannel("$appPackageId/set_native_theme");
     GetIt.instance<ProviderContainer>().listen(finampSettingsProvider.themeMode, (_, mode) {
       _mainLog.info("Setting android native theme to $mode");
       themeModeChannel.invokeMethod("setNativeThemeMode", {
@@ -478,9 +479,9 @@ Future<void> _setupPlaybackServices() async {
     builder: () => MusicPlayerBackgroundTask(),
     config: AudioServiceConfig(
       androidStopForegroundOnPause: FinampSettingsHelper.finampSettings.androidStopForegroundOnPause,
-      androidNotificationChannelName: "Finamp",
+      androidNotificationChannelName: appDisplayName,
       androidNotificationIcon: "mipmap/white",
-      androidNotificationChannelId: "com.unicornsonlsd.finamp.audio",
+      androidNotificationChannelId: "$appPackageId.audio",
       // notificationColor: TODO use the theme color for older versions of Android,
       // We will handle preloading artwork ourselves
       preloadArtwork: false,
@@ -782,7 +783,7 @@ Future<void> _migrateDownloadsFileOwner() async {
     return;
   }
   if (!FinampSettingsHelper.finampSettings.hasCompletedDownloadsFileOwnerMigration) {
-    var downloadsServiceChannel = MethodChannel("com.unicornsonlsd.finamp/downloads_service");
+    var downloadsServiceChannel = MethodChannel("$appPackageId/downloads_service");
     var downloadLocations = FinampSettingsHelper.finampSettings.downloadLocationsMap;
     var downloadPaths = downloadLocations.values.map((e) => e.currentPath).toList();
     await downloadsServiceChannel.invokeMethod("fixDownloadsFileOwner", <String, dynamic>{
@@ -801,7 +802,7 @@ Future<void> _migrateThemeModeLocale() async {
     var oldThemeMode = oldThemeModeBox.get("ThemeMode");
     var oldLocale = oldLocaleBox.get("Locale");
 
-    FinampSetters.setThemeMode(oldThemeMode ?? ThemeMode.system);
+    FinampSetters.setThemeMode(oldThemeMode ?? DefaultSettings.themeMode);
     FinampSetters.setLocale(oldLocale);
 
     await oldThemeModeBox.deleteFromDisk();
@@ -888,6 +889,8 @@ class _FinampState extends State<Finamp> with WindowListener {
   }
 
   void _handleAppLink(Uri uri, NavigatorState state) async {
+    if (uri.scheme != appLinkScheme) return;
+
     final container = GetIt.instance<ProviderContainer>();
     switch (uri.host) {
       case "internal":
@@ -1034,7 +1037,7 @@ class FinampApp extends ConsumerWidget {
           )
         : null;
     return MaterialApp(
-      title: "Finamp",
+      title: appDisplayName,
       routes: {
         SplashScreen.routeName: (context) => const SplashScreen(),
         LoginScreen.routeName: (context) => const LoginScreen(),
@@ -1152,7 +1155,7 @@ class FinampErrorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "Finamp",
+      title: appDisplayName,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -1211,7 +1214,7 @@ class ErrorScreen extends StatelessWidget {
                             spacing: 8.0,
                             children: [
                               SimpleButton(
-                                text: 'Delete FinampSettings',
+                                text: 'Delete App Settings',
                                 icon: Icons.delete,
                                 onPressed: () async {
                                   final dir = (Platform.isAndroid || Platform.isIOS)

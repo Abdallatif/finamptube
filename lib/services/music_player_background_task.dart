@@ -15,6 +15,7 @@ import 'package:finamp/services/finamp_user_helper.dart';
 import 'package:finamp/services/playback_history_service.dart';
 import 'package:finamp/services/queue_service.dart';
 import 'package:finamp/services/radio_service_helper.dart' as radio_service_helper;
+import 'package:finamp/utils/app_identity.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -168,7 +169,7 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
   final _audioFadeStepDuration = Duration(milliseconds: 50);
   late final BehaviorSubject<FadeState> fadeState;
 
-  final outputSwitcherChannel = MethodChannel('com.unicornsonlsd.finamp/output_switcher');
+  final outputSwitcherChannel = MethodChannel('$appPackageId/output_switcher');
 
   /// Some Bluetooth headsets send skip and pause/play media button events in
   /// very quick succession for a double-tap skip gesture. This guard ignores a
@@ -302,7 +303,7 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
 
     if (Platform.isWindows || Platform.isLinux) {
       _audioServiceBackgroundTaskLogger.info("Initializing media-kit for Windows/Linux");
-      JustAudioMediaKit.title = "Finamp";
+      JustAudioMediaKit.title = appDisplayName;
       JustAudioMediaKit.prefetchPlaylist = true; // cache upcoming tracks, enable gapless playback
       JustAudioMediaKit.bufferSize = FinampSettingsHelper.finampSettings.bufferSizeMegabytes * 1024 * 1024;
       JustAudioMediaKit.ensureInitialized(linux: true, windows: true, macOS: false, iOS: false, android: false);
@@ -588,6 +589,14 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
     return _player.insertAudioSource(index, await _queueItemToAudioSource(queueItem));
   }
 
+  Future<bool> insertFinampQueueItemAfterCurrent(FinampQueueItem queueItem) async {
+    final source = await _queueItemToAudioSource(queueItem);
+    final index = sequenceState.currentIndex;
+    if (index == null) return false;
+    await _player.insertAudioSource(index + 1, source);
+    return true;
+  }
+
   Future<void> insertFinampQueueItems(int index, List<FinampQueueItem> queueItems) async {
     return _player.insertAudioSources(index, await Future.wait(queueItems.map(_queueItemToAudioSource)));
   }
@@ -612,7 +621,7 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
   Future<void> dispose() => _player.dispose();
 
   @override
-  Future<void> play({bool disableFade = false}) async {
+  Future<void> play({bool disableFade = false, bool fromQueue = false}) async {
     _audioServiceBackgroundTaskLogger.info(
       "play() start: disableFade=$disableFade, playing=${_player.playing}, fadeDirection=${fadeState.value.fadeDirection}, currentIndex=${_player.currentIndex}, position=${_player.position}",
     );
@@ -634,12 +643,15 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
         return;
       }
     }
-    if (_shouldIgnorePlayPauseAfterRecentSkip) {
+    if (!fromQueue && _shouldIgnorePlayPauseAfterRecentSkip) {
       return;
     }
     if (!disableFade && FinampSettingsHelper.finampSettings.audioFadeInDuration > Duration.zero) {
       return fadeInAndPlay();
     } else {
+      if (fromQueue && fadeState.value.fadeDirection != FadeDirection.none) {
+        fadeState.add(FadeState(fadeVolume: 1.0));
+      }
       await _volume.setFadeVolume(1.0);
       return _player.play();
     }

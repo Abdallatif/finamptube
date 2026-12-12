@@ -1,1 +1,1 @@
-An open source music player made for Jellyfin
+Your Jellyfin songs with timed lyrics, a flexible queue and Arabizi search

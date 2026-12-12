@@ -16,7 +16,7 @@
     "criticRating": "Kritikusok értékelése",
     "dateAdded": "Hozzáadás dátuma",
     "datePlayed": "Utolsó lejátszás dátuma",
-    "finamp": "Finamp",
+    "finamp": "FinampTube",
     "genres": "Műfajok",
     "logs": "Naplók",
     "startMixNoTracksAlbum": "Nyomd meg hosszan az albumot, hogy hozzáadja vagy eltávolítsa a mixkészítőből, mielőtt elkezdené a keverést",
@@ -220,7 +220,7 @@
     "@startupErrorTitle": {
         "description": "The title for the error screen that shows when startup fails."
     },
-    "startupErrorCallToAction": "Kérjük, jelezze a hibát a \"github.com/jmshrv/finamp\" oldalon, csatolva a naplóbejegyzéseket (használd az alábbi gombot) és egy képernyőképet, hogy a lehető leggyorsabban meg tudjuk javítani.",
+    "startupErrorCallToAction": "Indítási probléma bejelentéséhez mentsd a naplókat, és készíts képernyőképet erről az oldalról.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -228,7 +228,8 @@
     "@startupErrorWorkaround": {
         "description": "The subtitle for how to manually recover from a startup error"
     },
-    "about": "Finamp névjegy",
+    "aboutBasedOnFinamp": "A Finamp projekt alapján készült.",
+    "about": "FinampTube névjegy",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -236,19 +237,19 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutContributionLink": "Közreműködés a Finamp fejlesztésében a GitHubon:",
+    "aboutContributionLink": "Közreműködés a FinampTube fejlesztésében a GitHubon",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "A legutóbbi kiadási megjegyzések:",
     "@aboutReleaseNotes": {
         "description": "Link to the release notes, shown in the about screen."
     },
-    "aboutTranslations": "Segítsen lefordítani a Finampot az ön nyelvére:",
+    "aboutTranslations": "Segítsen lefordítani a FinampTubeot az ön nyelvére:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
-    "aboutThanks": "Köszönjük, hogy a Finampot használja!",
+    "aboutThanks": "Köszönjük, hogy a FinampTubeot használja!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -258,7 +259,7 @@
         "placeholders": {
             "styledName": {
                 "type": "String",
-                "example": "Finamp"
+                "example": "FinampTube"
             }
         }
     },
@@ -515,7 +516,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "autoReloadQueueSubtitle": "A várólista automatikus újratöltése forrásváltozáskor (pl. offline mód engedélyezve vagy szervercím váltáskor). Ha le van tiltva, a Finamp ehelyett figyelmeztetést fog küldeni.",
+    "autoReloadQueueSubtitle": "A várólista automatikus újratöltése forrásváltozáskor (pl. offline mód engedélyezve vagy szervercím váltáskor). Ha le van tiltva, a FinampTube ehelyett figyelmeztetést fog küldeni.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -589,7 +590,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "Biztosan engedélyezi a szervermegosztást offline módban is? Ez azt eredményezi, hogy a Finamp a helyi hálózaton keresztül fog adatokat küldeni.",
+    "serverSharingMenuConfirmationDialogText": "Biztosan engedélyezi a szervermegosztást offline módban is? Ez azt eredményezi, hogy a FinampTube a helyi hálózaton keresztül fog adatokat küldeni.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -617,7 +618,7 @@
     "@serverSharingMenuDescription": {
         "description": "Description text shown in the server sharing menu, right below the controls"
     },
-    "serverSharingMenuDetails": "Úgy működik, hogy figyeli a helyi hálózat más klienseinek szerver kéréseit, majd ezekre a Jellyfin-kiszolgáló beállított címével válaszol.\nHa helyi és nyilvános cím is van beállítva, a Finamp mindkettőt megadja a kérő kliensnek.",
+    "serverSharingMenuDetails": "Úgy működik, hogy figyeli a helyi hálózat más klienseinek szerver kéréseit, majd ezekre a Jellyfin-kiszolgáló beállított címével válaszol.\nHa helyi és nyilvános cím is van beállítva, a FinampTube mindkettőt megadja a kérő kliensnek.",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -657,7 +658,7 @@
     "@quickConnectAuthorizationMenuStateSubtitleFailed": {
         "description": "Subtitle for the quick connect authorization menu state info (above the input field) when the authorization was unsuccessful"
     },
-    "quickConnectAuthorizationMenuDescription": "Ha egy másik Jellyfin kliensbe próbál bejelentkezni a gyors kapcsoldás segítségével, akkor a fenti mezőbe beírhatja vagy beillesztheti a 6 számjegyű kódot. Ez engedélyezi a másik kliens kérését, és bejelentkezik ugyanabba a fiókba, amelyet a Finamphoz használ.",
+    "quickConnectAuthorizationMenuDescription": "Ha egy másik Jellyfin kliensbe próbál bejelentkezni a gyors kapcsoldás segítségével, akkor a fenti mezőbe beírhatja vagy beillesztheti a 6 számjegyű kódot. Ez engedélyezi a másik kliens kérését, és bejelentkezik ugyanabba a fiókba, amelyet a FinampTubehoz használ.",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -689,29 +690,29 @@
     "@discordRPCIconSettingDescription": {
         "description": "Description for the setting that controls which Icon the discord RPC displays as a Fallback in case no public address is detected (it doenst matter what connection is active)."
     },
-    "discordRPCIconDark": "Finamp - Sötét",
+    "discordRPCIconDark": "FinampTube - Sötét",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with the Dark-Theme Background"
     },
-    "discordRPCIconBlack": "Finamp - Fekete",
+    "discordRPCIconBlack": "FinampTube - Fekete",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Black Background"
     },
-    "discordRPCIconLight": "Finamp - Fehér",
+    "discordRPCIconLight": "FinampTube - Fehér",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin - Átlátszó",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - Átlátszó",
+    "discordRPCIconTransparent": "FinampTube - Átlátszó",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "Fehér Finamp - Átlátszó",
+    "discordRPCIconWhiteTransparent": "Fehér FinampTube - Átlátszó",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white FinampTube logo with a Transparent Background"
     },
     "offlineTrackCount": "{count,plural,=1{{count} dal} other{{count} dal}}, {downloads} letöltve",
     "@offlineTrackCount": {
@@ -746,7 +747,7 @@
     "@playbackSpeedControlSettingSubtitle": {
         "description": "Subtitle for the playback speed visibility setting"
     },
-    "playbackSpeedControlSettingDescription": "Automatikus:\nA Finamp megpróbálja azonosítani, hogy a lejátszott dal podcast vagy hangoskönyv (része). Ez akkor történik így, ha a dal hosszabb, mint {trackDuration} perc, ha a dal albuma hosszabb, mint {albumDuration} óra, vagy ha a dalhoz legalább egy ilyen műfaj van hozzárendelve: {genreList}\nEkkor a lejátszás sebességének vezérlése megjelenik a lejátszó képernyőmenüjében.\n\nMegjelenítve:\nA lejátszási sebességvezérlők mindig megjelennek a lejátszási képernyő menüjében.\n\nElrejtve:\nA lejátszási sebességvezérlők a lejátszási képernyő menüjében mindig el lesznek rejtve.",
+    "playbackSpeedControlSettingDescription": "Automatikus:\nA FinampTube megpróbálja azonosítani, hogy a lejátszott dal podcast vagy hangoskönyv (része). Ez akkor történik így, ha a dal hosszabb, mint {trackDuration} perc, ha a dal albuma hosszabb, mint {albumDuration} óra, vagy ha a dalhoz legalább egy ilyen műfaj van hozzárendelve: {genreList}\nEkkor a lejátszás sebességének vezérlése megjelenik a lejátszó képernyőmenüjében.\n\nMegjelenítve:\nA lejátszási sebességvezérlők mindig megjelennek a lejátszási képernyő menüjében.\n\nElrejtve:\nA lejátszási sebességvezérlők a lejátszási képernyő menüjében mindig el lesznek rejtve.",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -1071,7 +1072,7 @@
     "@noMusicLibrariesTitle": {
         "description": "Title for message that shows on the views screen when no music libraries could be found."
     },
-    "noMusicLibrariesBody": "A Finamp nem talált zenei könyvtárakat. Kérjük, győződjön meg róla, hogy a Jellyfin szervere tartalmaz legalább egy olyan könyvtárat, amelynek tartalomtípusa \"Zene\".",
+    "noMusicLibrariesBody": "A FinampTube nem talált zenei könyvtárakat. Kérjük, győződjön meg róla, hogy a Jellyfin szervere tartalmaz legalább egy olyan könyvtárat, amelynek tartalomtípusa \"Zene\".",
     "refresh": "Frissítés",
     "moreInfo": "Több információ",
     "volumeNormalizationSettingsTitle": "Hangerő normalizálás",
@@ -1383,7 +1384,7 @@
     "@reportQueueToServer": {
         "description": "Label for the setting that toggles reporting of the current queue to the Jellyfin server"
     },
-    "reportQueueToServerSubtitle": "Ha engedélyezve van, a Finamp elküldi az aktuális várólistát a szervernek. Ez javíthatja a távoli vezérlést, és lehetővé teszi a várólista szerveroldali helyreállítását. Mindig engedélyezve van, ha a 'Play On' funkció engedélyezve van.",
+    "reportQueueToServerSubtitle": "Ha engedélyezve van, a FinampTube elküldi az aktuális várólistát a szervernek. Ez javíthatja a távoli vezérlést, és lehetővé teszi a várólista szerveroldali helyreállítását. Mindig engedélyezve van, ha a 'Play On' funkció engedélyezve van.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1411,7 +1412,7 @@
     "@enablePlayonTitle": {
         "description": "Label for the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
-    "enablePlayonSubtitle": "Engedélyezi a Jellyfin 'Play On' funkcióját (a Finamp távvezérlése egy másik kliensről). Kapcsolja ki, ha a fordított proxy vagy a kiszolgáló nem támogatja a websocketeket.",
+    "enablePlayonSubtitle": "Engedélyezi a Jellyfin 'Play On' funkcióját (a FinampTube távvezérlése egy másik kliensről). Kapcsolja ki, ha a fordított proxy vagy a kiszolgáló nem támogatja a websocketeket.",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },

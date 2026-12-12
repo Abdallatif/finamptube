@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.unicornsonlsd" "\0"
-            VALUE "FileDescription", "Finamp" "\0"
+            VALUE "CompanyName", "Abdallatif" "\0"
+            VALUE "FileDescription", "FinampTube" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "Finamp" "\0"
+            VALUE "InternalName", "FinampTube" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2024 com.unicornsonlsd. All rights reserved." "\0"
-            VALUE "OriginalFilename", "Finamp.exe" "\0"
-            VALUE "ProductName", "Finamp" "\0"
+            VALUE "OriginalFilename", "FinampTube.exe" "\0"
+            VALUE "ProductName", "FinampTube" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

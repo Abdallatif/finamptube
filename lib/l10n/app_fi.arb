@@ -34,7 +34,7 @@
     "music": "Musiikki",
     "clear": "Tyhjennä",
     "offlineMode": "Offline-tila",
-    "finamp": "Finamp",
+    "finamp": "FinampTube",
     "sortOrder": "Järjestys",
     "album": "Albumi",
     "albumArtist": "Albumin artisti",
@@ -187,7 +187,7 @@
     "disableGesture": "Poista eleet käytöstä",
     "disableGestureSubtitle": "Poistaa eleet käytöstä.",
     "noItem": "Ei kohdetta",
-    "noMusicLibrariesBody": "Finamp ei löytänyt musiikkikirjastoja. Varmista, että Jellyfin-palvelimellasi on vähintään yksi kirjasto, jonka sisältötyypiksi on asetettu \"Musiikki\".",
+    "noMusicLibrariesBody": "FinampTube ei löytänyt musiikkikirjastoja. Varmista, että Jellyfin-palvelimellasi on vähintään yksi kirjasto, jonka sisältötyypiksi on asetettu \"Musiikki\".",
     "instantMix": "Välitön sekoitus",
     "startingInstantMix": "Käynnistetään välitön sekoitus.",
     "addToMix": "Lisää Sekoitukseen",
@@ -272,7 +272,7 @@
     },
     "loginFlowWelcomeHeading": "Tervetuloa sovellukseen {styledName}",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to FinampTube'."
     },
     "changeLanguage": "Vaihda kieltä",
     "@changeLanguage": {
@@ -286,11 +286,12 @@
     "@loginFlowQuickConnectPrompt": {
         "description": "Text shown above the quick connect code. The full message will be 'Use Quick Connect code {code}'. The code will be a 6-digit number. Ideally, 'Quick Connect' should be capitalized and translated exactly as it is in the Jellyfin web UI."
     },
-    "about": "Tietoa Finampista",
+    "aboutBasedOnFinamp": "Perustuu Finampiin.",
+    "about": "Tietoa FinampTubeista",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
-    "aboutThanks": "Kiitos, että käytät Finampia!",
+    "aboutThanks": "Kiitos, että käytät FinampTubeia!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -342,15 +343,15 @@
     "@login": {
         "description": "Label for the login button."
     },
-    "aboutContributionLink": "Osallistu Finampin kehittämiseen GitHubissa:",
+    "aboutContributionLink": "Osallistu FinampTubein kehittämiseen GitHubissa",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "serverUrlInfoButtonTooltip": "Apua palvelinosoitteen syöttämiseen",
     "@serverUrlInfoButtonTooltip": {
         "description": "Tooltip for the button that shows the extra info dialog for which IP to use for remote access, and info on whether or not the user needs to specify a port."
     },
-    "aboutTranslations": "Auta kääntämään Finampia omalle kielellesi:",
+    "aboutTranslations": "Auta kääntämään FinampTubeia omalle kielellesi:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
@@ -1023,7 +1024,7 @@
     "@showNullLibraryItemsTitle": {
         "description": "Title of setting that shows tracks/albums from an unknown library in all libraries when on, or in no libraries when off."
     },
-    "playbackSpeedControlSettingDescription": "Automaattinen:\nFinamp yrittää tunnistaa, onko toistamasi kappale podcast tai äänikirja(n osa). Tämän katsotaan tapahtuvan, jos kappale on pidempi kuin {trackDuration} minuutti(a), tai jos kappaleen albumi on pidempi kuin {albumDuration} tunti(a), tai jos kappaleella on ainakin yksi näistä tyylilajeista: {genreList}\nToistonopeuden säätimet ovat tällöin esillä soittimen valikossa.\n\nEsillä:\nToistonopeuden säätimet ovat aina esillä soittimen valikossa.\n\nPiilotettu:\nToistonopeuden säätimet ovat aina piilossa soittimen valikossa.",
+    "playbackSpeedControlSettingDescription": "Automaattinen:\nFinampTube yrittää tunnistaa, onko toistamasi kappale podcast tai äänikirja(n osa). Tämän katsotaan tapahtuvan, jos kappale on pidempi kuin {trackDuration} minuutti(a), tai jos kappaleen albumi on pidempi kuin {albumDuration} tunti(a), tai jos kappaleella on ainakin yksi näistä tyylilajeista: {genreList}\nToistonopeuden säätimet ovat tällöin esillä soittimen valikossa.\n\nEsillä:\nToistonopeuden säätimet ovat aina esillä soittimen valikossa.\n\nPiilotettu:\nToistonopeuden säätimet ovat aina piilossa soittimen valikossa.",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -1084,7 +1085,7 @@
     "@reportQueueToServer": {
         "description": "Label for the setting that toggles reporting of the current queue to the Jellyfin server"
     },
-    "reportQueueToServerSubtitle": "Kun valittu, Finamp lähettää nykyisen jonon palvelimelle. Tämä voi parantaa kauko-ohjausta ja sallii jonon palauttamisen palvelimen puolella. Aina päällä, kun 'Toista laitteella'-ominaisuus on käytössä.",
+    "reportQueueToServerSubtitle": "Kun valittu, FinampTube lähettää nykyisen jonon palvelimelle. Tämä voi parantaa kauko-ohjausta ja sallii jonon palauttamisen palvelimen puolella. Aina päällä, kun 'Toista laitteella'-ominaisuus on käytössä.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1655,7 +1656,7 @@
     "@enablePlayonTitle": {
         "description": "Label for the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
-    "enablePlayonSubtitle": "Kytkee Jellyfinin 'Toista laitteella'-ominaisuuden päälle. (Finampin etäohjaus toisella laitteella). Poista käytöstä, jos käänteinen välityspalvelin tai palvelin ei tue WebSocketeja.",
+    "enablePlayonSubtitle": "Kytkee Jellyfinin 'Toista laitteella'-ominaisuuden päälle. (FinampTubein etäohjaus toisella laitteella). Poista käytöstä, jos käänteinen välityspalvelin tai palvelin ei tue WebSocketeja.",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -1717,7 +1718,7 @@
         "description": "The title for the error screen that shows when startup fails."
     },
     "exportLogs": "Tallenna lokit",
-    "startupErrorCallToAction": "Ole hyvä ja luo tiketti osoitteessa \"github.com/jmshrv/finamp\", ja liitä mukaan lokitiedot (käytä nappia alla). Liitä myös näyttökuva tästä sivusta, jotta voimme korjata vian mahdollisimman sujuvasti.",
+    "startupErrorCallToAction": "Jos haluat ilmoittaa käynnistysongelmasta, tallenna lokit ja ota kuvakaappaus tästä sivusta.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -2054,7 +2055,7 @@
     "preferLocalNetworkEnableSwitchTitle": "Suosi paikallisverkkoa",
     "preferLocalNetworkPublicAddressSettingDescription": "Ensisijainen osoite, jota käytetään yhdistettäessä Jellyfin-palvelimelle",
     "preferLocalNetworkTargetAddressLocalSettingDescription": "Jellyfin-palvelimen kohdeosoite paikallisessa verkossasi",
-    "autoReloadQueueSubtitle": "Lataa jonon automaattisesti uudelleen kun lähde muuttuu (eli kun offline-tila kytketään päälle, tai palvelinosoite muuttuu esim verkon vaihdon takia). Jos kytketty pois päältä, Finamp kysyy tätä erikseen joka kerta.",
+    "autoReloadQueueSubtitle": "Lataa jonon automaattisesti uudelleen kun lähde muuttuu (eli kun offline-tila kytketään päälle, tai palvelinosoite muuttuu esim verkon vaihdon takia). Jos kytketty pois päältä, FinampTube kysyy tätä erikseen joka kerta.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -2066,7 +2067,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "clearQueueOnStopEventTitle": "Tyhjennä jono kun Finamp pysäytetään sovelluksen ulkopuolelta",
+    "clearQueueOnStopEventTitle": "Tyhjennä jono kun FinampTube pysäytetään sovelluksen ulkopuolelta",
     "@clearQueueOnStopEventTitle": {
         "description": "Title for the setting that controls if OS stop commands clear the queue."
     },
@@ -2132,7 +2133,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "Oletko varma, että haluat kytkeä palvelimen jaon päälle, vaikka olet offline-tilassa? Tämä saa Finampin lähettämään dataa paikallisverkossa.",
+    "serverSharingMenuConfirmationDialogText": "Oletko varma, että haluat kytkeä palvelimen jaon päälle, vaikka olet offline-tilassa? Tämä saa FinampTubein lähettämään dataa paikallisverkossa.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -2160,7 +2161,7 @@
     "@serverSharingMenuDescription": {
         "description": "Description text shown in the server sharing menu, right below the controls"
     },
-    "serverSharingMenuDetails": "Tämä toimii kuuntelemalla muiden asiakkaiden lähettämiä palvelimen löytöpyyntöjä paikallisverkossa, ja sitten vastaamalla noihin pyyntöihin Jellyfin palvelimen asetetulla osoittella.\nJos sinulla on sekä paikallinen, että julkinen osoite määritetty, Finamp lähettää molemmat pyytävälle clientille.",
+    "serverSharingMenuDetails": "Tämä toimii kuuntelemalla muiden asiakkaiden lähettämiä palvelimen löytöpyyntöjä paikallisverkossa, ja sitten vastaamalla noihin pyyntöihin Jellyfin palvelimen asetetulla osoittella.\nJos sinulla on sekä paikallinen, että julkinen osoite määritetty, FinampTube lähettää molemmat pyytävälle clientille.",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -2200,7 +2201,7 @@
     "@quickConnectAuthorizationMenuStateSubtitleFailed": {
         "description": "Subtitle for the quick connect authorization menu state info (above the input field) when the authorization was unsuccessful"
     },
-    "quickConnectAuthorizationMenuDescription": "Jos yrität kirjautua toiseen Jellyfin-clientiin pikayhdistämistä käyttäen, voit syöttää tai liittää 6-merkkisen koodin kenttään yllä. Tämä vahvistaa toisen clientin kirjautumisen, ja kirjaa tämän sisään samalla tilillä, jolla käytät Finampia.",
+    "quickConnectAuthorizationMenuDescription": "Jos yrität kirjautua toiseen Jellyfin-clientiin pikayhdistämistä käyttäen, voit syöttää tai liittää 6-merkkisen koodin kenttään yllä. Tämä vahvistaa toisen clientin kirjautumisen, ja kirjaa tämän sisään samalla tilillä, jolla käytät FinampTubeia.",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -2243,29 +2244,29 @@
     "@discordRPCIconSettingDescription": {
         "description": "Description for the setting that controls which Icon the discord RPC displays as a Fallback in case no public address is detected (it doenst matter what connection is active)."
     },
-    "discordRPCIconDark": "Finamp - Tumma",
+    "discordRPCIconDark": "FinampTube - Tumma",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with the Dark-Theme Background"
     },
-    "discordRPCIconBlack": "Finamp - Musta",
+    "discordRPCIconBlack": "FinampTube - Musta",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Black Background"
     },
-    "discordRPCIconLight": "Finamp - Valkoinen",
+    "discordRPCIconLight": "FinampTube - Valkoinen",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin - Läpinäkyvä",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - Läpinäkyvä",
+    "discordRPCIconTransparent": "FinampTube - Läpinäkyvä",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "Valkoinen Finamp - Läpinäkyvä",
+    "discordRPCIconWhiteTransparent": "Valkoinen FinampTube - Läpinäkyvä",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white FinampTube logo with a Transparent Background"
     },
     "autoExpandPlayerScreenTitle": "Avaa soitinnäkymä toiston alkaessa",
     "@autoExpandPlayerScreenTitle": {
@@ -2455,7 +2456,7 @@
     "@autoplayRestoredQueueSubtitle": {
         "description": "Subtitle for the setting that controls if restored queues automatically play."
     },
-    "missingBlurhashWarning": "Varoitus: Jellyfin-palvelin näyttää olevan väärin määritelty, eikä laske blurhash-arvoja.  Tämä estää Finampia poistamasta kuvien päällekkäisiä latauksia.  Korjaa palvelinasetukset ja suorita latausten korjaus.",
+    "missingBlurhashWarning": "Varoitus: Jellyfin-palvelin näyttää olevan väärin määritelty, eikä laske blurhash-arvoja.  Tämä estää FinampTubeia poistamasta kuvien päällekkäisiä latauksia.  Korjaa palvelinasetukset ja suorita latausten korjaus.",
     "@missingBlurhashWarning": {
         "description": "A warning message displayed on the downloads screen if the jellyfin server is missing blurhashes."
     },
@@ -2505,11 +2506,11 @@
     },
     "useMonochromeIcon": "Käytä yksiväristä logoa",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "Tämä vaikuttaa vain ikoniin sovelluksen sisällä, ei sovelluksen käynnistysikoniin.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "playbackActionPageMoveWithinQueue": "Siirrä jonon sisällä",
     "@playbackActionPageMoveWithinQueue": {
@@ -2851,11 +2852,11 @@
     "@voiceSearch": {
         "description": "Heading for the page that prompts the user to perform a voice search."
     },
-    "carPlaySiriHint": "Sano \"Hei Siri, toista [track/artist/album] Finampissa\"",
+    "carPlaySiriHint": "Sano \"Hei Siri, toista [track/artist/album] FinampTubeissa\"",
     "@carPlaySiriHint": {
         "description": "Hint text for how to use Siri to search in CarPlay."
     },
-    "carPlayLoginPrompt": "Avaa Finamp-sovellus puhelimessasi kirjautuaksesi Jellyfin-palvelimelle.",
+    "carPlayLoginPrompt": "Avaa FinampTube-sovellus puhelimessasi kirjautuaksesi Jellyfin-palvelimelle.",
     "@carPlayLoginPrompt": {
         "description": "Label shown when the user is trying to use CarPlay without being logged in."
     },
@@ -3421,7 +3422,7 @@
     },
     "libraryQualifierActive": "Aktiivinen",
     "@libraryQualifierActive": {
-        "description": "Label shown next to the currently selected library in the Finamp menu/drawer"
+        "description": "Label shown next to the currently selected library in the FinampTube menu/drawer"
     },
     "offlineSortFallback": "Lajittelutapa {onlineSort} on käytettävissä vain online-tilassa.  Palataan oletusjärjestykseen",
     "@offlineSortFallback": {
@@ -3660,7 +3661,7 @@
     "perTabGridModeScreen": "Aseta näkymätyyppi välilehtikohtaisesti",
     "perTabAlbumGrid": "Albumit vain ruudukossa",
     "quickSettingsScreen": "Pika-asetukset",
-    "quickSettingsScreenDescription": "Räätälöi Finamp mieleiseksesi näillä perusasetuksilla. Voit palata tänne milloin tahansa Asetukset-valikon kautta.",
+    "quickSettingsScreenDescription": "Räätälöi FinampTube mieleiseksesi näillä perusasetuksilla. Voit palata tänne milloin tahansa Asetukset-valikon kautta.",
     "quickSettingsTabsLink": "Järjestä ja piilota välilehtiä",
     "quickSettingsTranscodeLink": "Kaikki uudelleenkoodausasetukset",
     "quickSettingsLayoutLink": "Kaikki asettelu- ja teema-asetukset",
@@ -3706,7 +3707,7 @@
         "placeholders": {
             "path": {
                 "type": "String",
-                "example": "/storage/emulated/0/Android/data/com.unicornsonlsd.finamp/files"
+                "example": "/storage/emulated/0/Android/data/com.abdallatif.finamptube/files"
             }
         }
     },
@@ -3771,7 +3772,7 @@
     "@closeToTrayTitle": {
         "description": "Desktop only. Title of the setting that hides the window to the system tray instead of quitting when it is closed"
     },
-    "closeToTraySubtitle": "Pidä Finamp käynnissä ilmoitusalueella, kun ikkuna suljetaan. Voit sulkea sovelluksen ilmoitusalueen valikosta kohdasta \"Lopeta\".",
+    "closeToTraySubtitle": "Pidä FinampTube käynnissä ilmoitusalueella, kun ikkuna suljetaan. Voit sulkea sovelluksen ilmoitusalueen valikosta kohdasta \"Lopeta\".",
     "minimizeToTrayTitle": "Pienennä ilmoitusalueelle",
     "@minimizeToTrayTitle": {
         "description": "Desktop only. Title of the setting that hides the window to the system tray when it is minimized"
@@ -3783,18 +3784,18 @@
     },
     "startMinimizedToTrayTitle": "Käynnistä taustalla",
     "@startMinimizedToTrayTitle": {
-        "description": "Desktop only. Title of the setting that starts Finamp with the window hidden in the system tray"
+        "description": "Desktop only. Title of the setting that starts FinampTube with the window hidden in the system tray"
     },
-    "startMinimizedToTraySubtitle": "Käynnistä Finamp piilotettuna taustalle. Voit käyttää myös komentorivivalitsinta --minimized.",
-    "trayShowWindow": "Näytä Finamp",
+    "startMinimizedToTraySubtitle": "Käynnistä FinampTube piilotettuna taustalle. Voit käyttää myös komentorivivalitsinta --minimized.",
+    "trayShowWindow": "Näytä FinampTube",
     "@trayShowWindow": {
         "description": "System tray menu entry that shows the main window"
     },
-    "trayHideWindow": "Pienennä Finamp taustalle",
+    "trayHideWindow": "Pienennä FinampTube taustalle",
     "@trayHideWindow": {
         "description": "System tray menu entry that hides the main window to the tray"
     },
-    "trayQuit": "Lopeta Finamp",
+    "trayQuit": "Lopeta FinampTube",
     "@trayQuit": {
         "description": "System tray menu entry that fully quits the app"
     },
@@ -3802,7 +3803,7 @@
     "@trayNothingPlaying": {
         "description": "Disabled system tray menu entry shown in place of the current track when nothing is playing"
     },
-    "trayTooltipPlaying": "{track} - Finamp",
+    "trayTooltipPlaying": "{track} - FinampTube",
     "@trayTooltipPlaying": {
         "description": "System tray icon tooltip shown while a track is loaded",
         "placeholders": {

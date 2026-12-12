@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:finamp/models/finamp_models.dart';
+import 'package:finamp/utils/app_identity.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' show ClientException;
@@ -13,7 +14,7 @@ class ClientCertificateInstaller {
   static final isSupported = Platform.isAndroid;
 
   static final _logger = Logger('ClientCertificateInstaller');
-  static const _channel = MethodChannel('com.unicornsonlsd.finamp/client_certificate');
+  static const _channel = MethodChannel('$appPackageId/client_certificate');
 
   static const _certificateRequiredAlert = "TLSV1_ALERT_CERTIFICATE_REQUIRED";
 

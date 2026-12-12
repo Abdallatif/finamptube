@@ -20,7 +20,7 @@
         "description": "Heading for the account selection step during the login flow."
     },
     "genres": "ژانرها",
-    "aboutThanks": "از این‌که از فین‌امپ استفاده می‌کنید، سپاسگزاریم!",
+    "aboutThanks": "از این‌که از FinampTube استفاده می‌کنید، سپاسگزاریم!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -57,25 +57,26 @@
     "@selectMusicLibraries": {
         "description": "App bar title for library select screen"
     },
-    "finamp": "فین‌امپ",
+    "finamp": "FinampTube",
     "@finamp": {
-        "description": "App name, possibly translated"
+        "description": "App name"
     },
-    "about": "درباره‌ی فین‌امپ",
+    "aboutBasedOnFinamp": "بر پایهٔ Finamp.",
+    "about": "درباره‌ی FinampTube",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
-    "aboutContributionLink": "در فین‌امپ روی گیت‌هاب مشارکت کنید:",
+    "aboutContributionLink": "در FinampTube روی گیت‌هاب مشارکت کنید",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
-    "aboutTranslations": "فین‌امپ را در ترجمه به زبان خود یاری کنید:",
+    "aboutTranslations": "FinampTube را در ترجمه به زبان خود یاری کنید:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
     "loginFlowWelcomeHeading": "خوش آمدید به {styledName}",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to FinampTube'."
     },
     "loginFlowGetStarted": "آغاز کنید!",
     "@loginFlowGetStarted": {
@@ -439,7 +440,7 @@
         "placeholders": {
             "sourceCodeLink": {
                 "type": "String",
-                "example": "https://github.com/jmshrv/finamp"
+                "example": "https://github.com/Abdallatif/finamptube/tree/redesign"
             }
         }
     },
@@ -488,7 +489,7 @@
     "@skipToPreviousTrackButtonTooltip": {
         "description": "Tooltip for the button that skips to the beginning of the current track or to the previous track"
     },
-    "playbackSpeedControlSettingDescription": "خودکار:\nفین‌امپ تلاش می‌کند تا مشخص کند قطعه‌ای که شما در حال پخش کردن هستید پادپخش (پادکست) است یا کتاب صوتی. این مورد زمانی در نظر گرفته می‌شود که قطعه از {trackDuration} دقیقه بیشتر باشد، یا قطعه از {albumDuration} ساعت بیشتر باشد، یا به قطعه دست کم یکی از این ژانرها اختصاص داده شده باشد:‌{genreList}\nسپس واپایش‌های تندی پخش در منوی صفحه‌ی پخش نشان داده می‌شوند.\n\nنشان داده شده:\nواپایش‌های تندی پخش همیشه در منوی صفحه‌ی پخش نشان داده می‌شوند\n\nپنهان:\nواپایش‌های تندی پخش در منوی صفحه‌ی پخش همیشه پنهان باشند.",
+    "playbackSpeedControlSettingDescription": "خودکار:\nFinampTube تلاش می‌کند تا مشخص کند قطعه‌ای که شما در حال پخش کردن هستید پادپخش (پادکست) است یا کتاب صوتی. این مورد زمانی در نظر گرفته می‌شود که قطعه از {trackDuration} دقیقه بیشتر باشد، یا قطعه از {albumDuration} ساعت بیشتر باشد، یا به قطعه دست کم یکی از این ژانرها اختصاص داده شده باشد:‌{genreList}\nسپس واپایش‌های تندی پخش در منوی صفحه‌ی پخش نشان داده می‌شوند.\n\nنشان داده شده:\nواپایش‌های تندی پخش همیشه در منوی صفحه‌ی پخش نشان داده می‌شوند\n\nپنهان:\nواپایش‌های تندی پخش در منوی صفحه‌ی پخش همیشه پنهان باشند.",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -874,12 +875,12 @@
         }
     },
     "showUncensoredLogMessage": "این رخداد شامل اطلاعات ورود شماست. نمایش داده شود؟",
-    "reportQueueToServerSubtitle": "اگر فعال شود، فین‌امپ صف کنونی را به سرور می‌فرستد. این می‌تواند کنترل از راه دور را بهبود بخشد و امکان بازیابی صف در سمت سرور را فراهم کند. اگر ویژگی «پخش روی» فعال باشد، این گزینه همیشه فعال است.",
+    "reportQueueToServerSubtitle": "اگر فعال شود، FinampTube صف کنونی را به سرور می‌فرستد. این می‌تواند کنترل از راه دور را بهبود بخشد و امکان بازیابی صف در سمت سرور را فراهم کند. اگر ویژگی «پخش روی» فعال باشد، این گزینه همیشه فعال است.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
     "close": "بستن",
-    "noMusicLibrariesBody": "فین‌امپ هیچ کتاب‌خانه‌ی آهنگی پیدا نکرد. لطفاً مطمئن شوید که سرور Jellyfin شما دست کم یک کتاب‌خانه با نوع محتوای \"Music\" دارا باشد.",
+    "noMusicLibrariesBody": "FinampTube هیچ کتاب‌خانه‌ی آهنگی پیدا نکرد. لطفاً مطمئن شوید که سرور Jellyfin شما دست کم یک کتاب‌خانه با نوع محتوای \"Music\" دارا باشد.",
     "periodicPlaybackSessionUpdateFrequencySubtitle": "هر چند وقت وضعیت پخش کنونی به سرور فرستاده شود، به ثانیه. به خاطر اینکه از خروج نشست جلوگیری شود، این باید کمتر از ۵ دقیقه (۳۰۰ ثانیه) باشد.",
     "@periodicPlaybackSessionUpdateFrequencySubtitle": {
         "description": "Description of the setting that controls how frequently (in seconds) the current playback session is reported to the Jellyfin server"
@@ -1531,7 +1532,7 @@
     "@startupErrorTitle": {
         "description": "The title for the error screen that shows when startup fails."
     },
-    "startupErrorCallToAction": "لطفاً مسئله‌ای به همراه وقایع (از دکمه زیر استفاده کنید) و نماگرفت در \"github.com/jmshrv/finamp\" مطرح کنید تا بتوانیم در اسرع وقت آن را حل کنیم.",
+    "startupErrorCallToAction": "برای گزارش مشکل راه‌اندازی، گزارش‌های برنامه را ذخیره کنید و از این صفحه عکس بگیرید.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -1663,12 +1664,12 @@
     },
     "useMonochromeIcon": "استفاده از لوگو سیاه و سفید",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "amoledThemeSubtitle": "پالت رنگی تاریک را با سیاه مطلق جایگزین میکند.",
     "useMonochromeIconSubtitle": "فقط بر لوگو درون برنامه اثر میگزارد، نه ایکون برنامه.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "radio": "رادیو",
     "@radio": {

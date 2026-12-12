@@ -1,6 +1,7 @@
 import 'package:finamp/components/Buttons/cta_medium.dart';
 import 'package:finamp/components/Buttons/simple_button.dart';
 import 'package:finamp/components/HomeScreen/home_screen_content.dart';
+import 'package:finamp/components/HomeScreen/song_feed.dart';
 import 'package:finamp/components/MusicScreen/item_card.dart';
 import 'package:finamp/components/MusicScreen/item_wrapper.dart';
 import 'package:finamp/components/finamp_app_bar_back_button.dart';
@@ -49,6 +50,7 @@ class _HomeScreenSettingsScreenState extends State<HomeScreenSettingsScreen> {
                   constraints: const BoxConstraints(maxWidth: minWidthForInlineLayout),
                   child: Column(
                     children: [
+                      const SongMixSelector(),
                       QuickActionsSelector(useInlineLayout: constraints.maxWidth > minWidthForInlineLayout),
                       HomeScreenSectionsSelector(useInlineLayout: constraints.maxWidth > minWidthForInlineLayout),
                     ],

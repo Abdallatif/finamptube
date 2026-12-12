@@ -148,6 +148,7 @@ class FinampSettingsHelper {
     FinampSettings finampSettingsTemp = finampSettings;
 
     finampSettingsTemp.homeScreenConfiguration = DefaultSettings.homeScreenConfiguration;
+    finampSettingsTemp.homeSongMix = DefaultSettings.homeSongMix;
 
     Hive.box<FinampSettings>("FinampSettings").put("FinampSettings", finampSettingsTemp);
   }

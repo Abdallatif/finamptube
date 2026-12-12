@@ -22,6 +22,7 @@ import 'package:finamp/services/jellyfin_api_helper.dart';
 import 'package:finamp/services/music_player_background_task.dart';
 import 'package:finamp/services/playback_history_service.dart';
 import 'package:finamp/services/radio_service_helper.dart';
+import 'package:finamp/utils/app_identity.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -103,6 +104,7 @@ class QueueService {
   static const int _maxSavedQueues = 60;
 
   final _initialQueueLoad = Completer<void>();
+  Future<void> _singleSongAction = Future.value();
 
   static int get queueRadioLimit =>
       ((FinampSettingsHelper.finampSettings.playerQueueLimit ?? DefaultSettings.playerQueueLimit) * 0.5).ceil();
@@ -322,7 +324,7 @@ class QueueService {
           .toList(),
     );
     // _audioHandler.queueTitle.add(_order.originalSource.name.toString());
-    _audioHandler.queueTitle.add("Finamp");
+    _audioHandler.queueTitle.add(appDisplayName);
 
     if (_savedQueueState == SavedQueueState.saving) {
       // Keep the seek position unless the track changed, otherwise a paused queue restores from the start
@@ -452,7 +454,7 @@ class QueueService {
   Future<bool> _hasInitialPlayLink() async {
     try {
       final initialLink = await AppLinks().getInitialLink();
-      return initialLink != null && initialLink.host == "play";
+      return initialLink != null && initialLink.scheme == appLinkScheme && initialLink.host == "play";
     } catch (_) {
       return false;
     }
@@ -981,7 +983,7 @@ class QueueService {
 
       if (beginPlaying) {
         // don't await this, because it will not return until playback is finished
-        unawaited(_audioHandler.play(disableFade: true));
+        unawaited(_audioHandler.play(disableFade: true, fromQueue: true));
       } else if (!Platform.isAndroid && !Platform.isIOS) {
         unawaited(_audioHandler.pause(disableFade: true));
       }
@@ -1130,6 +1132,58 @@ class QueueService {
     } catch (e) {
       _queueServiceLogger.severe(e);
       rethrow;
+    }
+  }
+
+  /// Inserts a selected song after the current item, then optionally plays it.
+  /// A song selected with an empty queue starts playback either way.
+  Future<void> playSingleSong(jellyfin_models.BaseItemDto track, {required bool immediately}) {
+    final action = _singleSongAction.then((_) => _playSingleSong(track, immediately: immediately));
+    _singleSongAction = action.then<void>((_) {}, onError: (Object _, StackTrace _) {});
+    return action;
+  }
+
+  Future<void> _playSingleSong(jellyfin_models.BaseItemDto track, {required bool immediately}) async {
+    await initialQueueLoaded;
+    final source = QueueItemSource.fromBaseItem(track);
+    if (_audioHandler.audioSources.isEmpty) {
+      return startPlayback(items: [track], source: source);
+    }
+
+    // Reopening the current song should keep its position and queue entry.
+    if (immediately && _currentTrack?.baseItemId == track.id) {
+      if (_audioHandler.paused) {
+        unawaited(_audioHandler.play(disableFade: true, fromQueue: true));
+      }
+      return;
+    }
+
+    final item = FinampQueueItem(
+      item: await generateMediaItem(track, contextNormalizationGain: source.contextNormalizationGain),
+      source: QueueItemSource.fromBaseItem(track, type: QueueItemSourceType.nextUp),
+      type: QueueItemQueueType.nextUp,
+    );
+    if (!await _audioHandler.insertFinampQueueItemAfterCurrent(item)) {
+      return startPlayback(items: [track], source: source);
+    }
+    if (_savedQueueState.isPending) {
+      _savedQueueState = SavedQueueState.saving;
+    }
+
+    var play = false;
+    try {
+      if (immediately) {
+        final index = _audioHandler.sequenceState.effectiveSequence.indexWhere((entry) => identical(entry.tag, item));
+        if (index >= 0) {
+          await _audioHandler.skipToIndex(index);
+          play = true;
+        }
+      }
+    } finally {
+      _buildQueueFromNativePlayerQueue();
+    }
+    if (play) {
+      unawaited(_audioHandler.play(disableFade: true, fromQueue: true));
     }
   }
 
@@ -1337,7 +1391,10 @@ class QueueService {
   Future<void> reorderByOffset(int oldOffset, int newOffset) async {
     _queueServiceLogger.fine("Reordering queue item at offset $oldOffset to offset $newOffset");
 
-    if (playbackOrder == FinampPlaybackOrder.shuffled) {
+    // Next Up must stay contiguous in the native playlist for saving,
+    // clearing and switching shuffle off. Move those sources themselves.
+    bool inNextUp(int offset) => offset > 0 && offset <= _queueNextUp.length;
+    if (playbackOrder == FinampPlaybackOrder.shuffled && !(inNextUp(oldOffset) && inNextUp(newOffset))) {
       final newShuffleOrder = [..._shuffleOrder.indices];
       final int itemToMove = newShuffleOrder.removeAt(_currentQueueIndex + oldOffset);
       newShuffleOrder.insert(_currentQueueIndex + newOffset, itemToMove);
@@ -1348,8 +1405,8 @@ class QueueService {
         _shuffleOrder.overrideShuffle(null);
       }
     } else {
-      final oldIndex = _currentQueueIndex + oldOffset;
-      final newIndex = _currentQueueIndex + newOffset;
+      final oldIndex = getActualIndexByLinearIndex(_currentQueueIndex + oldOffset);
+      final newIndex = getActualIndexByLinearIndex(_currentQueueIndex + newOffset);
 
       await _audioHandler.moveFinampQueueItem(oldIndex, newIndex);
     }
@@ -1801,8 +1858,17 @@ class NextUpShuffleOrder extends ShuffleOrder {
     // _queueService!.queueServiceLogger.finest("Shuffled indices: $indicesString");
     // _queueService!.queueServiceLogger.finest("Current Track: ${queueInfo.currentTrack}");
 
-    if (index >= indices.length) {
-      // handle appending to the queue
+    final atEnd = index >= indices.length;
+    // A Next Up insertion can land at the end of the native queue while its
+    // predecessor still has songs after it in the shuffled order.
+    final appendedSource = atEnd && index > 0
+        ? GetIt.instance<MusicPlayerBackgroundTask>().audioSources.elementAtOrNull(index)
+        : null;
+    final isNextUp = switch (appendedSource) {
+      IndexedAudioSource(tag: FinampQueueItem(type: QueueItemQueueType.nextUp)) => true,
+      _ => false,
+    };
+    if (atEnd && !isNextUp) {
       insertionPoint = indices.length;
     } else {
       // handle adding to Next Up

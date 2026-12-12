@@ -5,6 +5,7 @@ import 'package:chopper/chopper.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:finamp/models/finamp_models.dart';
 import 'package:finamp/services/http_aggregate_logging_interceptor.dart';
+import 'package:finamp/utils/app_identity.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/io_client.dart' as http;
@@ -331,6 +332,8 @@ abstract class JellyfinApi extends ChopperService {
     @Query("ParentId") BaseItemId? parentId,
     @Query("Recursive") bool? recursive,
     @Query("Fields") String? fields = defaultFields,
+    @Query("StartIndex") int? startIndex,
+    @Query("Limit") int? limit,
   });
 
   /// Creates a new playlist.
@@ -610,6 +613,7 @@ abstract class JellyfinApi extends ChopperService {
     return ChopperClient(
       client: http.IOClient(
         HttpClient()
+          ..userAgent = appDisplayName
           ..connectionTimeout = const Duration(
             seconds: 10,
           ), // if we don't get a response by then, it's probably not worth it to wait any longer. this prevents the server connection test from taking too long
@@ -729,7 +733,7 @@ Future<String> getAuthHeader({required String deviceId}) async {
     authHeader = '${authHeader}Token="${finampUserHelper.currentUser!.accessToken}", ';
   }
 
-  authHeader = '${authHeader}Client="Finamp", ';
+  authHeader = '${authHeader}Client="$appDisplayName", ';
 
   final deviceInfo = await getDeviceInfo(deviceId: deviceId);
   authHeader = '${authHeader}Device="${deviceInfo.name}",DeviceId="${deviceInfo.id}", ';

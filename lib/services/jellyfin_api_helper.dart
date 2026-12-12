@@ -9,6 +9,7 @@ import 'package:finamp/components/global_snackbar.dart';
 import 'package:finamp/services/client_certificate_installer.dart';
 import 'package:finamp/services/finamp_logs_helper.dart';
 import 'package:finamp/services/http_aggregate_logging_interceptor.dart';
+import 'package:finamp/utils/app_identity.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -394,6 +395,8 @@ class JellyfinApiHelper {
           includeItemTypes: includeItemTypes,
           recursive: recursive,
           fields: fields,
+          startIndex: startIndex,
+          limit: limit,
         );
         //FIXME this check will break for mixed item types
       } else if (includeItemTypes == "MusicArtist") {
@@ -1183,7 +1186,11 @@ class JellyfinApiHelper {
   Future<bool> _pingSpecificServer(String url) async {
     final client = ChopperClient(
       baseUrl: Uri.tryParse(url),
-      client: http.IOClient(HttpClient()..connectionTimeout = const Duration(seconds: 3)),
+      client: http.IOClient(
+        HttpClient()
+          ..userAgent = appDisplayName
+          ..connectionTimeout = const Duration(seconds: 3),
+      ),
       interceptors: [jellyfin_api.JellyfinSpecificInterceptor(url), HttpAggregateLoggingInterceptor()],
       converter: JsonConverter(),
     );

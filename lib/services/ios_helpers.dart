@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:finamp/utils/app_identity.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logging/logging.dart';
@@ -14,15 +15,15 @@ import 'queue_service.dart';
 
 final _logger = Logger('IosHelpers');
 
-/// Queries Siri sends when the user names no specific media, like "Play music on Finamp".
+/// Queries Siri sends when the user names no specific media, like "Play music on FinampTube".
 const _genericMediaQueries = {'music', 'some music', 'my music', 'songs', 'something'};
 
 /// Handles Siri media intent commands from iOS.
 ///
-/// This enables voice commands like "Hey Siri, play [track/artist] on Finamp"
+/// This enables voice commands like "Hey Siri, play [track/artist] on FinampTube"
 /// from anywhere on iOS (phone, CarPlay, AirPods, etc.).
 class IosSiriHandler {
-  static const _siriIntentChannel = MethodChannel('com.unicornsonlsd.finamp-ios/siri_intent');
+  static const _siriIntentChannel = MethodChannel('$appPackageId-ios/siri_intent');
 
   /// Sets up the method channel handler for Siri media intents.
   /// Should be called once during app initialization.
@@ -47,7 +48,7 @@ class IosSiriHandler {
     _logger.info("Siri intent handler set up");
   }
 
-  /// Handles Siri "Play X on Finamp" voice commands by delegating to
+  /// Handles Siri "Play X on FinampTube" voice commands by delegating to
   /// Android Auto's search engine, which has sophisticated metadata-driven
   /// type detection, multi-type ranking, playlist preference, and artist filtering.
   ///
@@ -179,7 +180,7 @@ class IosSiriHandler {
     return true;
   }
 
-  /// Handles Siri "Search for X on Finamp" voice commands
+  /// Handles Siri "Search for X on FinampTube" voice commands
   static Future<void> _handleSearchMedia(Map<dynamic, dynamic>? arguments) async {
     if (arguments == null) {
       _logger.warning("Siri searchMedia called with null arguments");

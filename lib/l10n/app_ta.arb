@@ -1,7 +1,7 @@
 {
-    "finamp": "பொருள்",
+    "finamp": "FinampTube",
     "@finamp": {
-        "description": "App name, possibly translated"
+        "description": "App name"
     },
     "finampTagline": "ஒரு திறந்த மூல செல்லிஃபின் மியூசிக் பிளேயர்",
     "@finampTagline": {
@@ -229,11 +229,12 @@
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
-    "aboutThanks": "ஃபினாம்பைப் பயன்படுத்தியதற்கு நன்றி!",
+    "aboutThanks": "FinampTube பயன்பாட்டைப் பயன்படுத்தியதற்கு நன்றி!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
-    "about": "Finamp பற்றி சில தகவல்கள்",
+    "aboutBasedOnFinamp": "Finamp அடிப்படையில் உருவாக்கப்பட்டது.",
+    "about": "FinampTube பற்றி சில தகவல்கள்",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -241,9 +242,9 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutContributionLink": "கிட்அப்பில் ஃபினாம்பிற்கு பங்களிக்கவும்:",
+    "aboutContributionLink": "கிட்அப்பில் FinampTube பயன்பாட்டிற்கு பங்களிக்கவும்",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "back": "பின்",
     "@back": {
@@ -251,7 +252,7 @@
     },
     "loginFlowWelcomeHeading": "{styledName} க்கு வருக",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to FinampTube'."
     },
     "loginFlowSlogan": "உங்கள் இசை, நீங்கள் விரும்பும் விதம்.",
     "@loginFlowSlogan": {
@@ -462,7 +463,7 @@
         "placeholders": {
             "sourceCodeLink": {
                 "type": "String",
-                "example": "https://github.com/jmshrv/finamp"
+                "example": "https://github.com/Abdallatif/finamptube/tree/redesign"
             }
         }
     },
@@ -503,7 +504,7 @@
     "@speed": {
         "description": "Used as a placeholder in the input of the playback speed menu"
     },
-    "playbackSpeedControlSettingDescription": "தானியங்கி:\n நீங்கள் விளையாடும் பாடல் போட்காச்ட் அல்லது (ஒரு பகுதி) ஆடியோபுக்கா என்பதை அடையாளம் காண ஃபினாம்ப் முயற்சிக்கிறார். டிராக் {trackDuration} நிமிடங்களை விட நீளமாக இருந்தால், டிராக்கின் ஆல்பம் {albumDuration} மணிநேரங்களை விட நீளமாக இருந்தால், அல்லது பாதையில் இந்த வகைகளில் ஏதேனும் ஒன்று ஒதுக்கப்பட்டிருந்தால்: {genreList}\n பிளேபேக் வேகக் கட்டுப்பாடுகள் பின்னர் பிளேயர் திரை பட்டியலில் காண்பிக்கப்படும்.\n\n காட்டப்பட்டுள்ளது:\n பிளேபேக் வேகக் கட்டுப்பாடுகள் எப்போதும் பிளேயர் திரை பட்டியலில் காண்பிக்கப்படும்.\n\n மறைக்கப்பட்ட:\n பிளேயர் திரை பட்டியலில் உள்ள பிளேபேக் வேகக் கட்டுப்பாடுகள் எப்போதும் மறைக்கப்படுகின்றன.",
+    "playbackSpeedControlSettingDescription": "தானியங்கி:\n நீங்கள் விளையாடும் பாடல் போட்காச்ட் அல்லது (ஒரு பகுதி) ஆடியோபுக்கா என்பதை அடையாளம் காண FinampTube முயற்சிக்கிறார். டிராக் {trackDuration} நிமிடங்களை விட நீளமாக இருந்தால், டிராக்கின் ஆல்பம் {albumDuration} மணிநேரங்களை விட நீளமாக இருந்தால், அல்லது பாதையில் இந்த வகைகளில் ஏதேனும் ஒன்று ஒதுக்கப்பட்டிருந்தால்: {genreList}\n பிளேபேக் வேகக் கட்டுப்பாடுகள் பின்னர் பிளேயர் திரை பட்டியலில் காண்பிக்கப்படும்.\n\n காட்டப்பட்டுள்ளது:\n பிளேபேக் வேகக் கட்டுப்பாடுகள் எப்போதும் பிளேயர் திரை பட்டியலில் காண்பிக்கப்படும்.\n\n மறைக்கப்பட்ட:\n பிளேயர் திரை பட்டியலில் உள்ள பிளேபேக் வேகக் கட்டுப்பாடுகள் எப்போதும் மறைக்கப்படுகின்றன.",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -879,7 +880,7 @@
     "@reportQueueToServer": {
         "description": "Label for the setting that toggles reporting of the current queue to the Jellyfin server"
     },
-    "reportQueueToServerSubtitle": "இயக்கப்பட்டால், ஃபினாம்ப் தற்போதைய வரிசையை சேவையகத்திற்கு அனுப்பும். இது தொலை கட்டுப்பாட்டை மேம்படுத்தலாம் மற்றும் வரிசையை சேவையக பக்க மறுசீரமைப்பை அனுமதிக்கும். 'ப்ளே ஆன்' நற்பொருத்தம் இயக்கப்பட்டிருந்தால் எப்போதும் இயக்கப்படும்.",
+    "reportQueueToServerSubtitle": "இயக்கப்பட்டால், FinampTube தற்போதைய வரிசையை சேவையகத்திற்கு அனுப்பும். இது தொலை கட்டுப்பாட்டை மேம்படுத்தலாம் மற்றும் வரிசையை சேவையக பக்க மறுசீரமைப்பை அனுமதிக்கும். 'ப்ளே ஆன்' நற்பொருத்தம் இயக்கப்பட்டிருந்தால் எப்போதும் இயக்கப்படும்.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -925,7 +926,7 @@
     "@noMusicLibrariesTitle": {
         "description": "Title for message that shows on the views screen when no music libraries could be found."
     },
-    "noMusicLibrariesBody": "ஃபினாம்பால் எந்த இசை நூலகங்களையும் கண்டுபிடிக்க முடியவில்லை. உங்கள் செல்லிஃபின் சேவையகத்தில் \"இசை\" என அமைக்கப்பட்ட உள்ளடக்க வகையுடன் குறைந்தது ஒரு நூலகத்தையாவது இருப்பதை உறுதிப்படுத்தவும்.",
+    "noMusicLibrariesBody": "FinampTube பயன்பாட்டால் எந்த இசை நூலகங்களையும் கண்டுபிடிக்க முடியவில்லை. உங்கள் செல்லிஃபின் சேவையகத்தில் \"இசை\" என அமைக்கப்பட்ட உள்ளடக்க வகையுடன் குறைந்தது ஒரு நூலகத்தையாவது இருப்பதை உறுதிப்படுத்தவும்.",
     "refresh": "புதுப்பிப்பு",
     "moreInfo": "மேலும் செய்தி",
     "volumeNormalizationSettingsTitle": "தொகுதி இயல்பாக்கம்",
@@ -1498,7 +1499,7 @@
     "@albumScreen": {
         "description": "Name for the view/screen that shows albums"
     },
-    "startupErrorCallToAction": "பதிவுகள் (கீழே உள்ள பொத்தானைப் பயன்படுத்தவும்) மற்றும் இந்த பக்கத்தின் திரை சாட்டுடன் \"github.com/jmshrv/finamp\" இல் ஒரு சிக்கலை உருவாக்கவும், இதன் மூலம் அதை விரைவில் சரிசெய்ய முடியும்.",
+    "startupErrorCallToAction": "தொடக்கச் சிக்கலைப் புகாரளிக்க, பதிவுகளைச் சேமித்து இந்தப் பக்கத்தின் திரைப்பிடிப்பை எடுக்கவும்.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -1623,7 +1624,7 @@
     "@enablePlayonTitle": {
         "description": "Label for the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
-    "enablePlayonSubtitle": "செல்லிஃபின் 'பிளே ஆன்' அம்சத்தை இயக்குகிறது (மற்றொரு வாடிக்கையாளரிடமிருந்து தொலை-கட்டுப்படுத்தும் நிதி). உங்கள் தலைகீழ் பதிலாள் அல்லது சேவையகம் வெப்சாக்கெட்டுகளை ஆதரிக்கவில்லை என்றால் இதை முடக்கு.",
+    "enablePlayonSubtitle": "செல்லிஃபின் 'பிளே ஆன்' அம்சத்தை இயக்குகிறது (மற்றொரு கிளையண்டிலிருந்து FinampTube பயன்பாட்டைத் தொலைவிலிருந்து கட்டுப்படுத்தலாம்). உங்கள் தலைகீழ் பதிலாள் அல்லது சேவையகம் வெப்சாக்கெட்டுகளை ஆதரிக்கவில்லை என்றால் இதை முடக்கு.",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -2071,7 +2072,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "autoReloadQueueSubtitle": "மூல மாறும்போது (அதாவது இணைப்பில்லாத பயன்முறை இயக்கப்பட்ட அல்லது சேவையக முகவரி சுவிட்ச்) தானாக வரிசையை மீண்டும் ஏற்றவும். முடக்கப்பட்டால், அதற்கு பதிலாக ஃபினாம்ப் உங்களைத் தூண்டும்.",
+    "autoReloadQueueSubtitle": "மூல மாறும்போது (அதாவது இணைப்பில்லாத பயன்முறை இயக்கப்பட்ட அல்லது சேவையக முகவரி சுவிட்ச்) தானாக வரிசையை மீண்டும் ஏற்றவும். முடக்கப்பட்டால், அதற்கு பதிலாக FinampTube உங்களைத் தூண்டும்.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -2160,7 +2161,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "நீங்கள் இணைப்பில்லாத பயன்முறையில் இருந்தாலும் சேவையக பகிர்வை இயக்க விரும்புகிறீர்களா? இது உள்ளக நெட்வொர்க்கில் தரவை அனுப்ப ஃபினாம்ப் வழிவகுக்கும்.",
+    "serverSharingMenuConfirmationDialogText": "நீங்கள் இணைப்பில்லாத பயன்முறையில் இருந்தாலும் சேவையக பகிர்வை இயக்க விரும்புகிறீர்களா? இது உள்ளக நெட்வொர்க்கில் தரவை அனுப்ப FinampTube வழிவகுக்கும்.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -2228,7 +2229,7 @@
     "@quickConnectAuthorizationMenuStateSubtitleFailed": {
         "description": "Subtitle for the quick connect authorization menu state info (above the input field) when the authorization was unsuccessful"
     },
-    "quickConnectAuthorizationMenuDescription": "விரைவு இணைப்பு வழியாக மற்றொரு செல்லிஃபின் கிளையண்டில் உள்நுழைய முயற்சிக்கிறீர்கள் என்றால், மேலே உள்ள புலத்தில் 6 இலக்க குறியீட்டை உள்ளிடலாம் அல்லது ஒட்டலாம். இது மற்ற கிளையண்டின் கோரிக்கையில் அடையாளத்தை அங்கீகரிக்கும், மேலும் நீங்கள் ஃபினாம்பிற்குப் பயன்படுத்தும் அதே கணக்கில் உங்களை உள்நுழைக.",
+    "quickConnectAuthorizationMenuDescription": "விரைவு இணைப்பு வழியாக மற்றொரு செல்லிஃபின் கிளையண்டில் உள்நுழைய முயற்சிக்கிறீர்கள் என்றால், மேலே உள்ள புலத்தில் 6 இலக்க குறியீட்டை உள்ளிடலாம் அல்லது ஒட்டலாம். இது மற்ற கிளையண்டின் கோரிக்கையில் அடையாளத்தை அங்கீகரிக்கும், மேலும் நீங்கள் FinampTube பயன்பாட்டிற்குப் பயன்படுத்தும் அதே கணக்கில் உங்களை உள்நுழைக.",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -2262,15 +2263,15 @@
     },
     "discordRPCIconDark": "பொருள் - இருண்ட",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with the Dark-Theme Background"
     },
     "discordRPCIconBlack": "பொருள் - கருப்பு",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Black Background"
     },
     "discordRPCIconLight": "பொருள் - வெள்ளை",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a White Background"
     },
     "discordRPCIconJFTransparent": "செல்லிஃபின் - வெளிப்படையானது",
     "@discordRPCIconJFTransparent": {
@@ -2278,11 +2279,11 @@
     },
     "discordRPCIconTransparent": "பொருள் - வெளிப்படையானது",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Transparent Background"
     },
     "discordRPCIconWhiteTransparent": "வெள்ளை பொருள் - வெளிப்படையானது",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white FinampTube logo with a Transparent Background"
     },
     "autoExpandPlayerScreenTitle": "பிளேபேக் தொடக்கத்தில் பிளேயர் திரையைத் திறக்கவும்",
     "@autoExpandPlayerScreenTitle": {
@@ -2343,11 +2344,11 @@
     },
     "useMonochromeIcon": "மோனோக்ரோம் லோகோவைப் பயன்படுத்தவும்",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "இது பயன்பாட்டில் உள்ள ஐகானை மட்டுமே பாதிக்கும், துவக்கி ஐகானை அல்ல.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "defaultWord": "இயல்புநிலை",
     "useDefaultButton": "இயல்புநிலை உச்சரிப்பு நிறத்திற்கு மீட்டமைக்கவும்",
@@ -2710,7 +2711,7 @@
     "@autoplayRestoredQueueSubtitle": {
         "description": "Subtitle for the setting that controls if restored queues automatically play."
     },
-    "missingBlurhashWarning": "எச்சரிக்கை: செல்லிஃபின் சேவையகம் தவறாக உள்ளமைக்கப்பட்டதாகத் தெரிகிறது மற்றும் மங்கலானதைக் கணக்கிடவில்லை. இது படப் பதிவிறக்கங்களை நகலெடுப்பதில் இருந்து Finamp ஐத் தடுக்கிறது. தயவு செய்து சர்வரை சரிசெய்து பதிவிறக்கம் பழுதுபார்க்கவும்.",
+    "missingBlurhashWarning": "எச்சரிக்கை: செல்லிஃபின் சேவையகம் தவறாக உள்ளமைக்கப்பட்டதாகத் தெரிகிறது மற்றும் மங்கலானதைக் கணக்கிடவில்லை. இது படப் பதிவிறக்கங்களை நகலெடுப்பதில் இருந்து FinampTube ஐத் தடுக்கிறது. தயவு செய்து சர்வரை சரிசெய்து பதிவிறக்கம் பழுதுபார்க்கவும்.",
     "@missingBlurhashWarning": {
         "description": "A warning message displayed on the downloads screen if the jellyfin server is missing blurhashes."
     },
@@ -3426,17 +3427,17 @@
     },
     "libraryQualifierActive": "செயலில்",
     "@libraryQualifierActive": {
-        "description": "Label shown next to the currently selected library in the Finamp menu/drawer"
+        "description": "Label shown next to the currently selected library in the FinampTube menu/drawer"
     },
     "voiceSearch": "குரல் தேடல்",
     "@voiceSearch": {
         "description": "Heading for the page that prompts the user to perform a voice search."
     },
-    "carPlaySiriHint": "\"ஏ சிரி, ஃபினாம்பில் [ட்ராக்/ஆர்ட்டிச்ட்/ஆல்பம்] பிளே செய்\"",
+    "carPlaySiriHint": "\"ஏ சிரி, FinampTube பயன்பாட்டில் [ட்ராக்/ஆர்ட்டிச்ட்/ஆல்பம்] பிளே செய்\"",
     "@carPlaySiriHint": {
         "description": "Hint text for how to use Siri to search in CarPlay."
     },
-    "carPlayLoginPrompt": "உங்கள் செல்லிஃபின் சர்வரில் உள்நுழைய உங்கள் மொபைலில் Finamp பயன்பாட்டைத் திறக்கவும்.",
+    "carPlayLoginPrompt": "உங்கள் செல்லிஃபின் சர்வரில் உள்நுழைய உங்கள் மொபைலில் FinampTube பயன்பாட்டைத் திறக்கவும்.",
     "@carPlayLoginPrompt": {
         "description": "Label shown when the user is trying to use CarPlay without being logged in."
     },

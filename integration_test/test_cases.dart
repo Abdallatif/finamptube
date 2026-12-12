@@ -2,12 +2,11 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dbus/dbus.dart';
-import 'package:finamp/components/AlbumScreen/album_screen_content.dart';
 import 'package:finamp/components/Buttons/cta_huge.dart';
 import 'package:finamp/components/LoginScreen/login_server_selection_page.dart';
-import 'package:finamp/components/MusicScreen/item_wrapper.dart';
+import 'package:finamp/components/song_card.dart';
 import 'package:finamp/main.dart' as app;
-import 'package:finamp/menus/components/playbackActions/playback_actions.dart';
+import 'package:finamp/screens/player_screen.dart';
 import 'package:finamp/screens/login_screen.dart';
 import 'package:finamp/screens/music_screen.dart';
 import 'package:finamp/services/finamp_settings_helper.dart';
@@ -154,19 +153,10 @@ void main() async {
       await tester.pump();
       FinampSetters.setAllowSplitScreen(false);
 
-      final album = find.byType(ItemWrapper);
-      await tester.waitFor(album);
-      await tester.tap(album.first);
-
-      final trackList = find.byType(TracksSliverList);
-      await tester.waitFor(trackList);
-      await tester.pumpAndSettle();
-
-      final playButton = find.byType(PlayPlaybackAction);
-      await tester.tap(playButton);
-      await tester.pump();
-
-      final playerScreen = find.byKey(Key("NowPlayingBar"));
+      final cards = find.byType(SongCard);
+      await tester.waitFor(cards);
+      await tester.tap(cards.first);
+      final playerScreen = find.byType(PlayerScreen);
       await tester.waitFor(playerScreen);
       await tester.pump();
 

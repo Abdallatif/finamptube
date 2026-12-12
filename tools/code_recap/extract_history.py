@@ -177,7 +177,7 @@ def main():
         }
 
         if fetchGithubUsername:
-            commit_entry["name"] = get_github_username_from_commit("jmshrv/finamp", c_hash, a_name)
+            commit_entry["name"] = get_github_username_from_commit("Abdallatif/finamptube", c_hash, a_name)
 
         history_data.append(commit_entry)
 

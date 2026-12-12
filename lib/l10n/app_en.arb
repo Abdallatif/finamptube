@@ -1,7 +1,23 @@
 {
-    "finamp": "Finamp",
+    "aboutBasedOnFinamp": "Based on Finamp and the work of its contributors.",
+    "songFeedForYou": "For you",
+    "songFeedPlaylists": "From playlists",
+    "songFeedMix": "Home recommendations",
+    "songFeedMixHint": "Mix familiar songs with discoveries, revisit your most played tracks, or rotate through playlists.",
+    "songFeedEmpty": "No songs in this library yet.",
+    "songFeedEmptyPlaylists": "Add songs to a playlist to see them here.",
+    "songFeedEmptyOffline": "Download songs to listen offline.",
+    "songFeedRelated": "Suggested songs",
+    "songFeedEmptyRelated": "No other songs found.",
+    "songFeedSearch": "Search songs or artists",
+    "songFeedSearchHint": "English, العربية, 3arabizi",
+    "songFeedPlaying": "Now playing",
+    "songFeedFullScreen": "Full screen",
+    "songFeedExitFullScreen": "Exit full screen",
+    "songFeedMore": "More",
+    "finamp": "FinampTube",
     "@finamp": {
-        "description": "App name, possibly translated"
+        "description": "App name"
     },
     "finampTagline": "An open source Jellyfin music player",
     "@finampTagline": {
@@ -11,7 +27,7 @@
     "@startupErrorTitle": {
         "description": "The title for the error screen that shows when startup fails."
     },
-    "startupErrorCallToAction": "Please create an issue on \"github.com/jmshrv/finamp\" with the logs (use the button below) and a screenshot of this page, so that we can fix it as quickly as possible.",
+    "startupErrorCallToAction": "To report a startup problem, save the logs and take a screenshot of this page.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -19,7 +35,7 @@
     "@startupErrorWorkaround": {
         "description": "The subtitle for how to manually recover from a startup error"
     },
-    "about": "About Finamp",
+    "about": "About FinampTube",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -27,19 +43,19 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutContributionLink": "Contribute to Finamp on GitHub:",
+    "aboutContributionLink": "Contribute to FinampTube on GitHub",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "Read the latest release notes:",
     "@aboutReleaseNotes": {
         "description": "Link to the release notes, shown in the about screen."
     },
-    "aboutTranslations": "Help translate Finamp into your language:",
+    "aboutTranslations": "Help translate FinampTube into your language:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
-    "aboutThanks": "Thank you for using Finamp!",
+    "aboutThanks": "Thank you for using FinampTube!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -49,7 +65,7 @@
         "placeholders": {
             "styledName": {
                 "type": "String",
-                "example": "Finamp"
+                "example": "FinampTube"
             }
         }
     },
@@ -443,7 +459,7 @@
         "placeholders": {
             "sourceCodeLink": {
                 "type": "String",
-                "example": "https://github.com/jmshrv/finamp"
+                "example": "https://github.com/Abdallatif/finamptube/tree/redesign"
             }
         }
     },
@@ -490,7 +506,7 @@
     "@playbackSpeedControlSettingSubtitle": {
         "description": "Subtitle for the playback speed visibility setting"
     },
-    "playbackSpeedControlSettingDescription": "Automatic:\nFinamp tries to identify whether the track you are playing is a podcast or (part of) an audiobook. This is considered to be the case if the track is longer than {trackDuration} minutes, if the track''s album is longer than {albumDuration} hours, or if the track has at least one of these genres assigned: {genreList}\nPlayback speed controls will then be shown in the player screen menu.\n\nShown:\nThe playback speed controls will always be shown in the player screen menu.\n\nHidden:\nThe playback speed controls in the player screen menu are always hidden.",
+    "playbackSpeedControlSettingDescription": "Automatic:\nFinampTube tries to identify whether the track you are playing is a podcast or (part of) an audiobook. This is considered to be the case if the track is longer than {trackDuration} minutes, if the track''s album is longer than {albumDuration} hours, or if the track has at least one of these genres assigned: {genreList}\nPlayback speed controls will then be shown in the player screen menu.\n\nShown:\nThe playback speed controls will always be shown in the player screen menu.\n\nHidden:\nThe playback speed controls in the player screen menu are always hidden.",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -580,11 +596,11 @@
     "amoledThemeSubtitle": "Replaces the dark color scheme with a pure black theme.",
     "useMonochromeIcon": "Use Monochrome Logo",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "This only affect the icon within the app, not the launcher icon.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "defaultWord": "Default",
     "useDefaultButton": "Reset to Default Accent Color",
@@ -1056,7 +1072,7 @@
     "@reportQueueToServer": {
         "description": "Label for the setting that toggles reporting of the current queue to the Jellyfin server"
     },
-    "reportQueueToServerSubtitle": "When enabled, Finamp will send the current queue to the server. This can improve remote control and allow server-side restoration of the queue. Always enabled if the 'Play On' feature is enabled.",
+    "reportQueueToServerSubtitle": "When enabled, FinampTube will send the current queue to the server. This can improve remote control and allow server-side restoration of the queue. Always enabled if the 'Play On' feature is enabled.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1084,7 +1100,7 @@
     "@enablePlayonTitle": {
         "description": "Label for the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
-    "enablePlayonSubtitle": "Enables Jellyfin's 'Play On' feature (remote-controlling Finamp from another client). Disable this if your reverse proxy or server doesn't support websockets.",
+    "enablePlayonSubtitle": "Enables Jellyfin's 'Play On' feature (remote-controlling FinampTube from another client). Disable this if your reverse proxy or server doesn't support websockets.",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -1278,7 +1294,7 @@
     "@noMusicLibrariesTitle": {
         "description": "Title for message that shows on the views screen when no music libraries could be found."
     },
-    "noMusicLibrariesBody": "Finamp could not find any music libraries. Please ensure that your Jellyfin server contains at least one library with the content type set to \"Music\".",
+    "noMusicLibrariesBody": "FinampTube could not find any music libraries. Please ensure that your Jellyfin server contains at least one library with the content type set to \"Music\".",
     "noMusicLibrariesLogsCTA": "If you think this is an error, please help us to fix it by sharing these logs with us:",
     "@noMusicLibrariesLogsCTA": {
         "description": "Message shown above the 'Share Logs' button when no music libraries have been detected after logging into the server."
@@ -1623,7 +1639,7 @@
         "placeholders": {
             "path": {
                 "type": "String",
-                "example": "/storage/emulated/0/Android/data/com.unicornsonlsd.finamp/files"
+                "example": "/storage/emulated/0/Android/data/com.abdallatif.finamptube/files"
             }
         }
     },
@@ -2434,7 +2450,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "autoReloadQueueSubtitle": "Automatically reload the queue when the source changes (i.e. offline mode enabled or server address switch). If disabled, Finamp will prompt you instead.",
+    "autoReloadQueueSubtitle": "Automatically reload the queue when the source changes (i.e. offline mode enabled or server address switch). If disabled, FinampTube will prompt you instead.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -2697,7 +2713,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "Are you sure you want to enable server sharing even though you're in Offline Mode? This will cause Finamp to send data over the local network.",
+    "serverSharingMenuConfirmationDialogText": "Are you sure you want to enable server sharing even though you're in Offline Mode? This will cause FinampTube to send data over the local network.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -2725,7 +2741,7 @@
     "@serverSharingMenuDescription": {
         "description": "Description text shown in the server sharing menu, right below the controls"
     },
-    "serverSharingMenuDetails": "It works by listening to server discovery requests by other clients on the local network, and then replying to those requests with the configured address of your Jellyfin server.\nIf you have both a local and public address configured, Finamp will provide both to the requesting client.",
+    "serverSharingMenuDetails": "It works by listening to server discovery requests by other clients on the local network, and then replying to those requests with the configured address of your Jellyfin server.\nIf you have both a local and public address configured, FinampTube will provide both to the requesting client.",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -2765,7 +2781,7 @@
     "@quickConnectAuthorizationMenuStateSubtitleFailed": {
         "description": "Subtitle for the quick connect authorization menu state info (above the input field) when the authorization was unsuccessful"
     },
-    "quickConnectAuthorizationMenuDescription": "If you're trying to sign into another Jellyfin client via Quick Connect, you can enter or paste the 6 digit code into the field above. This will authorize the sign in request of the other client, and log you into the same account as you're using for Finamp.",
+    "quickConnectAuthorizationMenuDescription": "If you're trying to sign into another Jellyfin client via Quick Connect, you can enter or paste the 6 digit code into the field above. This will authorize the sign in request of the other client, and log you into the same account as you're using for FinampTube.",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -2805,29 +2821,29 @@
     "@discordRPCIconSettingDescription": {
         "description": "Description for the setting that controls which Icon the discord RPC displays as a Fallback in case no public address is detected (it doenst matter what connection is active)."
     },
-    "discordRPCIconDark": "Finamp - Dark",
+    "discordRPCIconDark": "FinampTube - Dark",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with the Dark-Theme Background"
     },
-    "discordRPCIconBlack": "Finamp - Black",
+    "discordRPCIconBlack": "FinampTube - Black",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Black Background"
     },
-    "discordRPCIconLight": "Finamp - White",
+    "discordRPCIconLight": "FinampTube - White",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin - Transparent",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - Transparent",
+    "discordRPCIconTransparent": "FinampTube - Transparent",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "White Finamp - Transparent",
+    "discordRPCIconWhiteTransparent": "White FinampTube - Transparent",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white FinampTube logo with a Transparent Background"
     },
     "preferAddingToFavoritesOverPlaylistsTitle": "Add to Favorites When Tapping Heart Icon",
     "@preferAddingToFavoritesOverPlaylistsTitle": {
@@ -2919,7 +2935,7 @@
     "@autoplayRestoredQueueSubtitle": {
         "description": "Subtitle for the setting that controls if restored queues automatically play."
     },
-    "missingBlurhashWarning": "Warning: The Jellyfin server appears to be misconfigured and is not calculating blurhashes.  This prevents Finamp from de-duplicating image downloads.  Please correct the server and run a downloads repair.",
+    "missingBlurhashWarning": "Warning: The Jellyfin server appears to be misconfigured and is not calculating blurhashes.  This prevents FinampTube from de-duplicating image downloads.  Please correct the server and run a downloads repair.",
     "@missingBlurhashWarning": {
         "description": "A warning message displayed on the downloads screen if the jellyfin server is missing blurhashes."
     },
@@ -3190,7 +3206,7 @@
         },
         "description": "Label for sleep timer track count slider"
     },
-    "quickActionsSubtitle": "Select and reorder the quick actions displayed on the home screen.",
+    "quickActionsSubtitle": "Choose and reorder shortcuts in Library.",
     "@quickActionsSubtitle": {
         "description": "Subtitle for quick actions edit menu"
     },
@@ -3206,7 +3222,7 @@
     "@sectionsMenu": {
         "description": "Title for home screen sections edit menu"
     },
-    "sectionMenuSubtitle": "Select and reorder the sections displayed on the home screen.",
+    "sectionMenuSubtitle": "Choose and reorder sections in Library.",
     "@sectionMenuSubtitle": {
         "description": "Subtitle for home screen sections edit menu"
     },
@@ -3702,17 +3718,17 @@
     },
     "libraryQualifierActive": "Active",
     "@libraryQualifierActive": {
-        "description": "Label shown next to the currently selected library in the Finamp menu/drawer"
+        "description": "Label shown next to the currently selected library in the FinampTube menu/drawer"
     },
     "voiceSearch": "Voice Search",
     "@voiceSearch": {
         "description": "Heading for the page that prompts the user to perform a voice search."
     },
-    "carPlaySiriHint": "Say \"Hey Siri, play [track/artist/album] on Finamp\"",
+    "carPlaySiriHint": "Say \"Hey Siri, play [track/artist/album] on FinampTube\"",
     "@carPlaySiriHint": {
         "description": "Hint text for how to use Siri to search in CarPlay."
     },
-    "carPlayLoginPrompt": "Open the Finamp app on your phone to log in to your Jellyfin server.",
+    "carPlayLoginPrompt": "Open the FinampTube app on your phone to log in to your Jellyfin server.",
     "@carPlayLoginPrompt": {
         "description": "Label shown when the user is trying to use CarPlay without being logged in."
     },
@@ -3870,7 +3886,7 @@
     "perTabGridModeScreen": "Set per-tab view types",
     "perTabAlbumGrid": "Albums only in grid",
     "quickSettingsScreen": "Quick Settings",
-    "quickSettingsScreenDescription": "Customize Finamp to your preferences with these core options. Come back here any time via Settings.",
+    "quickSettingsScreenDescription": "Customize FinampTube to your preferences with these core options. Come back here any time via Settings.",
     "quickSettingsTabsLink": "Rearrange and hide tabs",
     "quickSettingsTranscodeLink": "All transcoding settings",
     "quickSettingsLayoutLink": "All layout & theme settings",
@@ -3879,7 +3895,7 @@
   "loginFlowLocalNetworkServersNoResults": "No servers detected yet - you may need to manually enter the server address.",
   "closeToTrayTitle": "Close to system tray",
   "@closeToTrayTitle": {"description": "Desktop only. Title of the setting that hides the window to the system tray instead of quitting when it is closed"},
-  "closeToTraySubtitle": "Keep Finamp running in the system tray when the window is closed. Use \"Quit\" from the tray menu to exit.",
+  "closeToTraySubtitle": "Keep FinampTube running in the system tray when the window is closed. Use \"Quit\" from the tray menu to exit.",
   "minimizeToTrayTitle": "Minimize to system tray",
   "@minimizeToTrayTitle": {"description": "Desktop only. Title of the setting that hides the window to the system tray when it is minimized"},
   "minimizeToTraySubtitle": "Hide the window to the system tray when it is minimized.",
@@ -3887,16 +3903,16 @@
   "@minimizeToTrayWaylandNote": {"description": "Subtitle of the minimize to tray setting when running on a Linux Wayland session, where minimizing cannot be detected"},
   "startMinimizedToTrayTitle": "Start in system tray",
   "@startMinimizedToTrayTitle": {"description": "Desktop only. Title of the setting that starts Finamp with the window hidden in the system tray"},
-  "startMinimizedToTraySubtitle": "Start Finamp with the window hidden in the system tray. You can also pass --minimized on the command line.",
-  "trayShowWindow": "Show Finamp",
+  "startMinimizedToTraySubtitle": "Start FinampTube with the window hidden in the system tray. You can also pass --minimized on the command line.",
+  "trayShowWindow": "Show FinampTube",
   "@trayShowWindow": {"description": "System tray menu entry that shows the main window"},
-  "trayHideWindow": "Collapse Finamp to tray",
+  "trayHideWindow": "Collapse FinampTube to tray",
   "@trayHideWindow": {"description": "System tray menu entry that hides the main window to the tray"},
-  "trayQuit": "Quit Finamp",
+  "trayQuit": "Quit FinampTube",
   "@trayQuit": {"description": "System tray menu entry that fully quits the app"},
   "trayNothingPlaying": "Nothing playing",
   "@trayNothingPlaying": {"description": "Disabled system tray menu entry shown in place of the current track when nothing is playing"},
-  "trayTooltipPlaying": "{track} - Finamp",
+  "trayTooltipPlaying": "{track} - FinampTube",
   "@trayTooltipPlaying": {
     "description": "System tray icon tooltip shown while a track is loaded",
     "placeholders": {
@@ -3909,7 +3925,7 @@
     "customHeaders": "Custom HTTP Headers",
     "httpHeaderNotAuth": "Name used internally.",
     "@httpHeaderNotAuth": {
-        "description": "Error message when the user configures a custom authorization header that overlaps with one finamp already uses."
+        "description": "Error message when the user configures a custom authorization header that overlaps with one FinampTube already uses."
     },
     "httpHeaderConflict": "Duplicate header name.",
     "@httpHeaderConflict": {
@@ -3925,9 +3941,9 @@
     },
     "followRedirectsTitle": "Enable Redirects",
     "@followRedirectsTitle": {
-        "description": "Title of setting that allows Finamp to follow redirects."
+        "description": "Title of setting that allows FinampTube to follow redirects."
     },
-    "followRedirectsSubtitle": "Allows Finamp to follow HTTP redirects, including ones to different domains than the one configured.  Potentially incompatible with custom HTTP headers.",
+    "followRedirectsSubtitle": "Allows FinampTube to follow HTTP redirects, including ones to different domains than the one configured.  Potentially incompatible with custom HTTP headers.",
     "advancedLoginOptionsWarning": "Advanced authentication options for unusual server setups.  These are provided on a best-effort basis and may not function correctly on all platforms.",
   "loginFlowLocalNetworkServersNoResults": "No servers detected yet - you may need to manually enter the server address.",
     "quickSettingsNetworkLink": "Configure the local address for your server",

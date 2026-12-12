@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:finamp/components/HomeScreen/finamp_music_screen_header.dart';
-import 'package:finamp/components/HomeScreen/home_screen_content.dart';
+import 'package:finamp/components/HomeScreen/song_feed.dart';
+import 'package:finamp/components/MusicScreen/music_navigation.dart';
+import 'package:finamp/components/PlayerScreen/queue_list.dart';
 import 'package:finamp/components/MusicScreen/artist_type_selection_row.dart';
 import 'package:finamp/components/MusicScreen/music_screen_tab_view.dart';
 import 'package:finamp/components/MusicScreen/sort_and_filter_row.dart';
@@ -17,7 +20,9 @@ import 'package:finamp/services/finamp_user_helper.dart';
 import 'package:finamp/services/item_by_id_provider.dart';
 import 'package:finamp/services/jellyfin_api_helper.dart';
 import 'package:finamp/services/music_providers.dart';
+import 'package:finamp/services/queue_service.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
@@ -48,7 +53,9 @@ class MusicScreen extends ConsumerStatefulWidget {
 
 class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderStateMixin {
   bool isSearching = false;
-  TextEditingController textEditingController = TextEditingController();
+  final textEditingController = TextEditingController();
+  final _searchFocus = FocusNode();
+  Timer? _debounce;
   String? searchQuery;
   final Map<ContentType, MusicRefreshCallback> refreshMap = {};
   final Map<ContentType, SortAndFilterController> sortAndFilterControllerMap = {};
@@ -71,7 +78,21 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
     library: currentLibraryPlaceholder.resolve2(ref),
   );
 
+  void _updateQuery(String value) {
+    _debounce?.cancel();
+    final query = value.trim();
+    if (query.isEmpty) {
+      setState(() => searchQuery = null);
+    } else {
+      _debounce = Timer(const Duration(milliseconds: 200), () {
+        setState(() => searchQuery = query);
+      });
+    }
+  }
+
   void _stopSearching() {
+    _debounce?.cancel();
+    _searchFocus.unfocus();
     setState(() {
       textEditingController.clear();
       searchQuery = null;
@@ -100,7 +121,7 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
       _tabController = TabController(
         length: tabs.length,
         vsync: this,
-        initialIndex: widget.initialTab == null ? 0 : tabs.toList().indexOf(widget.initialTab!),
+        initialIndex: widget.initialTab == null ? 0 : tabs.toList().indexOf(widget.initialTab!).clamp(0, tabs.length),
       );
     }
 
@@ -110,11 +131,18 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
   @override
   void initState() {
     super.initState();
+    _searchFocus.addListener(() {
+      if (mounted && widget.showHeader) {
+        setState(() => isSearching = _searchFocus.hasFocus || textEditingController.text.isNotEmpty);
+      }
+    });
   }
 
   @override
   void dispose() {
     _tabController?.dispose();
+    _debounce?.cancel();
+    _searchFocus.dispose();
     textEditingController.dispose();
     super.dispose();
   }
@@ -221,163 +249,195 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
       return SizedBox.shrink();
     }
 
-    refreshMap[sortedTabs.elementAt(_tabController!.index)] = MusicRefreshCallback();
-
-    // If this setting changes, the appbar will change its preferred height, so we need to rebuild the scaffold.
+    final tabs = sortedTabs.toList();
+    final currentTab = tabs[_tabController!.index];
+    final wide = widget.showHeader && MediaQuery.widthOf(context) >= 850;
+    final hasQueue =
+        widget.showHeader && ref.watch(QueueService.queueProvider.select((queue) => queue?.currentTrack != null));
+    final navigation = MusicNavigation(tabs: tabs, controller: _tabController!, wide: wide);
+    for (final tab in tabs) {
+      refreshMap.putIfAbsent(tab, MusicRefreshCallback.new);
+    }
     ref.watch(finampSettingsProvider.showQuickActionsBanner);
 
-    return PopScope(
-      canPop: !isSearching,
-      onPopInvokedWithResult: (popped, result) {
-        if (isSearching) {
-          _stopSearching();
-        }
-      },
-      child: Scaffold(
-        extendBody: true,
-        appBar: FinampMusicScreenHeader(
-          singleTabConfig: widget.singleTabConfig,
-          sortedTabs: sortedTabs.toList(),
-          tabController: _tabController,
-          onSearch: () => setState(() {
-            isSearching = true;
-            if (_tabController != null &&
-                !_tabController!.indexIsChanging &&
-                sortedTabs.elementAt(_tabController!.index) == ContentType.home) {
-              // we can't search on the home tab yet
-              _tabController!.index = sortedTabs.toList().indexWhere(
-                (ContentType tabType) => tabType != ContentType.home,
-              );
-            }
-          }),
-          onStopSearch: _stopSearching,
-          onUpdateSearchQuery: (value) {
-            setState(() {
-              searchQuery = value;
-            });
-          },
-          refreshTab: () => refreshTab(sortedTabs.elementAt(_tabController!.index)),
-          textEditingController: textEditingController,
-          isSearching: isSearching,
-        ),
-        bottomNavigationBar: NowPlayingBar(),
-        drawerEnableOpenDragGesture: widget.showHeader,
-        drawer: widget.showHeader ? const MusicScreenDrawer() : null,
-        floatingActionButton: Padding(
-          padding: EdgeInsets.only(right: ref.watch(finampSettingsProvider.showFastScroller) ? 24.0 : 8.0),
-          child: getFloatingActionButton(sortedTabs.toList()),
-        ),
-        body: Builder(
-          builder: (context) {
-            final child = TabBarView(
-              controller: _tabController,
-              physics: ref.watch(finampSettingsProvider.disableGesture) || MediaQuery.disableAnimationsOf(context)
-                  ? const NeverScrollableScrollPhysics()
-                  : widget.singleTabConfig != null
-                  ? NeverScrollableScrollPhysics()
-                  : AlwaysScrollableScrollPhysics(),
-              dragStartBehavior: DragStartBehavior.down,
-              children: sortedTabs.map((tabType) {
-                if (tabType == ContentType.home && widget.singleTabConfig == null) {
-                  return HomeScreenContent(refresh: refreshMap[tabType]);
-                }
-                final contentTabType = tabType == ContentType.genericArtists
-                    ? ref.watch(finampSettingsProvider.defaultArtistType).tabType
-                    : tabType;
-                sortAndFilterControllerMap[contentTabType] ??= widget.singleTabConfig != null
-                    ? SortAndFilterController(
-                        startingConfig: widget.singleTabConfig!.sortConfig,
-                        contentType: contentTabType,
-                      )
-                    : SortAndFilterController.trackSettings(contentTabType);
+    void focusSearch() {
+      setState(() => isSearching = true);
+      _searchFocus.requestFocus();
+    }
 
-                FinampDisplayable? displayable;
-                if (widget.singleTabConfig != null) {
-                  displayable = ref.watch(resolveSectionProvider(widget.singleTabConfig!)).value;
-                  // TODO precache resolved sections?  Or remove baked in item somehow?  Or save items into home screen settings?
-                  if (displayable == null) {
-                    return SizedBox.shrink();
+    return CallbackShortcuts(
+      bindings: {
+        if (widget.showHeader) ...{
+          const SingleActivator(LogicalKeyboardKey.keyK, meta: true): focusSearch,
+          const SingleActivator(LogicalKeyboardKey.keyK, control: true): focusSearch,
+        },
+        if (isSearching) const SingleActivator(LogicalKeyboardKey.escape): _stopSearching,
+      },
+      child: PopScope(
+        canPop: !isSearching,
+        onPopInvokedWithResult: (popped, result) {
+          if (!popped && isSearching) _stopSearching();
+        },
+        child: Scaffold(
+          extendBody: true,
+          appBar: FinampMusicScreenHeader(
+            singleTabConfig: widget.singleTabConfig,
+            sortedTabs: tabs,
+            tabController: _tabController,
+            searchFocus: _searchFocus,
+            onSearch: focusSearch,
+            onQueue: hasQueue ? () => showQueueBottomSheet(context, ref) : null,
+            onStopSearch: _stopSearching,
+            onUpdateSearchQuery: _updateQuery,
+            refreshTab: () => refreshTab(currentTab),
+            textEditingController: textEditingController,
+            isSearching: isSearching,
+          ),
+          bottomNavigationBar: widget.showHeader && !wide
+              ? Material(
+                  color: ColorScheme.of(context).surface,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      MediaQuery.removePadding(context: context, removeBottom: true, child: const NowPlayingBar()),
+                      if (MediaQuery.viewInsetsOf(context).bottom == 0) navigation,
+                    ],
+                  ),
+                )
+              : const NowPlayingBar(),
+          drawerEnableOpenDragGesture: widget.showHeader,
+          drawer: widget.showHeader ? const MusicScreenDrawer() : null,
+          floatingActionButton: currentTab == ContentType.home || searchQuery != null
+              ? null
+              : Padding(
+                  padding: EdgeInsets.only(right: ref.watch(finampSettingsProvider.showFastScroller) ? 24.0 : 8.0),
+                  child: getFloatingActionButton(tabs),
+                ),
+          body: Builder(
+            builder: (context) {
+              final child = TabBarView(
+                controller: _tabController,
+                physics: ref.watch(finampSettingsProvider.disableGesture) || MediaQuery.disableAnimationsOf(context)
+                    ? const NeverScrollableScrollPhysics()
+                    : widget.singleTabConfig != null
+                    ? NeverScrollableScrollPhysics()
+                    : AlwaysScrollableScrollPhysics(),
+                dragStartBehavior: DragStartBehavior.down,
+                children: sortedTabs.map((tabType) {
+                  if (widget.showHeader &&
+                      (tabType == ContentType.home || (tabType == ContentType.tracks && searchQuery != null))) {
+                    return SongFeed(
+                      refresh: refreshMap[tabType],
+                      query: searchQuery,
+                      searchOnly: tabType == ContentType.tracks,
+                    );
                   }
-                  if (displayable is FinampSortable) {
-                    displayable = displayable.copyWith(
-                      ref
+                  final contentTabType = tabType == ContentType.genericArtists
+                      ? ref.watch(finampSettingsProvider.defaultArtistType).tabType
+                      : tabType;
+                  sortAndFilterControllerMap[contentTabType] ??= widget.singleTabConfig != null
+                      ? SortAndFilterController(
+                          startingConfig: widget.singleTabConfig!.sortConfig,
+                          contentType: contentTabType,
+                        )
+                      : SortAndFilterController.trackSettings(contentTabType);
+
+                  FinampDisplayable? displayable;
+                  if (widget.singleTabConfig != null) {
+                    displayable = ref.watch(resolveSectionProvider(widget.singleTabConfig!)).value;
+                    // TODO precache resolved sections?  Or remove baked in item somehow?  Or save items into home screen settings?
+                    if (displayable == null) {
+                      return SizedBox.shrink();
+                    }
+                    if (displayable is FinampSortable) {
+                      displayable = displayable.copyWith(
+                        ref
+                            .watch(resolveSortProvider(sortAndFilterControllerMap[contentTabType]!))
+                            .copyWithSearch(searchQuery),
+                      );
+                    }
+                  } else {
+                    displayable = MusicScreenPlayable(
+                      tab: contentTabType,
+                      library: currentLibraryPlaceholder,
+                      source: musicScreenSource,
+                      sortConfig: ref
                           .watch(resolveSortProvider(sortAndFilterControllerMap[contentTabType]!))
                           .copyWithSearch(searchQuery),
                     );
                   }
-                } else {
-                  displayable = MusicScreenPlayable(
-                    tab: contentTabType,
-                    library: currentLibraryPlaceholder,
-                    source: musicScreenSource,
-                    sortConfig: ref
-                        .watch(resolveSortProvider(sortAndFilterControllerMap[contentTabType]!))
-                        .copyWithSearch(searchQuery),
-                  );
-                }
 
-                return Column(
-                  children: [
-                    if (displayable is FinampSortable)
-                      SortAndFilterRow(
-                        contentType: contentTabType,
-                        controller: sortAndFilterControllerMap[contentTabType]!,
-                        allowFilters: widget.allowFilters,
+                  return Column(
+                    children: [
+                      if (displayable is FinampSortable)
+                        SortAndFilterRow(
+                          contentType: contentTabType,
+                          controller: sortAndFilterControllerMap[contentTabType]!,
+                          allowFilters: widget.allowFilters,
+                        ),
+                      ArtistTypeSelectionRow(
+                        tabType: tabType,
+                        defaultArtistType: ref.watch(finampSettingsProvider.defaultArtistType),
+                        refreshTab: refreshTab,
+                        singleTabConfig: widget.singleTabConfig,
                       ),
-                    ArtistTypeSelectionRow(
-                      tabType: tabType,
-                      defaultArtistType: ref.watch(finampSettingsProvider.defaultArtistType),
-                      refreshTab: refreshTab,
-                      singleTabConfig: widget.singleTabConfig,
-                    ),
-                    Expanded(
-                      // Prevent track highlight background from showing on header
-                      child: Material(
-                        child: MusicScreenTabView(
-                          refresh: refreshMap[tabType],
-                          allowTrackGestures: widget.singleTabConfig != null,
-                          displayable: displayable,
+                      Expanded(
+                        // Prevent track highlight background from showing on header
+                        child: Material(
+                          child: MusicScreenTabView(
+                            refresh: refreshMap[tabType],
+                            allowTrackGestures: widget.singleTabConfig != null,
+                            displayable: displayable,
+                          ),
                         ),
                       ),
-                    ),
+                    ],
+                  );
+                }).toList(),
+              );
+
+              // This tracks whether the latest scroll was the tabbar or a child widget.
+              // The drawer open gesture ignores the gesture arena because it always looses to the tab view, and instead
+              // uses this variable and a check of the tab index to determine when to fire.
+              bool tabbarScrolling = false;
+
+              if (wide) {
+                return Row(
+                  children: [
+                    navigation,
+                    Expanded(child: child),
                   ],
                 );
-              }).toList(),
-            );
-
-            // This tracks whether the latest scroll was the tabbar or a child widget.
-            // The drawer open gesture ignores the gesture arena because it always looses to the tab view, and instead
-            // uses this variable and a check of the tab index to determine when to fire.
-            bool tabbarScrolling = false;
-
-            if (Platform.isAndroid || Platform.isIOS) {
-              return TransparentRightSwipeDetector(
-                action: (wonArena) {
-                  if (_tabController?.index == 0 &&
-                      (wonArena || tabbarScrolling) &&
-                      !ref.watch(finampSettingsProvider.disableGesture)) {
-                    Scaffold.of(context).openDrawer();
-                    // showFinampMainMenu(context: context);
-                  }
-                },
-                child: NotificationListener<ScrollNotification>(
-                  onNotification: (notification) {
-                    if (notification is ScrollStartNotification) {
-                      if (notification.depth == 0) {
-                        tabbarScrolling = true;
-                      } else {
-                        tabbarScrolling = false;
-                      }
+              }
+              if (widget.showHeader && (Platform.isAndroid || Platform.isIOS)) {
+                return TransparentRightSwipeDetector(
+                  action: (wonArena) {
+                    if (_tabController?.index == 0 &&
+                        (wonArena || tabbarScrolling) &&
+                        !ref.read(finampSettingsProvider.disableGesture)) {
+                      Scaffold.of(context).openDrawer();
+                      // showFinampMainMenu(context: context);
                     }
-                    return false;
                   },
-                  child: child,
-                ),
-              );
-            }
+                  child: NotificationListener<ScrollNotification>(
+                    onNotification: (notification) {
+                      if (notification is ScrollStartNotification) {
+                        if (notification.depth == 0) {
+                          tabbarScrolling = true;
+                        } else {
+                          tabbarScrolling = false;
+                        }
+                      }
+                      return false;
+                    },
+                    child: child,
+                  ),
+                );
+              }
 
-            return child;
-          },
+              return child;
+            },
+          ),
         ),
       ),
     );

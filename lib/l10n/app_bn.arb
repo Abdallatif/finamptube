@@ -1,7 +1,8 @@
 {
-    "finamp": "ফাইনএম্প",
+    "aboutBasedOnFinamp": "Finamp-এর ওপর ভিত্তি করে তৈরি।",
+    "finamp": "FinampTube",
     "@finamp": {
-        "description": "App name, possibly translated"
+        "description": "App name"
     },
     "finampTagline": "একটি ওপেন সোর্স জেলিফিন মিউজিক প্লেয়ার",
     "@finampTagline": {

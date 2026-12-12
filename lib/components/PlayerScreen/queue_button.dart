@@ -1,8 +1,7 @@
-import 'package:finamp/components/Buttons/simple_button.dart';
-import 'package:finamp/l10n/app_localizations.dart';
+import 'package:finamp/extensions/localizations.dart';
+import 'package:finamp/services/queue_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import 'queue_list.dart';
 
@@ -11,12 +10,11 @@ class QueueButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return SimpleButton(
-      text: AppLocalizations.of(context)!.queue,
-      icon: TablerIcons.playlist,
-      onPressed: () {
-        showQueueBottomSheet(context, ref);
-      },
+    final count = ref.watch(QueueService.queueProvider.select((queue) => queue?.upcomingTrackCount ?? 0));
+    return FilledButton.tonalIcon(
+      onPressed: () => showQueueBottomSheet(context, ref),
+      icon: const Icon(Icons.queue_music_rounded, size: 20),
+      label: Text(count > 0 ? '${context.l10n.queue} ($count)' : context.l10n.queue),
     );
   }
 }

@@ -18,9 +18,10 @@ import '../../services/favorite_provider.dart';
 import '../album_image.dart';
 
 class PlayerScreenAlbumImage extends ConsumerWidget {
-  const PlayerScreenAlbumImage({super.key, this.showHiddenPlayerActions = false});
+  const PlayerScreenAlbumImage({super.key, this.showHiddenPlayerActions = false, this.child});
 
   final bool showHiddenPlayerActions;
+  final Widget? child;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,6 +29,7 @@ class PlayerScreenAlbumImage extends ConsumerWidget {
     final audioService = GetIt.instance<MusicPlayerBackgroundTask>();
     return StreamBuilder<FinampQueueInfo?>(
       stream: queueService.getQueueStream(),
+      initialData: queueService.getQueue(),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
           // show loading indicator
@@ -39,7 +41,7 @@ class PlayerScreenAlbumImage extends ConsumerWidget {
           label: AppLocalizations.of(
             context,
           )!.playerAlbumArtworkTooltip(currentTrack?.item.title ?? AppLocalizations.of(context)!.unknownName),
-          excludeSemantics: true, // replace child semantics with custom semantics
+          excludeSemantics: child == null,
           container: true,
           child: GestureDetector(
             onSecondaryTapDown: (_) async {
@@ -81,33 +83,35 @@ class PlayerScreenAlbumImage extends ConsumerWidget {
                   }
                 }
               },
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  //print(
-                  //    "control height is ${MediaQuery.sizeOf(context).height - 53.0 - constraints.maxHeight - 24}");
-                  final minPadding = ref.watch(finampSettingsProvider.playerScreenCoverMinimumPadding);
-                  final horizontalPadding = constraints.maxWidth * (minPadding / 100.0);
-                  final verticalPadding = constraints.maxHeight * (minPadding / 100.0);
-                  return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: verticalPadding),
-                    child: AlbumImage(
-                      imageListenable: currentAlbumImageProvider,
-                      borderRadius: BorderRadius.circular(8.0),
-                      // Load player cover at max size to allow more seamless scaling
-                      autoScale: false,
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            blurRadius: 24,
-                            offset: const Offset(0, 4),
-                            color: Colors.black.withValues(alpha: 0.3),
+              child:
+                  child ??
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      //print(
+                      //    "control height is ${MediaQuery.sizeOf(context).height - 53.0 - constraints.maxHeight - 24}");
+                      final minPadding = ref.watch(finampSettingsProvider.playerScreenCoverMinimumPadding);
+                      final horizontalPadding = constraints.maxWidth * (minPadding / 100.0);
+                      final verticalPadding = constraints.maxHeight * (minPadding / 100.0);
+                      return Padding(
+                        padding: EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: verticalPadding),
+                        child: AlbumImage(
+                          imageListenable: currentAlbumImageProvider,
+                          borderRadius: BorderRadius.circular(8.0),
+                          // Load player cover at max size to allow more seamless scaling
+                          autoScale: false,
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                blurRadius: 24,
+                                offset: const Offset(0, 4),
+                                color: Colors.black.withValues(alpha: 0.3),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
+                        ),
+                      );
+                    },
+                  ),
             ),
           ),
         );

@@ -155,13 +155,13 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
         tabOrder: fields[22] == null
             ? [
                 ContentType.home,
-                ContentType.albums,
+                ContentType.tracks,
+                ContentType.playlists,
                 ContentType.genericArtists,
+                ContentType.genres,
+                ContentType.albums,
                 ContentType.albumArtists,
                 ContentType.performingArtists,
-                ContentType.playlists,
-                ContentType.tracks,
-                ContentType.genres,
               ]
             : (fields[22] as List).cast<ContentType>(),
         autoloadLastQueueOnStartup: fields[28] == null
@@ -205,7 +205,7 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
             : fields[91] as ItemSwipeActions,
         useFixedSizeGridTiles: fields[59] as bool?,
         fixedGridTileSize: (fields[60] as num?)?.toInt(),
-        allowSplitScreen: fields[61] == null ? true : fields[61] as bool,
+        allowSplitScreen: fields[61] == null ? false : fields[61] as bool,
         splitScreenPlayerWidth: fields[62] == null
             ? 400.0
             : (fields[62] as num).toDouble(),
@@ -417,7 +417,7 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
             ? DefaultSettings.accentColor
             : fields[132] as Color?,
         themeMode: fields[133] == null
-            ? ThemeMode.system
+            ? ThemeMode.dark
             : fields[133] as ThemeMode,
         amoledTheme: fields[148] == null ? false : fields[148] as bool,
         locale: fields[134] == null
@@ -444,6 +444,7 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
         homeScreenConfiguration: fields[146] == null
             ? const FinampHomeScreenConfiguration(actions: [], sections: [])
             : fields[146] as FinampHomeScreenConfiguration,
+        homeSongMix: fields[167] == null ? 'forYou' : fields[167] as String,
         gridImageSize: fields[147] == null ? 130 : (fields[147] as num).toInt(),
         homeScreenImageSize: fields[150] == null
             ? 90
@@ -454,7 +455,7 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
             ? DefaultSettings.clientCertificate
             : fields[151] as ClientCertificate?,
         showQuickActionsBanner: fields[159] == null
-            ? true
+            ? false
             : fields[159] as bool,
         perTabContentViewType: fields[160] == null
             ? {
@@ -494,7 +495,7 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
   @override
   void write(BinaryWriter writer, FinampSettings obj) {
     writer
-      ..writeByte(155)
+      ..writeByte(156)
       ..writeByte(0)
       ..write(obj.isOffline)
       ..writeByte(1)
@@ -804,7 +805,9 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
       ..writeByte(165)
       ..write(obj.followRedirects)
       ..writeByte(166)
-      ..write(obj.playerQueueLimit);
+      ..write(obj.playerQueueLimit)
+      ..writeByte(167)
+      ..write(obj.homeSongMix);
   }
 
   @override

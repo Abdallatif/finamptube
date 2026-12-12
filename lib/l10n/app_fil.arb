@@ -1,7 +1,7 @@
 {
-    "finamp": "Finamp",
+    "finamp": "FinampTube",
     "@finamp": {
-        "description": "App name, possibly translated"
+        "description": "App name"
     },
     "finampTagline": "Malayang pampatugtog para sa Jellyfin",
     "@finampTagline": {
@@ -11,7 +11,7 @@
     "@startupErrorTitle": {
         "description": "The title for the error screen that shows when startup fails."
     },
-    "startupErrorCallToAction": "Nakikiusap kaming gumawa kayo ng issue sa \"github.com/jmshrv/finamp\" na may kasamang logs (gamit ang pindutan sa ibaba) at may kasamang screenshot ng pahinang ito, upang maiayos ang app.",
+    "startupErrorCallToAction": "Para mag-ulat ng problema sa pagbukas ng app, i-save ang mga log at kumuha ng screenshot ng pahinang ito.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -19,7 +19,8 @@
     "@startupErrorWorkaround": {
         "description": "The subtitle for how to manually recover from a startup error"
     },
-    "about": "Tungkol sa Finamp",
+    "aboutBasedOnFinamp": "Batay sa Finamp.",
+    "about": "Tungkol sa FinampTube",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -52,19 +53,19 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutContributionLink": "Mag-ambag sa Finamp sa Github:",
+    "aboutContributionLink": "Mag-ambag sa FinampTube sa Github",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "Mga pagbabago:",
     "@aboutReleaseNotes": {
         "description": "Link to the release notes, shown in the about screen."
     },
-    "aboutTranslations": "Tumulong na isalin ang Finamp sa iyong lenguwahe:",
+    "aboutTranslations": "Tumulong na isalin ang FinampTube sa iyong lenguwahe:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
-    "aboutThanks": "Salamat sa paggamit ng Finamp!",
+    "aboutThanks": "Salamat sa paggamit ng FinampTube!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -74,7 +75,7 @@
         "placeholders": {
             "styledName": {
                 "type": "String",
-                "example": "Finamp"
+                "example": "FinampTube"
             }
         }
     },

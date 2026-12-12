@@ -57,7 +57,7 @@ private func setExcludeFromiCloudBackup(_ dir: URL, isExcluded: Bool) throws {
     try mutableDir.setResourceValues(values)
 }
 
-// Handles voice commands like "Hey Siri, play [track/artist] on Finamp"
+// Handles voice commands like "Hey Siri, play [track/artist] on FinampTube"
 
 private var siriIntentChannel: FlutterMethodChannel?
 
@@ -70,7 +70,7 @@ extension AppDelegate {
     }
 
     /// Resolves media items for Siri so it knows the app can handle the request.
-    /// Without this, Siri says "That action is not supported on Finamp."
+    /// Without this, Siri says "That action is not supported on FinampTube."
     func resolveMediaItems(for intent: INPlayMediaIntent, with completion: @escaping ([INPlayMediaMediaItemResolutionResult]) -> Void) {
         // If Siri provided media items, accept them
         if let mediaItems = intent.mediaItems, !mediaItems.isEmpty {
@@ -96,7 +96,7 @@ extension AppDelegate {
 
         let searchData = extractSearchData(from: intent)
 
-        NSLog("[FINAMP] Siri handle play intent - query: \(searchData["query"] ?? "nil"), artist: \(searchData["artist"] ?? "nil"), album: \(searchData["album"] ?? "nil")")
+        NSLog("[FinampTube] Siri handle play intent - query: \(searchData["query"] ?? "nil"), artist: \(searchData["artist"] ?? "nil"), album: \(searchData["album"] ?? "nil")")
 
         siriIntentChannel?.invokeMethod("playFromSearch", arguments: searchData)
 
@@ -161,7 +161,7 @@ extension AppDelegate {
     private func handlePlayMediaIntent(userActivity: NSUserActivity) -> Bool {
         guard let interaction = userActivity.interaction,
               let intent = interaction.intent as? INPlayMediaIntent else {
-            NSLog("[FINAMP] Could not extract INPlayMediaIntent from user activity")
+            NSLog("[FinampTube] Could not extract INPlayMediaIntent from user activity")
             return false
         }
 
@@ -169,7 +169,7 @@ extension AppDelegate {
 
         let searchData = extractSearchData(from: intent)
 
-        NSLog("[FINAMP] Play media intent via NSUserActivity - query: \(searchData["query"] ?? "nil"), artist: \(searchData["artist"] ?? "nil"), album: \(searchData["album"] ?? "nil")")
+        NSLog("[FinampTube] Play media intent via NSUserActivity - query: \(searchData["query"] ?? "nil"), artist: \(searchData["artist"] ?? "nil"), album: \(searchData["album"] ?? "nil")")
 
         siriIntentChannel?.invokeMethod("playFromSearch", arguments: searchData)
 
@@ -185,14 +185,14 @@ extension AppDelegate {
             try session.setCategory(.playback)
             try session.setActive(true)
         } catch {
-            NSLog("[FINAMP] Failed to activate audio session for play intent: \(error)")
+            NSLog("[FinampTube] Failed to activate audio session for play intent: \(error)")
         }
     }
 
     private func handleSearchForMediaIntent(userActivity: NSUserActivity) -> Bool {
         guard let interaction = userActivity.interaction,
               let intent = interaction.intent as? INSearchForMediaIntent else {
-            NSLog("[FINAMP] Could not extract INSearchForMediaIntent from user activity")
+            NSLog("[FinampTube] Could not extract INSearchForMediaIntent from user activity")
             return false
         }
 
@@ -210,7 +210,7 @@ extension AppDelegate {
         }
         searchData["searchOnly"] = true
 
-        NSLog("[FINAMP] Search media intent - query: \(searchData["query"] ?? "nil")")
+        NSLog("[FinampTube] Search media intent - query: \(searchData["query"] ?? "nil")")
 
         siriIntentChannel?.invokeMethod("searchMedia", arguments: searchData)
 

@@ -1,4 +1,5 @@
 {
+    "aboutBasedOnFinamp": "พัฒนาต่อยอดจาก Finamp",
     "useCoverAsBackgroundSubtitle": "แสดงหรือไม่แสดงภาพเบลอของปกเพลงเป็นพื้นหลังของตัวเล่นเพลง",
     "music": "เพลง",
     "clear": "เคลียร์",
@@ -181,7 +182,7 @@
             }
         }
     },
-    "applicationLegalese": "สงวนลิขสิทธิ์โดย Mozilla Public License 2.0 สามารถดาวน์โหลด Source Code ได้ที่:\n\ngithub.com/jmshrv/finamp",
+    "applicationLegalese": "สงวนลิขสิทธิ์โดย Mozilla Public License 2.0 สามารถดาวน์โหลด Source Code ได้ที่:\n\ngithub.com/Abdallatif/finamptube/tree/redesign",
     "logOut": "ออกจากระบบ",
     "areYouSure": "แน่ใจหรือไม่?",
     "addDownloadLocation": "เพิ่มตำแหน่งสำหรับดาวน์โหลด",
@@ -211,7 +212,7 @@
     "sortOrder": "เรียงลำดับ",
     "sortBy": "เรียงด้วย",
     "unknownName": "ไม่รู้จักชื่อ",
-    "finamp": "ฟินแอมป์",
+    "finamp": "FinampTube",
     "tracks": "เพลง",
     "startMix": "เริ่มมิกซ์",
     "shuffleAll": "สุ่มทั้งหมด",
@@ -223,7 +224,7 @@
         "description": "Popup menu item title for inserting an item into the play queue after the currently-playing item."
     },
     "refresh": "รีเฟชร",
-    "noMusicLibrariesBody": "ฟินแอมป์ไม่พบคลังเพลงใดเลย โปรดตรวจสอบว่าเซิร์ฟเวอร์ของ Jellyfin นั้นมีอย่างน้อยหนึ่งคลังที่ตั้งประเภทของคอนเทนต์ไว้เป็น \"Music\"",
+    "noMusicLibrariesBody": "FinampTubeไม่พบคลังเพลงใดเลย โปรดตรวจสอบว่าเซิร์ฟเวอร์ของ Jellyfin นั้นมีอย่างน้อยหนึ่งคลังที่ตั้งประเภทของคอนเทนต์ไว้เป็น \"Music\"",
     "noMusicLibrariesTitle": "ไม่มีคลังเพลง",
     "@noMusicLibrariesTitle": {
         "description": "Title for message that shows on the views screen when no music libraries could be found."

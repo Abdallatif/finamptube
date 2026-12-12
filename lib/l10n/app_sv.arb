@@ -94,7 +94,7 @@
     "transcoding": "Omkodning",
     "addDownloads": "Lägg till nedladdningar",
     "layoutAndTheme": "Layout och tema",
-    "applicationLegalese": "Finamp är licensierat under Mozilla Public License 2.0.\nKällkoden finns på {sourceCodeLink}.",
+    "applicationLegalese": "FinampTube är licensierat under Mozilla Public License 2.0.\nKällkoden finns på {sourceCodeLink}.",
     "location": "Plats",
     "areYouSure": "Är du säker?",
     "unknownError": "Okänt fel",
@@ -139,7 +139,7 @@
     "artists": "Artister",
     "genres": "Genrer",
     "offlineMode": "Offlineläge",
-    "finamp": "Finamp",
+    "finamp": "FinampTube",
     "password": "Lösenord",
     "pathReturnSlashErrorMessage": "Det går inte att använda en sökväg som ger ”/”.",
     "internalExternalIpExplanation": "För att nå din Jellyfin-server utanför det lokala nätverket behöver du använda serverns externa adress.\n\nDu kan utelämna portnumret om servern använder port 80 för HTTP, port 443 för HTTPS eller Jellyfins standardport 8096.\n\nOm adressen stämmer visas information om servern under adressfältet.",
@@ -221,7 +221,7 @@
     "@playNext": {
         "description": "Popup menu item title for inserting an item into the play queue after the currently-playing item."
     },
-    "noMusicLibrariesBody": "Finamp hittade inga musikbibliotek. Kontrollera att Jellyfin-servern har minst ett bibliotek med innehållstypen ”Musik”.",
+    "noMusicLibrariesBody": "FinampTube hittade inga musikbibliotek. Kontrollera att Jellyfin-servern har minst ett bibliotek med innehållstypen ”Musik”.",
     "disableGesture": "Inaktivera gester",
     "noMusicLibrariesTitle": "Inga musikbibliotek",
     "@noMusicLibrariesTitle": {
@@ -229,7 +229,8 @@
     },
     "disableGestureSubtitle": "Stänger av styrning med gester.",
     "interactions": "Interaktioner",
-    "about": "Om Finamp",
+    "aboutBasedOnFinamp": "Baserat på Finamp.",
+    "about": "Om FinampTube",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -245,7 +246,7 @@
     "@loginFlowGetStarted": {
         "description": "Button label for the login/splash screen."
     },
-    "aboutTranslations": "Hjälp till att översätta Finamp till ditt språk:",
+    "aboutTranslations": "Hjälp till att översätta FinampTube till ditt språk:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
@@ -253,17 +254,17 @@
     "@finampTagline": {
         "description": "Tagline / short description for the app"
     },
-    "aboutContributionLink": "Bidra till Finamp på GitHub:",
+    "aboutContributionLink": "Bidra till FinampTube på GitHub",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
-    "aboutThanks": "Tack för att du använder Finamp!",
+    "aboutThanks": "Tack för att du använder FinampTube!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
     "loginFlowWelcomeHeading": "Välkommen till {styledName}",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to FinampTube'."
     },
     "loginFlowSlogan": "Din musik, så som du vill ha den.",
     "@loginFlowSlogan": {
@@ -362,7 +363,7 @@
     "@shuffleAllQueueSource": {
         "description": "Title for the queue source when the user is shuffling all tracks. Should be capitalized (if applicable) to be more recognizable throughout the UI"
     },
-    "aboutContributionPrompt": "Finamp utvecklas av människor som bidrar på sin fritid.\nDu kan också vara med!",
+    "aboutContributionPrompt": "FinampTube utvecklas av människor som bidrar på sin fritid.\nDu kan också vara med!",
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
@@ -491,7 +492,7 @@
     "@playbackSpeedControlSettingSubtitle": {
         "description": "Subtitle for the playback speed visibility setting"
     },
-    "playbackSpeedControlSettingDescription": "Automatiskt:\nReglaget visas om Finamp bedömer att spåret är en podd eller en del av en ljudbok. Det räcker att spåret är längre än {trackDuration} minuter, att albumet är längre än {albumDuration} timmar eller att spåret har någon av följande genrer: {genreList}.\n\nVisa alltid:\nReglaget visas alltid i spelarens meny.\n\nDölj alltid:\nReglaget visas aldrig i spelarens meny.",
+    "playbackSpeedControlSettingDescription": "Automatiskt:\nReglaget visas om FinampTube bedömer att spåret är en podd eller en del av en ljudbok. Det räcker att spåret är längre än {trackDuration} minuter, att albumet är längre än {albumDuration} timmar eller att spåret har någon av följande genrer: {genreList}.\n\nVisa alltid:\nReglaget visas alltid i spelarens meny.\n\nDölj alltid:\nReglaget visas aldrig i spelarens meny.",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -833,7 +834,7 @@
     "@repairDownloads": {
         "description": "Tooltip for downloads repair button."
     },
-    "reportQueueToServerSubtitle": "Finamp skickar den aktuella kön till servern. Det kan förbättra fjärrstyrningen och gör det möjligt att återställa kön från servern. Inställningen är alltid på när ”Spela på” är aktiverat.",
+    "reportQueueToServerSubtitle": "FinampTube skickar den aktuella kön till servern. Det kan förbättra fjärrstyrningen och gör det möjligt att återställa kön från servern. Inställningen är alltid på när ”Spela på” är aktiverat.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1681,7 +1682,7 @@
     "@outputMenuTitle": {
         "description": "Title for the output menu that allows the user to change the audio output device and volume"
     },
-    "enablePlayonSubtitle": "Med Jellyfins funktion ”Spela på” kan du fjärrstyra Finamp från en annan klient. Stäng av funktionen om din omvända proxyserver eller din server saknar stöd för WebSocket.",
+    "enablePlayonSubtitle": "Med Jellyfins funktion ”Spela på” kan du fjärrstyra FinampTube från en annan klient. Stäng av funktionen om din omvända proxyserver eller din server saknar stöd för WebSocket.",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -1750,7 +1751,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "autoReloadQueueSubtitle": "Läs in kön på nytt när källan ändras, till exempel när du aktiverar offlineläget eller byter serveradress. Om inställningen är avstängd frågar Finamp först.",
+    "autoReloadQueueSubtitle": "Läs in kön på nytt när källan ändras, till exempel när du aktiverar offlineläget eller byter serveradress. Om inställningen är avstängd frågar FinampTube först.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -1767,11 +1768,11 @@
     "@autoReloadPromptReloadButton": {
         "description": "Button title for reloading the queue after network settings change"
     },
-    "startupErrorTitle": "Något gick fel när Finamp startade",
+    "startupErrorTitle": "Något gick fel när FinampTube startade",
     "@startupErrorTitle": {
         "description": "The title for the error screen that shows when startup fails."
     },
-    "startupErrorCallToAction": "Rapportera felet på github.com/jmshrv/finamp. Hämta loggarna med knappen nedan och bifoga dem tillsammans med en skärmbild av den här sidan, så att vi snabbt kan undersöka felet.",
+    "startupErrorCallToAction": "Spara loggarna och ta en skärmbild av den här sidan om du vill rapportera ett startproblem.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -2185,11 +2186,11 @@
     "amoledThemeSubtitle": "Ersätter det mörka temat med ett helsvart tema.",
     "useMonochromeIcon": "Använd enfärgad logotyp",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "Påverkar bara logotypen inne i appen. Appikonen på startskärmen behåller sitt utseende.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "useDefaultButton": "Återställ standardfärgen",
     "startRadio": "Starta radio",
@@ -2294,7 +2295,7 @@
     "@additionalBaseItemInfoTitle": {
         "description": "Title for the setting that controls the displayed additional item info."
     },
-    "additionalBaseItemInfoSubtitle": "Välj vilken extra information som visas för varje typ av objekt i listor. Med ”Adaptiv” väljer Finamp information utifrån sorteringen eller sammanhanget.",
+    "additionalBaseItemInfoSubtitle": "Välj vilken extra information som visas för varje typ av objekt i listor. Med ”Adaptiv” väljer FinampTube information utifrån sorteringen eller sammanhanget.",
     "@additionalBaseItemInfoSubtitle": {
         "description": "Subtitle for the setting that controls the displayed additional item info."
     },
@@ -2404,7 +2405,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "Vill du dela serveradressen även i offlineläge? Då skickar Finamp data över det lokala nätverket.",
+    "serverSharingMenuConfirmationDialogText": "Vill du dela serveradressen även i offlineläge? Då skickar FinampTube data över det lokala nätverket.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -2432,7 +2433,7 @@
     "@serverSharingMenuDescription": {
         "description": "Description text shown in the server sharing menu, right below the controls"
     },
-    "serverSharingMenuDetails": "När en annan klient söker efter servrar på det lokala nätverket svarar Finamp med adressen till din Jellyfin-server.\nHar du angett både en lokal och en extern adress får klienten båda adresserna.",
+    "serverSharingMenuDetails": "När en annan klient söker efter servrar på det lokala nätverket svarar FinampTube med adressen till din Jellyfin-server.\nHar du angett både en lokal och en extern adress får klienten båda adresserna.",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -2472,7 +2473,7 @@
     "@quickConnectAuthorizationMenuStateSubtitleFailed": {
         "description": "Subtitle for the quick connect authorization menu state info (above the input field) when the authorization was unsuccessful"
     },
-    "quickConnectAuthorizationMenuDescription": "Om du vill logga in på en annan Jellyfin-klient med snabbanslutning skriver du eller klistrar in den sexsiffriga koden i fältet ovan. Då godkänner du begäran och den andra klienten loggas in på samma konto som du använder i Finamp.",
+    "quickConnectAuthorizationMenuDescription": "Om du vill logga in på en annan Jellyfin-klient med snabbanslutning skriver du eller klistrar in den sexsiffriga koden i fältet ovan. Då godkänner du begäran och den andra klienten loggas in på samma konto som du använder i FinampTube.",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -2500,7 +2501,7 @@
     "@discordRPCSettingTitle": {
         "description": "Title for the setting that controls if the Discord RPC (Rich Presence) feature is enabled"
     },
-    "discordRPCSettingDescription": "Aktivera Discord Rich Presence för att visa vad du lyssnar på i din Discord-status. Finamp ansluter inte till Discord i offlineläge.",
+    "discordRPCSettingDescription": "Aktivera Discord Rich Presence för att visa vad du lyssnar på i din Discord-status. FinampTube ansluter inte till Discord i offlineläge.",
     "@discordRPCSettingDescription": {
         "description": "Description for the setting that controls if the Discord RPC (Rich Presence) feature is enabled"
     },
@@ -2512,29 +2513,29 @@
     "@discordRPCIconSettingDescription": {
         "description": "Description for the setting that controls which Icon the discord RPC displays as a Fallback in case no public address is detected (it doenst matter what connection is active)."
     },
-    "discordRPCIconDark": "Finamp – mörk",
+    "discordRPCIconDark": "FinampTube – mörk",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with the Dark-Theme Background"
     },
-    "discordRPCIconBlack": "Finamp – svart",
+    "discordRPCIconBlack": "FinampTube – svart",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Black Background"
     },
-    "discordRPCIconLight": "Finamp – vit",
+    "discordRPCIconLight": "FinampTube – vit",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin – genomskinlig",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp – genomskinlig",
+    "discordRPCIconTransparent": "FinampTube – genomskinlig",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "Vit Finamp-ikon – genomskinlig",
+    "discordRPCIconWhiteTransparent": "Vit FinampTube-ikon – genomskinlig",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white FinampTube logo with a Transparent Background"
     },
     "preferAddingToFavoritesOverPlaylistsTitle": "Lägg till i favoriter med ett tryck på hjärtat",
     "@preferAddingToFavoritesOverPlaylistsTitle": {
@@ -2798,17 +2799,17 @@
     },
     "libraryQualifierActive": "Aktivt",
     "@libraryQualifierActive": {
-        "description": "Label shown next to the currently selected library in the Finamp menu/drawer"
+        "description": "Label shown next to the currently selected library in the FinampTube menu/drawer"
     },
     "voiceSearch": "Röstsökning",
     "@voiceSearch": {
         "description": "Heading for the page that prompts the user to perform a voice search."
     },
-    "carPlaySiriHint": "Säg ”Hej Siri, spela [spår, artist eller album] i Finamp”",
+    "carPlaySiriHint": "Säg ”Hej Siri, spela [spår, artist eller album] i FinampTube”",
     "@carPlaySiriHint": {
         "description": "Hint text for how to use Siri to search in CarPlay."
     },
-    "carPlayLoginPrompt": "Öppna Finamp på telefonen och logga in på din Jellyfin-server.",
+    "carPlayLoginPrompt": "Öppna FinampTube på telefonen och logga in på din Jellyfin-server.",
     "@carPlayLoginPrompt": {
         "description": "Label shown when the user is trying to use CarPlay without being logged in."
     },
@@ -2844,7 +2845,7 @@
             }
         }
     },
-    "systemAccentColorHasPriorityInfo": "Finamp använder systemets accentfärg. Stäng av det alternativet om du vill välja en egen färg.",
+    "systemAccentColorHasPriorityInfo": "FinampTube använder systemets accentfärg. Stäng av det alternativet om du vill välja en egen färg.",
     "@systemAccentColorHasPriorityInfo": {
         "description": "Text under the AccentColorTitle which is only visible when the system color is enabled since the system color will be prioritized over custom accent color"
     },
@@ -3161,7 +3162,7 @@
     "@noMusicLibrariesLogout": {
         "description": "Message above the logout button when no music libraries have been detected after logging into the server. 'Also' as in 'another thing you can try'"
     },
-    "volumeNormalizationIOSBaseGainEditorDescription": "På andra plattformar än Android justerar Finamp uppspelningsvolymen för att normalisera ljudstyrkan. Eftersom volymen inte kan höjas över 100 % sänks utgångsnivån så att det finns utrymme att höja svaga spår.\n\nVärdet anges i decibel (dB). −10 dB ger cirka 30 % volym, −4,5 dB cirka 60 % och −2 dB cirka 80 %. Med en positiv justering sänks volymen först när spårets förstärkningsvärde ligger under tröskeln. Vid +6,4 dB sänks till exempel inte volymen för spår med ett värde på −6,4 dB eller högre. Det går då inte att höja volymen för svagare spår.\n\nVälj värdet med motsatt tecken till bibliotekets högsta förstärkningsvärde. Om det högsta värdet är −3 dB och de övriga exempelvis är −5, −8 och −10 dB väljer du +3 dB.",
+    "volumeNormalizationIOSBaseGainEditorDescription": "På andra plattformar än Android justerar FinampTube uppspelningsvolymen för att normalisera ljudstyrkan. Eftersom volymen inte kan höjas över 100 % sänks utgångsnivån så att det finns utrymme att höja svaga spår.\n\nVärdet anges i decibel (dB). −10 dB ger cirka 30 % volym, −4,5 dB cirka 60 % och −2 dB cirka 80 %. Med en positiv justering sänks volymen först när spårets förstärkningsvärde ligger under tröskeln. Vid +6,4 dB sänks till exempel inte volymen för spår med ett värde på −6,4 dB eller högre. Det går då inte att höja volymen för svagare spår.\n\nVälj värdet med motsatt tecken till bibliotekets högsta förstärkningsvärde. Om det högsta värdet är −3 dB och de övriga exempelvis är −5, −8 och −10 dB väljer du +3 dB.",
     "@volumeNormalizationIOSBaseGainEditorDescription": {
         "description": "Description for the input that sets the replay gain base gain on iOS and other non-Android platforms"
     },
@@ -3192,7 +3193,7 @@
         "placeholders": {
             "path": {
                 "type": "String",
-                "example": "/storage/emulated/0/Android/data/com.unicornsonlsd.finamp/files"
+                "example": "/storage/emulated/0/Android/data/com.abdallatif.finamptube/files"
             }
         }
     },
@@ -3333,7 +3334,7 @@
     "@addDownloadLocationsErrorPrompt": {
         "description": "Label shown on popup dialog when adding a download location when writing songs fails"
     },
-    "androidImageErrorPrompt": "Android tillåter inte att Finamp sparar bilder i mappen Music. Välj en annan plats.",
+    "androidImageErrorPrompt": "Android tillåter inte att FinampTube sparar bilder i mappen Music. Välj en annan plats.",
     "@androidImageErrorPrompt": {
         "description": "Label shown on popup dialog when adding a download location when writing songs succeeds but writing images fails, which can occur on android."
     },
@@ -3361,7 +3362,7 @@
     "@autoplayRestoredQueueSubtitle": {
         "description": "Subtitle for the setting that controls if restored queues automatically play."
     },
-    "missingBlurhashWarning": "Jellyfin-servern verkar vara felinställd och beräknar inga BlurHash-värden för bilderna. Därför kan Finamp ladda ner samma bild flera gånger. Kontrollera serverinställningarna och välj sedan ”Reparera nedladdningar”.",
+    "missingBlurhashWarning": "Jellyfin-servern verkar vara felinställd och beräknar inga BlurHash-värden för bilderna. Därför kan FinampTube ladda ner samma bild flera gånger. Kontrollera serverinställningarna och välj sedan ”Reparera nedladdningar”.",
     "@missingBlurhashWarning": {
         "description": "A warning message displayed on the downloads screen if the jellyfin server is missing blurhashes."
     },
@@ -3409,7 +3410,7 @@
     "@duckOnAudioInterruptionTitle": {
         "description": "Title for the setting that controls ducking."
     },
-    "duckOnAudioInterruptionSubtitle": "Sänk volymen när en annan app tillfälligt spelar upp ljud. Ändringen kräver att Finamp startas om.",
+    "duckOnAudioInterruptionSubtitle": "Sänk volymen när en annan app tillfälligt spelar upp ljud. Ändringen kräver att FinampTube startas om.",
     "@duckOnAudioInterruptionSubtitle": {
         "description": "Subtitle for the setting that controls ducking."
     },
@@ -3417,7 +3418,7 @@
     "@forceAudioOffloadingOnAndroidTitle": {
         "description": "Title for the setting that controls audio offloading on Android."
     },
-    "volumeControlDisabledCastingHint": "Ljudet spelas upp på en enhet där volymen inte kan justeras från Finamp.",
+    "volumeControlDisabledCastingHint": "Ljudet spelas upp på en enhet där volymen inte kan justeras från FinampTube.",
     "@volumeControlDisabledCastingHint": {
         "description": "Hint text displayed below the volume bar when the in-app volume slider is disabled because audio is being cast to a device that bypasses the in-app volume handling and handles its own volume, such as when using Airplay."
     },
@@ -3633,7 +3634,7 @@
     "@useAndroidGainEffectSubtitle": {
         "description": "Subtitle for Android gain effect setting.  This setting is used to work around player errors on some devices."
     },
-    "androidGainDisabled": "Förstärkningseffekten kunde inte startas. Finamp använder nu en annan metod för att styra volymen.",
+    "androidGainDisabled": "Förstärkningseffekten kunde inte startas. FinampTube använder nu en annan metod för att styra volymen.",
     "@androidGainDisabled": {
         "description": "Message presented when the android gain effect fallback is enabled after an error occurs."
     },
@@ -3750,7 +3751,7 @@
     "@addSpecialDownloads": {
         "description": "Button on downloads screen which allows adding special downloads, such as all playlists or all favorites."
     },
-    "quickActionBanner": "Anpassa Finamp med de vanligaste inställningarna",
+    "quickActionBanner": "Anpassa FinampTube med de vanligaste inställningarna",
     "@quickActionBanner": {
         "description": "Banner directing new users to the quick settings, where they can adjust the most commonly used settings"
     },
@@ -3761,7 +3762,7 @@
     "perTabGridModeScreen": "Välj visningsläge för varje flik",
     "perTabAlbumGrid": "Rutnät endast för album",
     "quickSettingsScreen": "Snabbinställningar",
-    "quickSettingsScreenDescription": "Anpassa Finamp med de här grundinställningarna. Du hittar dem även under Inställningar.",
+    "quickSettingsScreenDescription": "Anpassa FinampTube med de här grundinställningarna. Du hittar dem även under Inställningar.",
     "quickSettingsTabsLink": "Ordna om och dölj flikar",
     "quickSettingsTranscodeLink": "Alla inställningar för omkodning",
     "quickSettingsLayoutLink": "Alla inställningar för layout och tema",
@@ -3772,7 +3773,7 @@
     "@closeToTrayTitle": {
         "description": "Desktop only. Title of the setting that hides the window to the system tray instead of quitting when it is closed"
     },
-    "closeToTraySubtitle": "Låt Finamp fortsätta köras i bakgrunden när du stänger fönstret. Välj ”Avsluta Finamp” i meddelandefältets meny för att avsluta appen.",
+    "closeToTraySubtitle": "Låt FinampTube fortsätta köras i bakgrunden när du stänger fönstret. Välj ”Avsluta FinampTube” i meddelandefältets meny för att avsluta appen.",
     "minimizeToTrayTitle": "Minimera till meddelandefältet",
     "@minimizeToTrayTitle": {
         "description": "Desktop only. Title of the setting that hides the window to the system tray when it is minimized"
@@ -3784,18 +3785,18 @@
     },
     "startMinimizedToTrayTitle": "Starta i meddelandefältet",
     "@startMinimizedToTrayTitle": {
-        "description": "Desktop only. Title of the setting that starts Finamp with the window hidden in the system tray"
+        "description": "Desktop only. Title of the setting that starts FinampTube with the window hidden in the system tray"
     },
-    "startMinimizedToTraySubtitle": "Starta Finamp med fönstret dolt i meddelandefältet. Du kan också ange --minimized på kommandoraden.",
-    "trayShowWindow": "Visa Finamp",
+    "startMinimizedToTraySubtitle": "Starta FinampTube med fönstret dolt i meddelandefältet. Du kan också ange --minimized på kommandoraden.",
+    "trayShowWindow": "Visa FinampTube",
     "@trayShowWindow": {
         "description": "System tray menu entry that shows the main window"
     },
-    "trayHideWindow": "Dölj Finamp i meddelandefältet",
+    "trayHideWindow": "Dölj FinampTube i meddelandefältet",
     "@trayHideWindow": {
         "description": "System tray menu entry that hides the main window to the tray"
     },
-    "trayQuit": "Avsluta Finamp",
+    "trayQuit": "Avsluta FinampTube",
     "@trayQuit": {
         "description": "System tray menu entry that fully quits the app"
     },
@@ -3803,7 +3804,7 @@
     "@trayNothingPlaying": {
         "description": "Disabled system tray menu entry shown in place of the current track when nothing is playing"
     },
-    "trayTooltipPlaying": "{track} – Finamp",
+    "trayTooltipPlaying": "{track} – FinampTube",
     "@trayTooltipPlaying": {
         "description": "System tray icon tooltip shown while a track is loaded",
         "placeholders": {
@@ -3814,9 +3815,9 @@
         }
     },
     "customHeaders": "Egna HTTP-huvuden",
-    "httpHeaderNotAuth": "Finamp använder redan det här namnet internt.",
+    "httpHeaderNotAuth": "FinampTube använder redan det här namnet internt.",
     "@httpHeaderNotAuth": {
-        "description": "Error message when the user configures a custom authorization header that overlaps with one finamp already uses."
+        "description": "Error message when the user configures a custom authorization header that overlaps with one FinampTube already uses."
     },
     "httpHeaderConflict": "Det finns redan ett HTTP-huvud med det namnet.",
     "@httpHeaderConflict": {
@@ -3832,9 +3833,9 @@
     },
     "followRedirectsTitle": "Följ omdirigeringar",
     "@followRedirectsTitle": {
-        "description": "Title of setting that allows Finamp to follow redirects."
+        "description": "Title of setting that allows FinampTube to follow redirects."
     },
-    "followRedirectsSubtitle": "Låt Finamp följa HTTP-omdirigeringar, även till andra domäner än den som har angetts. Detta kan vara oförenligt med egna HTTP-huvuden.",
+    "followRedirectsSubtitle": "Låt FinampTube följa HTTP-omdirigeringar, även till andra domäner än den som har angetts. Detta kan vara oförenligt med egna HTTP-huvuden.",
     "advancedLoginOptionsWarning": "Avancerade alternativ för autentisering vid ovanliga serverkonfigurationer. Stödet är begränsat och alternativen kan fungera olika bra på olika plattformar.",
     "queueAutorestoreOversized": "Återställningen avbröts eftersom den sparade kön är för stor.",
     "oversizedQueueItemTruncated": "Antalet spår i objektet har begränsats från {itemSize} till {maxSize}.",

@@ -1,4 +1,5 @@
 {
+    "aboutBasedOnFinamp": "Zbazowane na projekcie Finamp.",
     "@@locale": "szl",
     "serverUrl": "Adresa URL ôd serwera",
     "username": "Miano ôd używocza",
@@ -68,7 +69,7 @@
     "shuffleAll": "Miyszej wszysko",
     "albumArtist": "Artysta albumu",
     "artist": "Artysta",
-    "finamp": "Finamp",
+    "finamp": "FinampTube",
     "downloads": "Pobrane",
     "settings": "Sztalōnki",
     "offlineMode": "Tryb offline",
@@ -148,7 +149,7 @@
     "location": "Lokalizacyjo",
     "addButtonLabel": "DODEJ",
     "shareLogs": "Podziel sie logami",
-    "applicationLegalese": "Na licyncyji Mozilla Public License 2.0. Zdrzōdłowy kod je przistympny na:\n\ngithub.com/jmshrv/finamp",
+    "applicationLegalese": "Na licyncyji Mozilla Public License 2.0. Zdrzōdłowy kod je przistympny na:\n\ngithub.com/Abdallatif/finamptube/tree/redesign",
     "transcoding": "Transkodowanie",
     "downloadLocations": "Lokacyje pobiyranio",
     "areYouSure": "Na zicher?",

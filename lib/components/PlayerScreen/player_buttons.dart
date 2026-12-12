@@ -22,18 +22,23 @@ import '../../services/music_player_background_task.dart';
 class PlayerButtons extends ConsumerWidget {
   const PlayerButtons(this.controller, {super.key});
 
-  final PlayerHideableController controller;
+  const PlayerButtons.remix({super.key}) : controller = null;
+
+  final PlayerHideableController? controller;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final audioHandler = GetIt.instance<MusicPlayerBackgroundTask>();
 
+    final remix = controller == null;
+    final large = controller?.shouldShow(PlayerHideable.bigPlayButton) ?? true;
+    final radius = remix ? 32.0 : (large ? 16.0 : 12.0);
     return Row(
       mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       textDirection: TextDirection.ltr,
       children: [
-        if (controller.shouldShow(PlayerHideable.loopShuffleButtons)) PlayerButtonsPlaybackOrder(),
+        if (controller?.shouldShow(PlayerHideable.loopShuffleButtons) ?? true) PlayerButtonsPlaybackOrder(),
         Semantics.fromProperties(
           properties: SemanticsProperties(
             label: AppLocalizations.of(context)!.skipToPreviousTrackButtonTooltip,
@@ -61,9 +66,10 @@ class PlayerButtons extends ConsumerWidget {
           container: true,
           excludeSemantics: true,
           child: _RoundedIconButton(
-            width: controller.shouldShow(PlayerHideable.bigPlayButton) ? 62 : 48,
-            height: controller.shouldShow(PlayerHideable.bigPlayButton) ? 62 : 48,
-            borderRadius: BorderRadius.circular(controller.shouldShow(PlayerHideable.bigPlayButton) ? 16 : 12),
+            width: large ? 62 : 48,
+            height: large ? 62 : 48,
+            borderRadius: BorderRadius.circular(radius),
+            color: remix ? ColorScheme.of(context).primary : null,
             onTap: () {
               FeedbackHelper.feedback(FeedbackType.light);
               unawaited(audioHandler.togglePlayback());
@@ -75,11 +81,12 @@ class PlayerButtons extends ConsumerWidget {
             ], separator: "\n"),
             icon: AudioFadeProgressVisualizerContainer(
               key: const Key("PlayerButtonAudioFadeProgressVisualizer"),
-              borderRadius: BorderRadius.all(
-                Radius.circular(controller.shouldShow(PlayerHideable.bigPlayButton) ? 16 : 12),
-              ),
+              borderRadius: BorderRadius.all(Radius.circular(radius)),
               color: IconTheme.of(context).color!.withAlpha(128),
-              child: PlayerButtons.buildPlayPauseIcon(ref, shadow: false),
+              child: IconTheme.merge(
+                data: IconThemeData(color: remix ? ColorScheme.of(context).onPrimary : IconTheme.of(context).color),
+                child: PlayerButtons.buildPlayPauseIcon(ref, shadow: false, filled: remix),
+              ),
             ),
           ),
         ),
@@ -102,12 +109,12 @@ class PlayerButtons extends ConsumerWidget {
             },
           ),
         ),
-        if (controller.shouldShow(PlayerHideable.loopShuffleButtons)) PlayerButtonsLoopMode(),
+        if (controller?.shouldShow(PlayerHideable.loopShuffleButtons) ?? true) PlayerButtonsLoopMode(),
       ],
     );
   }
 
-  static Widget buildPlayPauseIcon(WidgetRef ref, {required bool shadow}) {
+  static Widget buildPlayPauseIcon(WidgetRef ref, {required bool shadow, bool filled = false}) {
     final playing = ref.watch(
       mediaStateProvider.select((x) => x.playbackState.playing && x.fadeDirection != FadeDirection.fadeOut),
     );
@@ -116,7 +123,7 @@ class PlayerButtons extends ConsumerWidget {
 
     if (playing) {
       return Icon(
-        TablerIcons.player_pause,
+        filled ? Icons.pause_rounded : TablerIcons.player_pause,
         shadows: shadow ? <Shadow>[Shadow(color: Colors.black, blurRadius: 10.0)] : null,
         size: 32,
       );
@@ -132,7 +139,7 @@ class PlayerButtons extends ConsumerWidget {
       );
     } else {
       return Icon(
-        TablerIcons.player_play,
+        filled ? Icons.play_arrow_rounded : TablerIcons.player_play,
         shadows: shadow ? <Shadow>[Shadow(color: Colors.black, blurRadius: 10.0)] : null,
         size: 32,
       );
@@ -146,11 +153,13 @@ class _RoundedIconButton extends StatelessWidget {
     required this.label,
     this.tooltip,
     this.borderRadius,
+    this.color,
     this.width = 48,
     this.height = 48,
     this.onTap,
   });
 
+  final Color? color;
   final Widget icon;
   final String? label;
   final String? tooltip;
@@ -189,7 +198,7 @@ class _RoundedIconButton extends StatelessWidget {
       height: height,
       child: Material(
         borderRadius: actualBorderRadius,
-        color: IconTheme.of(context).color!.withValues(alpha: 0.15),
+        color: color ?? IconTheme.of(context).color!.withValues(alpha: 0.15),
         child: InkWell(borderRadius: actualBorderRadius, onTap: onTap, child: actualIcon),
       ),
     );

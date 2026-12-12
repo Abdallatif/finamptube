@@ -35,7 +35,7 @@
     "music": "音樂",
     "clear": "清除",
     "shuffleAll": "隨機播放全部",
-    "finamp": "Finamp",
+    "finamp": "FinampTube",
     "downloads": "下載",
     "settings": "設置",
     "offlineMode": "離線模式",
@@ -258,7 +258,8 @@
     "@passwordHint": {
         "description": "Hint text for the password input field."
     },
-    "about": "關於 Finamp",
+    "aboutBasedOnFinamp": "基於 Finamp。",
+    "about": "關於 FinampTube",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -270,25 +271,25 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutContributionLink": "在 GitHub 上為 Finamp 做出貢獻：",
+    "aboutContributionLink": "在 GitHub 上為 FinampTube 做出貢獻",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "閱讀最新版本說明：",
     "@aboutReleaseNotes": {
         "description": "Link to the release notes, shown in the about screen."
     },
-    "aboutTranslations": "協助將 Finamp 翻譯成您的語言：",
+    "aboutTranslations": "協助將 FinampTube 翻譯成您的語言：",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
-    "aboutThanks": "感謝您使用 Finamp！",
+    "aboutThanks": "感謝您使用 FinampTube！",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
     "loginFlowWelcomeHeading": "歡迎使用 {styledName}",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to FinampTube'."
     },
     "loginFlowSlogan": "打造屬於你的音樂，隨心所欲、由你掌控。",
     "@loginFlowSlogan": {
@@ -406,7 +407,7 @@
     "@resetSettingsPromptGlobalConfirm": {
         "description": "A differently worded Confirm button to prevent the user from instandly clicking confirm because they are about to reset all settings to their default value"
     },
-    "playbackSpeedControlSettingDescription": "自動：\nFinamp 會根據音軌是否符合以下條件，自動判斷其為podcast或audiobook的一部分：音軌時長超過 {trackDuration} 分鐘、專輯總時長超過 {albumDuration} 小時，或類型包含以下任一項：{genreList}。\n播放速度控制選單將會顯示於播放介面中。\n\n顯示:\n播放介面選單中的播放速度控制功能將一律保持顯示。\n\n隱藏：\n播放介面選單中的播放速度控制功能將一律保持隱藏。",
+    "playbackSpeedControlSettingDescription": "自動：\nFinampTube 會根據音軌是否符合以下條件，自動判斷其為podcast或audiobook的一部分：音軌時長超過 {trackDuration} 分鐘、專輯總時長超過 {albumDuration} 小時，或類型包含以下任一項：{genreList}。\n播放速度控制選單將會顯示於播放介面中。\n\n顯示:\n播放介面選單中的播放速度控制功能將一律保持顯示。\n\n隱藏：\n播放介面選單中的播放速度控制功能將一律保持隱藏。",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -772,7 +773,7 @@
             }
         }
     },
-    "reportQueueToServerSubtitle": "啟用後，Finamp 會將目前的播放佇列傳送至伺服器。這可改善遠端控制體驗，並支援伺服器端的播放佇列還原功能。若啟用「遠端播放」功能，此功能將自動啟用。",
+    "reportQueueToServerSubtitle": "啟用後，FinampTube 會將目前的播放佇列傳送至伺服器。這可改善遠端控制體驗，並支援伺服器端的播放佇列還原功能。若啟用「遠端播放」功能，此功能將自動啟用。",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1652,7 +1653,7 @@
     "@playOnStaleDelaySubtitle": {
         "description": "Description of the setting that controls how long a PlayOn remote session is considered active"
     },
-    "enablePlayonSubtitle": "啟用 Jellyfin 的「遠端播放」功能，可從其他用戶端遠端控制 Finamp。若你的反向代理或伺服器不支援 WebSocket，請停用此功能。",
+    "enablePlayonSubtitle": "啟用 Jellyfin 的「遠端播放」功能，可從其他用戶端遠端控制 FinampTube。若你的反向代理或伺服器不支援 WebSocket，請停用此功能。",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -1709,7 +1710,7 @@
     "@libraryDownloads": {
         "description": "Title for the library downloads section on the downloads screen."
     },
-    "startupErrorCallToAction": "請在網站 \"github.com/jmshrv/finamp\" 提交問題描述並附上程式日誌檔 (可使用下方按鈕) 以及現在畫面的截圖, 以讓我們盡快修正此問題.",
+    "startupErrorCallToAction": "若要回報啟動問題，請儲存記錄檔並擷取此頁面的畫面。",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -1934,7 +1935,7 @@
     "@genreFilterNotAvailableForAlbums": {
         "description": "Message shown when the user tries to apply a genre filter to an album."
     },
-    "autoReloadQueueSubtitle": "當來源變更時（例如啟用離線模式或切換伺服器位址），自動重新載入播放佇列。若停用此功能，Finamp 將會提示您是否要重新載入。",
+    "autoReloadQueueSubtitle": "當來源變更時（例如啟用離線模式或切換伺服器位址），自動重新載入播放佇列。若停用此功能，FinampTube 將會提示您是否要重新載入。",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -2125,7 +2126,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "您確定要在離線模式下啟用伺服器分享嗎？這將使 Finamp 在區域網路中傳輸資料。",
+    "serverSharingMenuConfirmationDialogText": "您確定要在離線模式下啟用伺服器分享嗎？這將使 FinampTube 在區域網路中傳輸資料。",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -2153,7 +2154,7 @@
     "@serverSharingMenuDescription": {
         "description": "Description text shown in the server sharing menu, right below the controls"
     },
-    "serverSharingMenuDetails": "此功能會在區域網路中回應其他裝置的伺服器搜尋請求，並提供您設定的 Jellyfin 位址。\n如果同時設定了區域網路與外部網路，Finamp 會一併回傳兩者。",
+    "serverSharingMenuDetails": "此功能會在區域網路中回應其他裝置的伺服器搜尋請求，並提供您設定的 Jellyfin 位址。\n如果同時設定了區域網路與外部網路，FinampTube 會一併回傳兩者。",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -2193,7 +2194,7 @@
     "@quickConnectAuthorizationMenuStateSubtitleFailed": {
         "description": "Subtitle for the quick connect authorization menu state info (above the input field) when the authorization was unsuccessful"
     },
-    "quickConnectAuthorizationMenuDescription": "若您想透過快速連接登入其他 Jellyfin 裝置，請在上方輸入 6 位數代碼。系統將授權該裝置登入，並使用您目前在 Finamp 的帳號。",
+    "quickConnectAuthorizationMenuDescription": "若您想透過快速連接登入其他 Jellyfin 裝置，請在上方輸入 6 位數代碼。系統將授權該裝置登入，並使用您目前在 FinampTube 的帳號。",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -2240,29 +2241,29 @@
     "@discordRPCIconSettingDescription": {
         "description": "Description for the setting that controls which Icon the discord RPC displays as a Fallback in case no public address is detected (it doenst matter what connection is active)."
     },
-    "discordRPCIconDark": "Finamp - 深色樣式",
+    "discordRPCIconDark": "FinampTube - 深色樣式",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with the Dark-Theme Background"
     },
-    "discordRPCIconBlack": "Finamp - 黑色樣式",
+    "discordRPCIconBlack": "FinampTube - 黑色樣式",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Black Background"
     },
-    "discordRPCIconLight": "Finamp - 白色樣式",
+    "discordRPCIconLight": "FinampTube - 白色樣式",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin – 透明樣式",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - 透明樣式",
+    "discordRPCIconTransparent": "FinampTube - 透明樣式",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "白色 Finamp - 透明樣式",
+    "discordRPCIconWhiteTransparent": "白色 FinampTube - 透明樣式",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white FinampTube logo with a Transparent Background"
     },
     "autoExpandPlayerScreenTitle": "播放開始時自動開啟播放介面",
     "@autoExpandPlayerScreenTitle": {
@@ -2420,7 +2421,7 @@
     "@autoplayRestoredQueueSubtitle": {
         "description": "Subtitle for the setting that controls if restored queues automatically play."
     },
-    "missingBlurhashWarning": "警告：偵測到 Jellyfin 伺服器未正確生成 BlurHash。這會使 Finamp 無法辨識重複圖片並導致重複下載。請修正伺服器設定並執行下載修復以清理下載內容。",
+    "missingBlurhashWarning": "警告：偵測到 Jellyfin 伺服器未正確生成 BlurHash。這會使 FinampTube 無法辨識重複圖片並導致重複下載。請修正伺服器設定並執行下載修復以清理下載內容。",
     "@missingBlurhashWarning": {
         "description": "A warning message displayed on the downloads screen if the jellyfin server is missing blurhashes."
     },
@@ -2502,11 +2503,11 @@
     },
     "useMonochromeIcon": "使用單色Logo",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "僅影響 App 內圖示，不會影響裝置的應用程式圖示。",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "playbackActionPageMoveWithinQueue": "調整佇列",
     "@playbackActionPageMoveWithinQueue": {
@@ -2848,11 +2849,11 @@
     "@voiceSearch": {
         "description": "Heading for the page that prompts the user to perform a voice search."
     },
-    "carPlaySiriHint": "你可以說Hey Siri，在Finamp播放 [歌曲/歌手/專輯]",
+    "carPlaySiriHint": "你可以說Hey Siri，在FinampTube播放 [歌曲/歌手/專輯]",
     "@carPlaySiriHint": {
         "description": "Hint text for how to use Siri to search in CarPlay."
     },
-    "carPlayLoginPrompt": "請在手機上開啟Finamp App，登入你的Jellyfin伺服器。",
+    "carPlayLoginPrompt": "請在手機上開啟FinampTube App，登入你的Jellyfin伺服器。",
     "@carPlayLoginPrompt": {
         "description": "Label shown when the user is trying to use CarPlay without being logged in."
     },
@@ -3418,7 +3419,7 @@
     },
     "libraryQualifierActive": "使用中",
     "@libraryQualifierActive": {
-        "description": "Label shown next to the currently selected library in the Finamp menu/drawer"
+        "description": "Label shown next to the currently selected library in the FinampTube menu/drawer"
     },
     "offlineSortFallback": "只有在線上時才能依 {onlineSort} 排序。目前將改用預設排序",
     "@offlineSortFallback": {
@@ -3682,7 +3683,7 @@
     "perTabGridModeScreen": "設定各分頁的檢視類型",
     "perTabAlbumGrid": "僅專輯使用網格檢視",
     "quickSettingsScreen": "快速設定",
-    "quickSettingsScreenDescription": "透過這些基本選項，依照你的偏好自訂 Finamp。你隨時都可以從「設定」回到這裡。",
+    "quickSettingsScreenDescription": "透過這些基本選項，依照你的偏好自訂 FinampTube。你隨時都可以從「設定」回到這裡。",
     "quickSettingsTabsLink": "重新排列及隱藏分頁",
     "quickSettingsTranscodeLink": "所有轉碼設定",
     "quickSettingsLayoutLink": "所有版面配置與主題設定",
@@ -3703,7 +3704,7 @@
         "placeholders": {
             "path": {
                 "type": "String",
-                "example": "/storage/emulated/0/Android/data/com.unicornsonlsd.finamp/files"
+                "example": "/storage/emulated/0/Android/data/com.abdallatif.finamptube/files"
             }
         }
     },
@@ -3772,30 +3773,30 @@
     "@closeToTrayTitle": {
         "description": "Desktop only. Title of the setting that hides the window to the system tray instead of quitting when it is closed"
     },
-    "closeToTraySubtitle": "關閉視窗時，讓 Finamp 繼續在系統匣中執行。若要結束程式，請從系統匣選單中選擇「結束」。",
+    "closeToTraySubtitle": "關閉視窗時，讓 FinampTube 繼續在系統匣中執行。若要結束程式，請從系統匣選單中選擇「結束」。",
     "minimizeToTrayTitle": "最小化至系統匣",
     "@minimizeToTrayTitle": {
         "description": "Desktop only. Title of the setting that hides the window to the system tray when it is minimized"
     },
-    "minimizeToTraySubtitle": "視窗最小化時，將 Finamp 隱藏至系統匣。",
+    "minimizeToTraySubtitle": "視窗最小化時，將 FinampTube 隱藏至系統匣。",
     "minimizeToTrayWaylandNote": "視窗最小化時，將其隱藏至系統匣。由於 Wayland 不會通知應用程式視窗已最小化，因此不支援此功能。請改用「關閉時最小化至系統匣」。",
     "@minimizeToTrayWaylandNote": {
         "description": "Subtitle of the minimize to tray setting when running on a Linux Wayland session, where minimizing cannot be detected"
     },
     "startMinimizedToTrayTitle": "啟動時最小化至系統匣",
     "@startMinimizedToTrayTitle": {
-        "description": "Desktop only. Title of the setting that starts Finamp with the window hidden in the system tray"
+        "description": "Desktop only. Title of the setting that starts FinampTube with the window hidden in the system tray"
     },
-    "startMinimizedToTraySubtitle": "啟動Finamp時，將視窗隱藏至系統匣。您也可以透過命令列傳入 `--minimized` 參數。",
-    "trayShowWindow": "顯示 Finamp",
+    "startMinimizedToTraySubtitle": "啟動FinampTube時，將視窗隱藏至系統匣。您也可以透過命令列傳入 `--minimized` 參數。",
+    "trayShowWindow": "顯示 FinampTube",
     "@trayShowWindow": {
         "description": "System tray menu entry that shows the main window"
     },
-    "trayHideWindow": "將Finamp最小化至系統匣",
+    "trayHideWindow": "將FinampTube最小化至系統匣",
     "@trayHideWindow": {
         "description": "System tray menu entry that hides the main window to the tray"
     },
-    "trayQuit": "結束 Finamp",
+    "trayQuit": "結束 FinampTube",
     "@trayQuit": {
         "description": "System tray menu entry that fully quits the app"
     },
@@ -3803,7 +3804,7 @@
     "@trayNothingPlaying": {
         "description": "Disabled system tray menu entry shown in place of the current track when nothing is playing"
     },
-    "trayTooltipPlaying": "{track} - Finamp",
+    "trayTooltipPlaying": "{track} - FinampTube",
     "@trayTooltipPlaying": {
         "description": "System tray icon tooltip shown while a track is loaded",
         "placeholders": {
@@ -3816,7 +3817,7 @@
     "customHeaders": "自訂HTTP標頭",
     "httpHeaderNotAuth": "供內部使用的名稱。",
     "@httpHeaderNotAuth": {
-        "description": "Error message when the user configures a custom authorization header that overlaps with one finamp already uses."
+        "description": "Error message when the user configures a custom authorization header that overlaps with one FinampTube already uses."
     },
     "httpHeaderConflict": "標頭名稱重複。",
     "@httpHeaderConflict": {
@@ -3832,9 +3833,9 @@
     },
     "followRedirectsTitle": "啟用重新導向",
     "@followRedirectsTitle": {
-        "description": "Title of setting that allows Finamp to follow redirects."
+        "description": "Title of setting that allows FinampTube to follow redirects."
     },
-    "followRedirectsSubtitle": "允許Finamp遵循HTTP重新導向，包括導向至與原先設定不同的網域。此功能可能與自訂HTTP標頭不相容。",
+    "followRedirectsSubtitle": "允許FinampTube遵循HTTP重新導向，包括導向至與原先設定不同的網域。此功能可能與自訂HTTP標頭不相容。",
     "advancedLoginOptionsWarning": "適用於特殊伺服器設定的進階驗證選項。這些功能以盡可能支援為原則，可能無法在所有平台上正常運作。",
     "queueAutorestoreOversized": "已中止還原 - 儲存的佇列過於龐大。",
     "oversizedQueueItemTruncated": "項目歌曲數量超過上限，已從 {itemSize} 首縮減至 {maxSize} 首。",

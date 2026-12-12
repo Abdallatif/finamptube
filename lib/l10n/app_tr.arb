@@ -146,7 +146,7 @@
     "@selectMusicLibraries": {
         "description": "App bar title for library select screen"
     },
-    "finamp": "Finamp",
+    "finamp": "FinampTube",
     "shuffleAll": "Tümünü karıştır",
     "playCount": "Oynatma Sayısı",
     "name": "Ad",
@@ -223,14 +223,15 @@
         "description": "Popup menu item title for inserting an item into the play queue after the currently-playing item."
     },
     "refresh": "Yenile",
-    "noMusicLibrariesBody": "Finamp herhangi bir müzik kütüphanesi bulamadı. Lütfen Jellyfin sunucunun içerik türü \"Müzik\" olarak ayarlanmış en az bir kütüphaneye sahip olduğundan emin ol.",
+    "noMusicLibrariesBody": "FinampTube herhangi bir müzik kütüphanesi bulamadı. Lütfen Jellyfin sunucunun içerik türü \"Müzik\" olarak ayarlanmış en az bir kütüphaneye sahip olduğundan emin ol.",
     "noMusicLibrariesTitle": "Müzik Kütüphanesi Bulunamadı",
     "@noMusicLibrariesTitle": {
         "description": "Title for message that shows on the views screen when no music libraries could be found."
     },
     "showFastScroller": "Hızlı kaydırıcıyı göster",
     "interactions": "Etkileşimler",
-    "about": "Finamp Hakkında",
+    "aboutBasedOnFinamp": "Finamp temel alınarak geliştirildi.",
+    "about": "FinampTube Hakkında",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -292,9 +293,9 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutContributionLink": "GitHub'da Finamp'a katkıda bulunun:",
+    "aboutContributionLink": "GitHub'da FinampTube'a katkıda bulunun",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "En son sürüm notlarını okuyun:",
     "@aboutReleaseNotes": {
@@ -302,7 +303,7 @@
     },
     "loginFlowWelcomeHeading": "{styledName}'a Hoşgeldiniz",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to FinampTube'."
     },
     "loginFlowGetStarted": "Başlayın!",
     "@loginFlowGetStarted": {
@@ -312,11 +313,11 @@
     "@loginFlowSlogan": {
         "description": "Slogan shown on the login screen."
     },
-    "aboutTranslations": "Finamp'ın dilinize çevrilmesine yardımcı olun:",
+    "aboutTranslations": "FinampTube'ın dilinize çevrilmesine yardımcı olun:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
-    "aboutThanks": "Finamp'ı kullandığınız için teşekkürler!",
+    "aboutThanks": "FinampTube'ı kullandığınız için teşekkürler!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -963,7 +964,7 @@
     "@defaultDownloadLocationButton": {
         "description": "Tooltip for button that sets a download location as the default."
     },
-    "reportQueueToServerSubtitle": "Etkinleştirildiğinde Finamp mevcut kuyruğu sunucuya gönderecektir. Bu uzaktan kontrolü iyileştirebilir ve sunucu-taraflı kuyruğun restore edilmesine izin verir. 'Şurda Oynat' özelliği açık ise bu da her zaman açıktır.",
+    "reportQueueToServerSubtitle": "Etkinleştirildiğinde FinampTube mevcut kuyruğu sunucuya gönderecektir. Bu uzaktan kontrolü iyileştirebilir ve sunucu-taraflı kuyruğun restore edilmesine izin verir. 'Şurda Oynat' özelliği açık ise bu da her zaman açıktır.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -980,7 +981,7 @@
     "@playbackSpeedDecreaseLabel": {
         "description": "Label for the button in the speed menu that decreases the playback speed."
     },
-    "playbackSpeedControlSettingDescription": "Otomatik:\nFinamp, oynattığınız parçanın bir podcast mi yoksa sesli kitabın (bir parçası) mı olduğunu belirlemeye çalışır. Parçanın {trackDuration} dakikadan uzun olması, parçanın albümünün {albumDuration} saatten uzun olması veya parçaya şu türlerden en az birinin atanmış olması durumunda bu durum geçerli kabul edilir: {genreList}\nOynatma hızı kontrolleri oynatıcı ekranı menüsünde gösterilecektir.\n\nGöster:\nOynatma hızı kontrolleri her zaman oynatıcı ekranı menüsünde gösterilecektir.\n\nGizle:\nOynatıcı ekranı menüsündeki oynatma hızı kontrolleri her zaman gizlidir.",
+    "playbackSpeedControlSettingDescription": "Otomatik:\nFinampTube, oynattığınız parçanın bir podcast mi yoksa sesli kitabın (bir parçası) mı olduğunu belirlemeye çalışır. Parçanın {trackDuration} dakikadan uzun olması, parçanın albümünün {albumDuration} saatten uzun olması veya parçaya şu türlerden en az birinin atanmış olması durumunda bu durum geçerli kabul edilir: {genreList}\nOynatma hızı kontrolleri oynatıcı ekranı menüsünde gösterilecektir.\n\nGöster:\nOynatma hızı kontrolleri her zaman oynatıcı ekranı menüsünde gösterilecektir.\n\nGizle:\nOynatıcı ekranı menüsündeki oynatma hızı kontrolleri her zaman gizlidir.",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -1393,7 +1394,7 @@
         "description": "Default sorting order for playlists (server order)"
     },
     "exportLogs": "Günlükleri kaydet",
-    "startupErrorCallToAction": "Günlükler ve bu sayfanın bir ekran görüntüsünü de ekleyerek \"github.com/jmshrv/finamp\" adresine lütfen bir sorun oluşturun, böylece mümkün olduğunca çabuk düzeltebiliriz.",
+    "startupErrorCallToAction": "Başlatma sorununu bildirmek için günlükleri kaydedin ve bu sayfanın ekran görüntüsünü alın.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -1590,11 +1591,11 @@
     },
     "useMonochromeIcon": "Tek Renkli Resim Kullan",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "Bu sadece uygulama içerisindeki logoyu değiştirir, ana ekrandaki logoya dokunmaz.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "defaultWord": "Varsayılan",
     "useDefaultButton": "Varsayılan Tema Rengine dön",
@@ -1746,7 +1747,7 @@
     "@enablePlayonTitle": {
         "description": "Label for the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
-    "enablePlayonSubtitle": "Jellyfin'in 'Şurda Oynat' (Finamp'i uzaktan başka program ile kontrol etme) özelliğini açar. Eğer proxy'niz ya da sunucunuz websocketleri desteklemiyorsa bunu kapatın.",
+    "enablePlayonSubtitle": "Jellyfin'in 'Şurda Oynat' (FinampTube'i uzaktan başka program ile kontrol etme) özelliğini açar. Eğer proxy'niz ya da sunucunuz websocketleri desteklemiyorsa bunu kapatın.",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -1760,7 +1761,7 @@
     "quickSettingsLayoutLink": "Tüm düzen & tema ayarları",
     "quickSettingsTranscodeLink": "Tüm transcode ayarları",
     "quickSettingsTabsLink": "Sekmeleri yeniden düzenleyin ya da gizleyin",
-    "quickSettingsScreenDescription": "Finamp'i kendinize göre burdaki ana ayarlar ile özelleştirin. Herhangi an ayarlardan buraya geri gelebilirsiniz.",
+    "quickSettingsScreenDescription": "FinampTube'i kendinize göre burdaki ana ayarlar ile özelleştirin. Herhangi an ayarlardan buraya geri gelebilirsiniz.",
     "quickSettingsScreen": "Hızlı Ayarlar",
     "themeSettingTitle": "Uygulama renk teması (siyah/beyaz)",
     "@themeSettingTitle": {

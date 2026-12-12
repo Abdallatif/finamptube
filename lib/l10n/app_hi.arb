@@ -464,19 +464,20 @@
     "@resetFiltersButton": {
         "description": "Button to reset filters on a list of items"
     },
-    "finamp": "फ़िनएम्प",
+    "finamp": "FinampTube",
     "@finamp": {
-        "description": "App name, possibly translated"
+        "description": "App name"
     },
     "finampTagline": "एक खुला स्त्रोत जेलिफ़िन संगीत प्लेयर",
     "@finampTagline": {
         "description": "Tagline / short description for the app"
     },
-    "aboutThanks": "फ़िनएम्प इस्तमाल करने के लिए धन्यवाद!",
+    "aboutThanks": "FinampTube इस्तमाल करने के लिए धन्यवाद!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
-    "about": "फ़िनएम्प के बारे में",
+    "aboutBasedOnFinamp": "Finamp पर आधारित।",
+    "about": "FinampTube के बारे में",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -484,15 +485,15 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutContributionLink": "GitHub पर फ़िनएम्प के लिए योगदान करें:",
+    "aboutContributionLink": "GitHub पर FinampTube के लिए योगदान करें",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "नवीनतम रिलीज़ नोट्स पढ़ें:",
     "@aboutReleaseNotes": {
         "description": "Link to the release notes, shown in the about screen."
     },
-    "aboutTranslations": "अपनी भाषा में फ़िनएम्प को अनुवाद करें:",
+    "aboutTranslations": "अपनी भाषा में FinampTube को अनुवाद करें:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
@@ -506,7 +507,7 @@
     },
     "loginFlowWelcomeHeading": "{styledName}स्वागत है,",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to FinampTube'."
     },
     "changeLanguage": "भाषा बदलें",
     "@changeLanguage": {
@@ -919,7 +920,7 @@
         "placeholders": {
             "sourceCodeLink": {
                 "type": "String",
-                "example": "https://github.com/jmshrv/finamp"
+                "example": "https://github.com/Abdallatif/finamptube/tree/redesign"
             }
         }
     },
@@ -1010,7 +1011,7 @@
     "@playbackSpeedControlSetting": {
         "description": "Title of the visibility setting of the playback speed controls"
     },
-    "playbackSpeedControlSettingDescription": "ऑटोमैटिक:\nफ़िनएम्प यह पहचानने का प्रयास करता है कि आप जो ट्रैक चला रहे हैं वह पॉडकास्ट है या ऑडियोबुक (का हिस्सा) है। ऐसा तब माना जाता है जब ट्रैक {trackDuration} मिनट से अधिक लंबा हो, यदि ट्रैक का एल्बम {albumDuration} घंटे से अधिक लंबा है, या यदि ट्रैक में इनमें से कम से कम एक शैली निर्दिष्ट है: {genreList}\nतब प्लेबैक गति के नियंत्रण प्लेयर स्क्रीन में दिखाए जाएंगे।\n\nदिखाएं:\nप्लेबैक गति के नियंत्रण प्लेयर स्क्रीन में हमेशा दिखाए जाएंगे।\n\nछिपाएं:\nप्लेबैक गति के नियंत्रण प्लेयर स्क्रीन में नहीं दिखाए जाएंगे।",
+    "playbackSpeedControlSettingDescription": "ऑटोमैटिक:\nFinampTube यह पहचानने का प्रयास करता है कि आप जो ट्रैक चला रहे हैं वह पॉडकास्ट है या ऑडियोबुक (का हिस्सा) है। ऐसा तब माना जाता है जब ट्रैक {trackDuration} मिनट से अधिक लंबा हो, यदि ट्रैक का एल्बम {albumDuration} घंटे से अधिक लंबा है, या यदि ट्रैक में इनमें से कम से कम एक शैली निर्दिष्ट है: {genreList}\nतब प्लेबैक गति के नियंत्रण प्लेयर स्क्रीन में दिखाए जाएंगे।\n\nदिखाएं:\nप्लेबैक गति के नियंत्रण प्लेयर स्क्रीन में हमेशा दिखाए जाएंगे।\n\nछिपाएं:\nप्लेबैक गति के नियंत्रण प्लेयर स्क्रीन में नहीं दिखाए जाएंगे।",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -1171,7 +1172,7 @@
         "description": "Description of the setting that controls how frequently (in seconds) the current playback session is reported to the Jellyfin server"
     },
     "topTracks": "शीर्ष ट्रैक",
-    "reportQueueToServerSubtitle": "सक्षम होने पर, फ़िनएम्प वर्तमान कतार को सर्वर पर भेजेगा। वर्तमान में इसका बहुत कम उपयोग है, और इससे नेटवर्क ट्रैफ़िक बढ़ता है।",
+    "reportQueueToServerSubtitle": "सक्षम होने पर, FinampTube वर्तमान कतार को सर्वर पर भेजेगा। वर्तमान में इसका बहुत कम उपयोग है, और इससे नेटवर्क ट्रैफ़िक बढ़ता है।",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1238,7 +1239,7 @@
     "@shuffleAlbumsToQueue": {
         "description": "Label for action that shuffles all albums of an artist or genre and adds them at the end of the regular queue"
     },
-    "noMusicLibrariesBody": "फ़िनएम्प को कोई संगीत लाइब्रेरी नहीं मिली। कृपया सुनिश्चित करें कि आपके जेलिफ़िन सर्वर में कम से कम एक लाइब्रेरी हो, जिसका कंटेंट टाइप \"संगीत\" पर सेट हो।",
+    "noMusicLibrariesBody": "FinampTube को कोई संगीत लाइब्रेरी नहीं मिली। कृपया सुनिश्चित करें कि आपके जेलिफ़िन सर्वर में कम से कम एक लाइब्रेरी हो, जिसका कंटेंट टाइप \"संगीत\" पर सेट हो।",
     "volumeNormalizationIOSBaseGainEditorTitle": "बेस गेन",
     "@volumeNormalizationIOSBaseGainEditorTitle": {
         "description": "Title for the input that sets the replay gain base gain on iOS and other non-Android platforms"
@@ -1602,7 +1603,7 @@
     "@startupErrorTitle": {
         "description": "The title for the error screen that shows when startup fails."
     },
-    "startupErrorCallToAction": "कृपया लॉग (नीचे दिए गए बटन का उपयोग करें) और इस पृष्ठ के स्क्रीनशॉट के साथ \"github.com/jmshrv/finamp\" पर एक समस्या बनाएं, ताकि हम इसे जल्द से जल्द ठीक कर सकें।",
+    "startupErrorCallToAction": "ऐप शुरू होने में समस्या की रिपोर्ट करने के लिए, लॉग सेव करें और इस पेज का स्क्रीनशॉट लें।",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },

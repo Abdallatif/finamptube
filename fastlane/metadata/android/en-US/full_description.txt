@@ -1,48 +1,14 @@
-Finamp is a <b>free</b> Jellyfin music player for Android, iOS and Desktop. It allows you to stream and download the music you own. It has a modern but <b>thought-through</b> design, a ton of features, is customizable, and respects your <b>privacy</b>!
+FinampTube is an independent, open source music player for your Jellyfin library. Sign in to your server and start with a song.
 
-You <b>need</b> access to a Jellyfin server (https://jellyfin.org) or you <b>won't be able to use Finamp at all</b>!
+Browse artwork and artist portraits in a dark Home feed. Choose For you, Most Played, From playlists or Random, then refresh for another mix.
 
-Finamp comes with a bunch of features, including these:
+Search by song or artist in Arabic, English or Arabizi. Try “7abibi” to find “حبيبي”. Search also works with your downloaded music offline.
 
-- Gapless playback
-- Shallow library browsing, to quickly get into your music
-- Volume normalization (aka "ReplayGain") for tracks and albums
-- Lyrics, time-synced lyrics, and even word-by-word cue highlighting
-- Flexible transcoding options
-  - Choose between AAC, OPUS, Vorbis, and FLAC codecs
-  - Supports downmixing & lossless transcoding to FLAC, for maximum compatibility
-- Dedicated offline mode with automatic connectivity detection
-- A powerful download system that does it all
-  - Download individual tracks, albums, entire artists & genres, or your whole library
-  - Download all your favorites in one go
-  - Download the newest additions to your library
-  - Transcode all downloads to take up less space on your device
-  - Customizable download locations
-  - And keeps all of these downloads up-to-date automatically as things change on the server
-- Advanced playback options:
-  - Choose between shuffling or playing in order
-  - Choose if you want to play now, add to "Next Up", or after everything else
-- Android Auto & Apple CarPlay support
-- Desktop & Tablet Support with a split-screen layout
-- A Customizable Home Tab
-- List views & grid views with adjustable density
-- Adaptive app color theme based on your system colors
-  - (i.e. "Material You" & equivalents for other platforms)
-- Easily switch to a previous queue from hours or days ago
-- A radio feature that always keeps the music playing with something related
-  - And you get to choose between 5 different modes to cater to <i>your</i> listening habits
-- AudioMuse integration (https://github.com/NeptuneHub/AudioMuse-AI) for an enhanced radio mode powered by sonic analysis
-  - You'll have to set up AudioMuse and install the AudioMuse Jellyfin plugin to use this in Finamp
-- Solid customization options, including tabs that can be hidden and reordered
-- Support for several languages
-- Jellyfin 12+ compatibility
-  - But should also work on older versions down to 10.8.x!
-- and a lot more!
+Follow timed lyrics over animated artwork or open the full lyrics view. Explore the artist and album, or find songs that share an artist, genre or playlist.
 
-Have a feature request or want to report a bug? Head over to our GitHub and open an issue there:
-https://github.com/finamp-app/finamp/issues
+Play a song without losing your queue. Tap Play next to line it up and drag tracks into the order you want.
 
-Finamp is a third-party client for Jellyfin, we have no official ties to the Jellyfin project, but want to see the Jellyfin community thrive.
-Install Finamp today to enjoy your music, on your terms.
+FinampTube builds on Finamp and keeps offline downloads, gapless playback, ReplayGain and transcoding. You need your own Jellyfin server and music library. The app includes no music and does not stream from YouTube.
 
-Thank you for using Finamp!
+Source code and build instructions
+https://github.com/Abdallatif/finamptube

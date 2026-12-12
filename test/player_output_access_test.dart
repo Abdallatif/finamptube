@@ -32,6 +32,7 @@ import 'package:finamp/services/queue_service.dart';
 import 'package:finamp/services/jellyfin_api_helper.dart';
 import 'package:finamp/services/radio_service_helper.dart';
 import 'package:finamp/services/theme_provider.dart';
+import 'package:finamp/services/song_recommendations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter/foundation.dart';
@@ -50,6 +51,15 @@ final song = BaseItemDto(
 );
 
 class FixtureQueue extends Fake implements QueueService {
+  FixtureQueue({this.upcoming});
+  final BaseItemDto? upcoming;
+  final commands = <(String?, bool)>[];
+
+  @override
+  Future<void> playSingleSong(BaseItemDto track, {required bool immediately}) async {
+    commands.add((track.name, immediately));
+  }
+
   late final track = FinampQueueItem(
     item: MediaItem(
       id: song.id.toString(),
@@ -63,7 +73,14 @@ class FixtureQueue extends Fake implements QueueService {
     id: 'fixture',
     previousTracks: [],
     currentTrack: track,
-    nextUp: [],
+    nextUp: [
+      if (upcoming case final next?)
+        FinampQueueItem(
+          item: MediaItem(id: next.id.raw, title: next.name!, extras: {'itemJson': next.toJson()}),
+          source: QueueItemSource.fromBaseItem(next, type: QueueItemSourceType.nextUp),
+          type: QueueItemQueueType.nextUp,
+        ),
+    ],
     queue: [],
     source: track.source,
     saveState: SavedQueueState.init,
@@ -122,6 +139,10 @@ class FixtureUser extends Fake implements FinampUserHelper {
 
 class FixtureDownloads extends Fake implements DownloadsService {
   @override
+  final stateProvider = StreamProvider.family.autoDispose<DownloadItemState?, DownloadStub>(
+    (ref, stub) => Stream.value(DownloadItemState.complete),
+  );
+  @override
   bool? isFavorite(BaseItemDto item) => false;
   @override
   DownloadItemStatus getStatus(DownloadStub stub, int? recursive) => DownloadItemStatus.notNeeded;
@@ -168,6 +189,8 @@ Future<RouteLog> mount(
   SleepTimer? savedTimer,
   Size size = const Size(700, 1400),
   AsyncValue<MetadataProvider?>? metadata,
+  List<BaseItemDto> suggested = const [],
+  BaseItemDto? upcoming,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -175,7 +198,7 @@ Future<RouteLog> mount(
   addTearDown(tester.view.resetDevicePixelRatio);
   final audio = FixtureAudio();
   GetIt.instance.registerSingleton<MusicPlayerBackgroundTask>(audio);
-  final queue = FixtureQueue();
+  final queue = FixtureQueue(upcoming: upcoming);
   audio.mediaItem.add(queue.track.item);
   GetIt.instance.registerSingleton<QueueService>(queue);
   GetIt.instance.registerSingleton<FinampUserHelper>(FixtureUser());
@@ -210,6 +233,7 @@ Future<RouteLog> mount(
       currentTrackMetadataProvider.overrideWithValue(metadata ?? AsyncValue.data(FixtureMetadata())),
       currentTrackProvider.overrideWith((ref) => Stream.value(queue.track)),
       QueueService.queueProvider.overrideWithValue(queue.info),
+      relatedSongsProvider.overrideWith((ref, track) async => suggested),
       currentRadioAvailabilityStatusProvider.overrideWithValue(RadioModeAvailabilityStatus.disabled),
       radioStateProvider.overrideWithValue(null),
     ],
@@ -350,6 +374,38 @@ void main() {
     await Hive.close();
     await directory.delete(recursive: true);
   });
+  for (final size in [const Size(390, 844), const Size(1360, 850)]) {
+    testWidgets('player keeps suggestions separate from the queue and Back exits full screen at $size', (tester) async {
+      final log = await mount(
+        tester,
+        size: size,
+        openMenu: false,
+        hideBottomActions: false,
+        upcoming: BaseItemDto(id: const BaseItemId('queued'), type: 'Audio', name: 'Already queued'),
+        suggested: [BaseItemDto(id: const BaseItemId('suggested'), type: 'Audio', name: 'Try this one')],
+      );
+      await tester.tap(find.byTooltip('Full screen'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Exit full screen'), findsOneWidget);
+      expect(find.text('Already queued'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Full screen'), findsOneWidget);
+      expect(find.text('Queue (1)'), findsOneWidget);
+      await tester.ensureVisible(find.text('Try this one'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Try this one'));
+      await tester.pumpAndSettle();
+      expect((GetIt.instance<QueueService>() as FixtureQueue).commands, [('Try this one', true)]);
+      expect(log.routes.map((route) => route.settings.name), ['/', PlayerScreen.routeName]);
+      await tester.ensureVisible(find.text('Already queued'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Already queued'));
+      await tester.pumpAndSettle();
+      expect(find.byType(QueueList), findsOneWidget);
+    });
+  }
+
   for (final hidden in [false, true]) {
     for (final gestures in [false, true]) {
       for (final artwork in [false, true]) {

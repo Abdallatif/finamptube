@@ -19,12 +19,14 @@ class ProgressSlider extends StatefulWidget {
     this.showBuffer = true,
     this.showDuration = true,
     this.showPlaceholder = true,
+    this.horizontalPadding,
   });
 
   final bool allowSeeking;
   final bool showBuffer;
   final bool showDuration;
   final bool showPlaceholder;
+  final double? horizontalPadding;
 
   @override
   State<ProgressSlider> createState() => _ProgressSliderState();
@@ -46,7 +48,9 @@ class _ProgressSliderState extends State<ProgressSlider> {
     return LayoutBuilder(
       builder: (context, constraints) {
         return Padding(
-          padding: EdgeInsets.symmetric(horizontal: ((constraints.maxWidth - 260) / 4).clamp(0, 20) + 16),
+          padding: EdgeInsets.symmetric(
+            horizontal: widget.horizontalPadding ?? ((constraints.maxWidth - 260) / 4).clamp(0, 20) + 16,
+          ),
           child: Directionality(
             textDirection: TextDirection.ltr,
             // The slider can refresh up to 60 times per second, so we wrap it in a

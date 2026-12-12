@@ -450,8 +450,8 @@ class _LyricLine extends ConsumerWidget {
     final showTimestamp =
         isSynchronized && !line.text.isNullOrBlank && ref.watch(finampSettingsProvider.showLyricsTimestamps);
 
-    final unSyncedStyle = TextStyle(
-      color: Theme.of(context).textTheme.bodyLarge!.color,
+    final unSyncedStyle = Theme.of(context).textTheme.bodyLarge!.copyWith(
+      height: 1.27,
       fontWeight: FontWeight.normal,
       // Keep text width consistent across the different weights
       letterSpacing: -0.4,

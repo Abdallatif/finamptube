@@ -1,0 +1,1 @@
+FinampTube introduces a dark Home feed with four song mixes, an animated lyrics player and related songs. Search by title or artist in Arabic, English or Arabizi. Play immediately, choose what plays next and reorder the queue. The fork installs separately from Finamp.

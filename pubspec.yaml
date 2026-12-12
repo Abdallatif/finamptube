@@ -1,5 +1,6 @@
 name: finamp
-description: An open source Jellyfin music player
+description: FinampTube, a song-first music player for Jellyfin with Arabic and Arabizi search.
+repository: https://github.com/Abdallatif/finamptube
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `pub publish`. This is preferred for private packages.
@@ -15,7 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.1.0+204
+version: 1.1.0+205
 
 environment:
   sdk: ^3.9.0
@@ -66,7 +67,7 @@ dependencies:
   # - iOS MPRemoteCommandCenter registration at configure time
   # - An iosKeepNowPlayingOnStop config flag
   # - The iOS playing-state fix from 0.18.20, not yet on pub.dev
-  # These keep Finamp as the system's resume candidate for CarPlay and
+  # These keep FinampTube as the system's resume candidate for CarPlay and
   # Bluetooth reconnects.
   # Also added https://github.com/ryanheise/audio_service/pull/1177
   # - Attempts to fix media controls becooming unressponsive on Android 17
@@ -114,7 +115,7 @@ dependencies:
   share_plus: ^12.0.0
   isar: ^3.1.0
   # Use version of isar core with android compilation fixes.  If this version or ref changes,
-  # the linux arm build in upload-assets.yml must be updated.
+  # the linux arm build in build.yml must be updated.
   isar_flutter_libs:
     git:
       url: https://github.com/Komodo5197/isar_flutter_libs.git
@@ -284,24 +285,21 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/icon/icon_combined.png"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"
-  adaptive_icon_background: "#000B25"
+  adaptive_icon_background: "#161320"
   remove_alpha_ios: true
   macos:
     generate: true
     image_path: "assets/icon/icon_combined_macos.png"
 
 msix_config:
-  display_name: Finamp
-  publisher_display_name: Finamp
-  identity_name: com.unicornsonlsd.finamp
-  # Releases uploaded to the Microsoft Store have to end in .0
-  # since the revision field is reserved for store-internal use
-  # so we cannot distribute beta versions via the store
-  # We must also use the previous stable version as the base
-  # and then append the beta version
-  # because packages can only be updated to higher versions
-  # and we want to reserve the .0 revision as the stable version
-  msix_version: 1.0.3.1
+  display_name: FinampTube
+  publisher_display_name: FinampTube
+  identity_name: com.abdallatif.finamptube
+  output_name: FinampTube
+  publisher: CN=FinampTube
+  sign_msix: false
+  install_certificate: false
+  msix_version: 1.1.0.0
   logo_path: ./images/finamp_cropped.png
   trim_logo: false # don't force logo to be square, it will be stretched
   # backgroundMediaPlayback prevents apps from getting muted or killed when being in the background (won't build if included at the moment)
@@ -313,8 +311,6 @@ msix_config:
   # capabilities: backgroundMediaPlayback,internetClient,musicLibrary,privateNetworkClientServer,globalMediaControl
   capabilities: internetClient,musicLibrary,privateNetworkClientServer
   enable_at_startup: false
-  certificate_path: ./windows/runner/resources/FINAMP_MSIX_LOCAL_CERTIFICATE_NEW.pfx
-  certificate_password: finamp
   # Building during msix:create is currently bugged, so build manually beforehand.
   build_windows: false
-  protocol_activation: finamp # the protocols to activate the app
+  protocol_activation: finamptube # the protocols to activate the app

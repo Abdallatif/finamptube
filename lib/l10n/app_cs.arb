@@ -3,7 +3,7 @@
     "artists": "Umělci",
     "clear": "Vymazat",
     "downloads": "Stahování",
-    "finamp": "Finamp",
+    "finamp": "FinampTube",
     "album": "Album",
     "albumArtist": "Umělec alba",
     "errorScreenError": "Při načítání seznamu chyb došlo k chybě! Vytvořte prosím problém na GitHubu a vymažte data aplikace",
@@ -227,12 +227,13 @@
         "description": "Popup menu item title for inserting an item into the play queue after the currently-playing item."
     },
     "confirm": "Potvrdit",
-    "noMusicLibrariesBody": "Finamp nenalezl žádné hudební knihovny. Ujistěte se prosím, že váš server Jellyfin obsahuje alespoň jednu knihovnu s typem obsahu nastaveným na „Hudba“.",
+    "noMusicLibrariesBody": "FinampTube nenalezl žádné hudební knihovny. Ujistěte se prosím, že váš server Jellyfin obsahuje alespoň jednu knihovnu s typem obsahu nastaveným na „Hudba“.",
     "interactions": "Interakce",
-    "about": "O aplikaci Finamp",
-    "aboutContributionLink": "Přispějte do Finampu na GitHubu:",
+    "aboutBasedOnFinamp": "Založeno na projektu Finamp.",
+    "about": "O aplikaci FinampTube",
+    "aboutContributionLink": "Přispějte do FinampTubeu na GitHubu",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the FinampTube GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "Přečtěte si informace o posledním vydání:",
     "@aboutReleaseNotes": {
@@ -308,13 +309,13 @@
     "@loginFlowAccountSelectionHeading": {
         "description": "Heading for the account selection step during the login flow."
     },
-    "aboutThanks": "Děkujeme za používání Finampu!",
+    "aboutThanks": "Děkujeme za používání FinampTubeu!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
     "loginFlowWelcomeHeading": "Vítejte v aplikaci {styledName}",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to FinampTube'."
     },
     "connectingToServer": "Připojování k serveru…",
     "@connectingToServer": {
@@ -324,7 +325,7 @@
     "@finampTagline": {
         "description": "Tagline / short description for the app"
     },
-    "aboutTranslations": "Pomozte s překladem Finampu do vašeho jazyka:",
+    "aboutTranslations": "Pomozte s překladem FinampTubeu do vašeho jazyka:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
@@ -454,7 +455,7 @@
     "@queueRestoreButtonLabel": {
         "description": "Button to restore archived now playing queue, overwriting current queue"
     },
-    "reportQueueToServerSubtitle": "Pokud je tato možnost povolena, odešle Finamp aktuální frontu na server. Tato funkce může zlepšit vzdálené ovládání a umožnit serverové obnovení fronty. Povoleno vždy, pokud je povolena možnost „Přehrát na“.",
+    "reportQueueToServerSubtitle": "Pokud je tato možnost povolena, odešle FinampTube aktuální frontu na server. Tato funkce může zlepšit vzdálené ovládání a umožnit serverové obnovení fronty. Povoleno vždy, pokud je povolena možnost „Přehrát na“.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1387,7 +1388,7 @@
     "@normalizationGain": {
         "description": "Label for the feature chips showing the normalization gain / LUFS offset of a track"
     },
-    "playbackSpeedControlSettingDescription": "Automaticky:\nFinamp se pokusí rozpoznat, zda je přehrávaná skladba podcast nebo audiokniha (její část). Za takový případ se považuje, pokud je stopa delší než {trackDuration} minut, pokud je album stopy delší než {albumDuration} hodin nebo pokud má stopa přiřazen alespoň jeden z těchto žánrů: {genreList}\nV nabídce na obrazovce přehrávače se pak zobrazí ovládací prvky rychlosti přehrávání.\n\nZobrazené:\nOvládací prvky rychlosti přehrávání v nabídce obrazovky přehrávače budou vždy zobrazeny.\n\nSkryté:\nOvládací prvky rychlosti přehrávání v nabídce obrazovky přehrávače budou vždy skryté.",
+    "playbackSpeedControlSettingDescription": "Automaticky:\nFinampTube se pokusí rozpoznat, zda je přehrávaná skladba podcast nebo audiokniha (její část). Za takový případ se považuje, pokud je stopa delší než {trackDuration} minut, pokud je album stopy delší než {albumDuration} hodin nebo pokud má stopa přiřazen alespoň jeden z těchto žánrů: {genreList}\nV nabídce na obrazovce přehrávače se pak zobrazí ovládací prvky rychlosti přehrávání.\n\nZobrazené:\nOvládací prvky rychlosti přehrávání v nabídce obrazovky přehrávače budou vždy zobrazeny.\n\nSkryté:\nOvládací prvky rychlosti přehrávání v nabídce obrazovky přehrávače budou vždy skryté.",
     "@playbackSpeedControlSettingDescription": {
         "description": "Description for the dropdown that selects the replay gain mode, shown in a dialog that opens when the user presses the info icon next to the dropdown",
         "placeholders": {
@@ -1662,7 +1663,7 @@
     "@enablePlayonTitle": {
         "description": "Label for the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
-    "enablePlayonSubtitle": "Povolí funkci „Přehrát na“ služby Jellyfin (vzdálené ovládání aplikace Finamp z jiného klienta). Zakažte, pokud vaše reverzní proxy nebo server nepodporuje websockety.",
+    "enablePlayonSubtitle": "Povolí funkci „Přehrát na“ služby Jellyfin (vzdálené ovládání aplikace FinampTube z jiného klienta). Zakažte, pokud vaše reverzní proxy nebo server nepodporuje websockety.",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -1719,7 +1720,7 @@
     "@startupErrorTitle": {
         "description": "The title for the error screen that shows when startup fails."
     },
-    "startupErrorCallToAction": "Vytvořte prosím problém na „github.com/jmshrv/finamp“ i s protokoly (použijte tlačítko níže) a snímkem této stránky, abychom chybu mohli opravit co nejrychleji to bude možné.",
+    "startupErrorCallToAction": "Chcete-li nahlásit problém se spuštěním, uložte protokoly a pořiďte snímek této obrazovky.",
     "@startupErrorCallToAction": {
         "description": "The subtitle / call to action for what to do after encountering a startup error"
     },
@@ -1764,7 +1765,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "autoReloadQueueSubtitle": "Automaticky znovu načíst frontu při změně zdroje (např. povolený offline režim nebo přepnutí adresy serveru). Pokud je zakázáno, Finamp se vás nejprve zeptá.",
+    "autoReloadQueueSubtitle": "Automaticky znovu načíst frontu při změně zdroje (např. povolený offline režim nebo přepnutí adresy serveru). Pokud je zakázáno, FinampTube se vás nejprve zeptá.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -2122,7 +2123,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "Opravdu chcete povolit sdílení serveru, i když se nacházíte v režimu offline? Tato možnost způsobí, že bude Finamp odesílat data přes místní síť.",
+    "serverSharingMenuConfirmationDialogText": "Opravdu chcete povolit sdílení serveru, i když se nacházíte v režimu offline? Tato možnost způsobí, že bude FinampTube odesílat data přes místní síť.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -2150,7 +2151,7 @@
     "@serverSharingMenuDescription": {
         "description": "Description text shown in the server sharing menu, right below the controls"
     },
-    "serverSharingMenuDetails": "Funguje to tak, že aplikace naslouchá požadavkům na vyhledání serveru od ostatních klientů v místní síti a poté na tyto požadavky odpovídá nakonfigurovanou adresou vašeho serveru Jellyfin.\nPokud máte nastavenou jak místní, tak veřejnou adresu, Finamp poskytne klientovi, který o ně požádal, obě adresy.",
+    "serverSharingMenuDetails": "Funguje to tak, že aplikace naslouchá požadavkům na vyhledání serveru od ostatních klientů v místní síti a poté na tyto požadavky odpovídá nakonfigurovanou adresou vašeho serveru Jellyfin.\nPokud máte nastavenou jak místní, tak veřejnou adresu, FinampTube poskytne klientovi, který o ně požádal, obě adresy.",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -2190,7 +2191,7 @@
     "@quickConnectAuthorizationMenuStateSubtitleFailed": {
         "description": "Subtitle for the quick connect authorization menu state info (above the input field) when the authorization was unsuccessful"
     },
-    "quickConnectAuthorizationMenuDescription": "Pokud se pokoušíte přihlásit do jiného klienta Jellyfin pomocí Rychlého připojení, můžete zadat nebo vložit 6ciferný kód do pole výše. Tím autorizujete žádost druhého klienta a přihlásíte se do stejného účtu, který používáte v aplikaci Finamp.",
+    "quickConnectAuthorizationMenuDescription": "Pokud se pokoušíte přihlásit do jiného klienta Jellyfin pomocí Rychlého připojení, můžete zadat nebo vložit 6ciferný kód do pole výše. Tím autorizujete žádost druhého klienta a přihlásíte se do stejného účtu, který používáte v aplikaci FinampTube.",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -2237,29 +2238,29 @@
     "@discordRPCIconSettingDescription": {
         "description": "Description for the setting that controls which Icon the discord RPC displays as a Fallback in case no public address is detected (it doenst matter what connection is active)."
     },
-    "discordRPCIconDark": "Finamp - Tmavá",
+    "discordRPCIconDark": "FinampTube - Tmavá",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with the Dark-Theme Background"
     },
-    "discordRPCIconBlack": "Finamp - Černá",
+    "discordRPCIconBlack": "FinampTube - Černá",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Black Background"
     },
-    "discordRPCIconLight": "Finamp - Bílá",
+    "discordRPCIconLight": "FinampTube - Bílá",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin - Průhledná",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - Průhledná",
+    "discordRPCIconTransparent": "FinampTube - Průhledná",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the FinampTube logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "Bílý Finamp - Průhledná",
+    "discordRPCIconWhiteTransparent": "Bílý FinampTube - Průhledná",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white FinampTube logo with a Transparent Background"
     },
     "autoExpandPlayerScreenTitle": "Otevřít obrazovku přehrávače při spuštění přehrávání",
     "@autoExpandPlayerScreenTitle": {
@@ -2356,7 +2357,7 @@
     "@autoplayRestoredQueueSubtitle": {
         "description": "Subtitle for the setting that controls if restored queues automatically play."
     },
-    "missingBlurhashWarning": "Varování: Server Jellyfin je nejspíše nesprávně nastaven a nevypočívává hashe rozmazání.  To zabraňuje aplikaci Finamp v deduplikaci stahování obrázků.  Opravte prosím server a spusťte opravu stahování.",
+    "missingBlurhashWarning": "Varování: Server Jellyfin je nejspíše nesprávně nastaven a nevypočívává hashe rozmazání.  To zabraňuje aplikaci FinampTube v deduplikaci stahování obrázků.  Opravte prosím server a spusťte opravu stahování.",
     "@missingBlurhashWarning": {
         "description": "A warning message displayed on the downloads screen if the jellyfin server is missing blurhashes."
     },
@@ -2499,11 +2500,11 @@
     },
     "useMonochromeIcon": "Použít monochromatické logo",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the FinampTube icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "Toto ovlivní pouze ikonu v aplikaci, ne ikonu na domovské obrazovce.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the FinampTube icon between classic and it being monochromic."
     },
     "playbackActionPageMoveWithinQueue": "Přesunout uvnitř fronty",
     "@playbackActionPageMoveWithinQueue": {
@@ -2845,11 +2846,11 @@
     "@voiceSearch": {
         "description": "Heading for the page that prompts the user to perform a voice search."
     },
-    "carPlaySiriHint": "Řekněte „Hej Siri, přehraj [skladbu/umělce/album] v aplikaci Finamp]“",
+    "carPlaySiriHint": "Řekněte „Hej Siri, přehraj [skladbu/umělce/album] v aplikaci FinampTube]“",
     "@carPlaySiriHint": {
         "description": "Hint text for how to use Siri to search in CarPlay."
     },
-    "carPlayLoginPrompt": "Otevřete aplikaci Finamp na vašem telefonu a přihlaste se do vašeho serveru Jellyfin.",
+    "carPlayLoginPrompt": "Otevřete aplikaci FinampTube na vašem telefonu a přihlaste se do vašeho serveru Jellyfin.",
     "@carPlayLoginPrompt": {
         "description": "Label shown when the user is trying to use CarPlay without being logged in."
     },
@@ -3415,7 +3416,7 @@
     },
     "libraryQualifierActive": "Aktivní",
     "@libraryQualifierActive": {
-        "description": "Label shown next to the currently selected library in the Finamp menu/drawer"
+        "description": "Label shown next to the currently selected library in the FinampTube menu/drawer"
     },
     "offlineSortFallback": "Řazení dle {onlineSort} je k dispozici pouze online.  V současné době se používá výchozí pořadí",
     "@offlineSortFallback": {
@@ -3654,7 +3655,7 @@
     "perTabGridModeScreen": "Nastavit typy zobrazení dle karty",
     "perTabAlbumGrid": "Alba pouze v mřížce",
     "quickSettingsScreen": "Rychlá nastavení",
-    "quickSettingsScreenDescription": "Přizpůsobte si Finamp pomocí těchto základních možností. Kdykoli se sem můžete vrátit skrze nastavení.",
+    "quickSettingsScreenDescription": "Přizpůsobte si FinampTube pomocí těchto základních možností. Kdykoli se sem můžete vrátit skrze nastavení.",
     "quickSettingsTabsLink": "Přesunout a skrýt karty",
     "quickSettingsTranscodeLink": "Všechna nastavení překódování",
     "quickSettingsLayoutLink": "Všechna nastavení rozložení a motivu",
@@ -3700,7 +3701,7 @@
         "placeholders": {
             "path": {
                 "type": "String",
-                "example": "/storage/emulated/0/Android/data/com.unicornsonlsd.finamp/files"
+                "example": "/storage/emulated/0/Android/data/com.abdallatif.finamptube/files"
             }
         }
     },
@@ -3765,7 +3766,7 @@
     "@closeToTrayTitle": {
         "description": "Desktop only. Title of the setting that hides the window to the system tray instead of quitting when it is closed"
     },
-    "closeToTraySubtitle": "Nechat Finamp běžet v systémové liště po zavření okna. Použijte „Ukončit“ z nabídky lišty pro ukončení aplikace.",
+    "closeToTraySubtitle": "Nechat FinampTube běžet v systémové liště po zavření okna. Použijte „Ukončit“ z nabídky lišty pro ukončení aplikace.",
     "minimizeToTrayTitle": "Minimalizovat do systémové lišty",
     "@minimizeToTrayTitle": {
         "description": "Desktop only. Title of the setting that hides the window to the system tray when it is minimized"
@@ -3777,18 +3778,18 @@
     },
     "startMinimizedToTrayTitle": "Spustit v systémové liště",
     "@startMinimizedToTrayTitle": {
-        "description": "Desktop only. Title of the setting that starts Finamp with the window hidden in the system tray"
+        "description": "Desktop only. Title of the setting that starts FinampTube with the window hidden in the system tray"
     },
-    "startMinimizedToTraySubtitle": "Spustit Finamp s oknem skrytým v systémové liště. Lze provést také argumentem --minimized v příkazové řádce.",
-    "trayShowWindow": "Zobrazit Finamp",
+    "startMinimizedToTraySubtitle": "Spustit FinampTube s oknem skrytým v systémové liště. Lze provést také argumentem --minimized v příkazové řádce.",
+    "trayShowWindow": "Zobrazit FinampTube",
     "@trayShowWindow": {
         "description": "System tray menu entry that shows the main window"
     },
-    "trayHideWindow": "Sbalit Finamp do lišty",
+    "trayHideWindow": "Sbalit FinampTube do lišty",
     "@trayHideWindow": {
         "description": "System tray menu entry that hides the main window to the tray"
     },
-    "trayQuit": "Ukončit Finamp",
+    "trayQuit": "Ukončit FinampTube",
     "@trayQuit": {
         "description": "System tray menu entry that fully quits the app"
     },
@@ -3796,7 +3797,7 @@
     "@trayNothingPlaying": {
         "description": "Disabled system tray menu entry shown in place of the current track when nothing is playing"
     },
-    "trayTooltipPlaying": "{track} – Finamp",
+    "trayTooltipPlaying": "{track} – FinampTube",
     "@trayTooltipPlaying": {
         "description": "System tray icon tooltip shown while a track is loaded",
         "placeholders": {
@@ -3813,7 +3814,7 @@
     "customHeaders": "Vlastní hlavičky HTTP",
     "httpHeaderNotAuth": "Název je používaný interně.",
     "@httpHeaderNotAuth": {
-        "description": "Error message when the user configures a custom authorization header that overlaps with one finamp already uses."
+        "description": "Error message when the user configures a custom authorization header that overlaps with one FinampTube already uses."
     },
     "httpHeaderConflict": "Duplicitní název hlavičky.",
     "@httpHeaderConflict": {
@@ -3829,9 +3830,9 @@
     },
     "followRedirectsTitle": "Povolit přesměrování",
     "@followRedirectsTitle": {
-        "description": "Title of setting that allows Finamp to follow redirects."
+        "description": "Title of setting that allows FinampTube to follow redirects."
     },
-    "followRedirectsSubtitle": "Povoluje aplikaci Finamp následovat přesměrování HTTP, včetně těch vedoucích na jiné domény, než na nastavenou.  Potenciálně nekompatibilní s vlastními hlavičkami HTTP.",
+    "followRedirectsSubtitle": "Povoluje aplikaci FinampTube následovat přesměrování HTTP, včetně těch vedoucích na jiné domény, než na nastavenou.  Potenciálně nekompatibilní s vlastními hlavičkami HTTP.",
     "advancedLoginOptionsWarning": "Pokročilé možnosti autentifikace pro nestandardně provozované servery.  Tyto funkce jsou poskytovány v rámci možností a nemusejí fungovat správně na všech platformách.",
     "queueAutorestoreOversized": "Obnovení přerušeno – uložená fronta je příliš velká.",
     "oversizedQueueItemTruncated": "Příliš velká položka zkrácena z {itemSize} na {maxSize} skladeb.",
