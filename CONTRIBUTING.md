@@ -73,9 +73,19 @@ Android build 205 introduces the fork’s [store metadata](fastlane/metadata/and
 
 Install Xcode and CocoaPods, then open `ios/Runner.xcworkspace` or `macos/Runner.xcworkspace`. Choose your signing team and a bundle identifier you control for distribution. CarPlay on a physical device requires a provisioned CarPlay audio entitlement.
 
-Run `flutter build ios --simulator` or `flutter build macos` for local builds. In the iOS simulator, choose **I/O → External Displays → CarPlay** to test the car interface. The iOS workflow checks compilation with `--no-codesign`.
+Run `flutter build ios --simulator` for a simulator build. In the iOS simulator, choose **I/O → External Displays → CarPlay** to test the car interface. The iOS workflow checks compilation with `--no-codesign`.
 
-[The macOS workflow](.github/workflows/macos.yml) also runs independently from the Actions tab. If one runner pool is busy, select another Mac runner when starting a manual run. The workflow verifies the ad hoc signature and checks for both Apple silicon and Intel code before packaging the app. Use `shasum -a 256 -c FinampTube.dmg.sha256` in the extracted artifact directory to verify the disk image.
+For a local macOS development build, run these commands from the repository root on macOS 13 or later.
+
+```sh
+flutter config --no-enable-macos-arm64-only
+flutter build macos --release
+bash macos/package.sh
+```
+
+Open `build/macos/Build/Products/Release/FinampTube.dmg`. The [packaging script](macos/package.sh) signs a copy of the app with an ad hoc signature. This copy allows bundled libraries without an Apple team ID to load. The original app and its release entitlements stay unchanged.
+
+[The macOS workflow](.github/workflows/macos.yml) also runs independently from the Actions tab. If one runner pool is busy, select another Mac runner when starting a manual run. The workflow checks both architectures, verifies the signature and launches the app before packaging it. Use `shasum -a 256 -c FinampTube.dmg.sha256` in the extracted artifact directory to verify the disk image.
 
 ## Windows
 

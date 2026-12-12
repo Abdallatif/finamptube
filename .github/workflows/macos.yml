@@ -49,28 +49,15 @@ jobs:
           flutter pub get --enforce-lockfile
           flutter build macos --release --no-pub
 
-      - name: Verify app and package disk image
-        run: |
-          app="build/macos/Build/Products/Release/FinampTube.app"
-          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = com.abdallatif.finamptube
-          lipo "$app/Contents/MacOS/FinampTube" -verify_arch arm64 x86_64
-          lipo "$app/Contents/Frameworks/App.framework/App" -verify_arch arm64 x86_64
-          codesign --verify --deep --strict --verbose=2 "$app"
-
-          # Preserve framework symlinks, code signatures and executable bits inside the artifact.
-          stage=$(mktemp -d)
-          ditto "$app" "$stage/FinampTube.app"
-          ln -s /Applications "$stage/Applications"
-          hdiutil create -volname FinampTube -srcfolder "$stage" -format UDZO FinampTube.dmg
-          hdiutil verify FinampTube.dmg
-          shasum -a 256 FinampTube.dmg > FinampTube.dmg.sha256
+      - name: Sign, test launch and package disk image
+        run: bash macos/package.sh
 
       - name: Upload macOS disk image and checksum
         uses: actions/upload-artifact@v6
         with:
           name: finamptube-macos-universal
           path: |
-            FinampTube.dmg
-            FinampTube.dmg.sha256
+            build/macos/Build/Products/Release/FinampTube.dmg
+            build/macos/Build/Products/Release/FinampTube.dmg.sha256
           if-no-files-found: error
           compression-level: 0

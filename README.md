@@ -73,7 +73,7 @@ Open [Build on GitHub Actions](https://github.com/Abdallatif/finamptube/actions/
 - **macOS** — Download `finamptube-macos-universal`, open `FinampTube.dmg` and drag FinampTube to Applications.
 - **iOS** — [Build locally with Flutter and Xcode](CONTRIBUTING.md#apple-platforms).
 
-The [macOS build](https://github.com/Abdallatif/finamptube/actions/workflows/macos.yml) supports Apple silicon and Intel on macOS 12 or later. It uses an ad hoc signature and has no Apple notarization, so macOS may block the first launch.
+The [macOS build](https://github.com/Abdallatif/finamptube/actions/workflows/macos.yml) supports Apple silicon and Intel on macOS 13 or later. It uses an ad hoc signature and has no Apple notarization, so macOS may block the first launch.
 
 These are development builds. Store listings for Finamp distribute the upstream app. FinampTube installs separately, so sign in to Jellyfin again and choose which music to download.
 
