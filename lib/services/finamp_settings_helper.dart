@@ -149,6 +149,7 @@ class FinampSettingsHelper {
 
     finampSettingsTemp.homeScreenConfiguration = DefaultSettings.homeScreenConfiguration;
     finampSettingsTemp.homeSongMix = DefaultSettings.homeSongMix;
+    finampSettingsTemp.downloadedRecommendationsOnly = DefaultSettings.downloadedRecommendationsOnly;
 
     Hive.box<FinampSettings>("FinampSettings").put("FinampSettings", finampSettingsTemp);
   }
@@ -285,6 +286,7 @@ class FinampSettingsHelper {
     resetArtistSettings();
     resetGenreSettings();
     resetTabsSettings();
+    resetHomeScreenSettings();
     resetNetworkSettings();
     resetLocale();
   }

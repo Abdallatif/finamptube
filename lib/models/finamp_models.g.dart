@@ -445,6 +445,12 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
             ? const FinampHomeScreenConfiguration(actions: [], sections: [])
             : fields[146] as FinampHomeScreenConfiguration,
         homeSongMix: fields[167] == null ? 'forYou' : fields[167] as String,
+        downloadedRecommendationsOnly: fields[168] == null
+            ? false
+            : fields[168] as bool,
+        hasInitializedPlaylistDownloads: fields[169] == null
+            ? false
+            : fields[169] as bool,
         gridImageSize: fields[147] == null ? 130 : (fields[147] as num).toInt(),
         homeScreenImageSize: fields[150] == null
             ? 90
@@ -495,7 +501,7 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
   @override
   void write(BinaryWriter writer, FinampSettings obj) {
     writer
-      ..writeByte(156)
+      ..writeByte(158)
       ..writeByte(0)
       ..write(obj.isOffline)
       ..writeByte(1)
@@ -807,7 +813,11 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
       ..writeByte(166)
       ..write(obj.playerQueueLimit)
       ..writeByte(167)
-      ..write(obj.homeSongMix);
+      ..write(obj.homeSongMix)
+      ..writeByte(168)
+      ..write(obj.downloadedRecommendationsOnly)
+      ..writeByte(169)
+      ..write(obj.hasInitializedPlaylistDownloads);
   }
 
   @override

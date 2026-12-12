@@ -8,6 +8,8 @@ Follow timed lyrics over animated artwork or open the full lyrics view. Explore 
 
 Play a song without losing your queue. Tap Play next to line it up and drag tracks into the order you want.
 
+FinampTube downloads your playlists automatically. Save individual songs from Now Playing, or show only downloaded songs in your recommendations. Manage automatic downloads in Settings.
+
 FinampTube builds on Finamp and keeps offline downloads, gapless playback, ReplayGain and transcoding. You need your own Jellyfin server and music library. The app includes no music and does not stream from YouTube.
 
 Source code and build instructions

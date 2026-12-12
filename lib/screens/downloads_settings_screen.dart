@@ -1,6 +1,5 @@
-import 'dart:io';
-
 import 'package:finamp/components/AlbumScreen/download_button.dart';
+import 'package:finamp/components/confirmation_prompt_dialog.dart';
 import 'package:finamp/components/finamp_app_bar_back_button.dart';
 import 'package:finamp/components/global_snackbar.dart';
 import 'package:finamp/l10n/app_localizations.dart';
@@ -9,20 +8,20 @@ import 'package:finamp/screens/downloads_location_screen.dart';
 import 'package:finamp/services/downloads_service.dart';
 import 'package:finamp/services/finamp_settings_helper.dart';
 import 'package:finamp/services/finamp_user_helper.dart';
+import 'package:finamp/services/playlist_downloads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
 
-class DownloadsSettingsScreen extends StatefulWidget {
+class DownloadsSettingsScreen extends ConsumerWidget {
   const DownloadsSettingsScreen({super.key});
   static const routeName = "/settings/downloads";
   @override
-  State<DownloadsSettingsScreen> createState() => _DownloadsSettingsScreenState();
-}
-
-class _DownloadsSettingsScreenState extends State<DownloadsSettingsScreen> {
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final downloads = GetIt.instance<DownloadsService>();
+    final automatic = ref.watch(downloads.statusProvider((PlaylistDownloads.all, null))).isRequired;
+    final mobile =
+        Theme.of(context).platform == TargetPlatform.iOS || Theme.of(context).platform == TargetPlatform.android;
     var userHelper = GetIt.instance<FinampUserHelper>();
     return Scaffold(
       appBar: AppBar(
@@ -40,18 +39,16 @@ class _DownloadsSettingsScreenState extends State<DownloadsSettingsScreen> {
             title: Text(AppLocalizations.of(context)!.downloadLocations),
             onTap: () => Navigator.of(context).pushNamed(DownloadsLocationScreen.routeName),
           ),
-          if (Platform.isIOS || Platform.isAndroid) const RequireWifiSwitch(),
+          if (mobile) const RequireWifiSwitch(),
+          const PlaylistDownloadsSwitch(),
           const SyncFavoritesSwitch(),
-          ListTile(
-            // TODO real UI for this
-            title: Text(AppLocalizations.of(context)!.allPlaylistsInfoSetting),
-            subtitle: Text(AppLocalizations.of(context)!.allPlaylistsInfoSettingSubtitle),
-            trailing: DownloadButton(
-              item: DownloadStub.fromFinampCollection(
-                FinampCollection(type: FinampCollectionType.allPlaylistsMetadata),
-              ),
+          // Existing metadata-only subscriptions can still be managed after upgrading.
+          if (!automatic || ref.watch(downloads.statusProvider((PlaylistDownloads.metadata, null))).isRequired)
+            ListTile(
+              title: Text(AppLocalizations.of(context)!.allPlaylistsInfoSetting),
+              subtitle: Text(AppLocalizations.of(context)!.allPlaylistsInfoSettingSubtitle),
+              trailing: DownloadButton(item: PlaylistDownloads.metadata),
             ),
-          ),
           ListTile(
             // TODO real UI for this
             title: Text(AppLocalizations.of(context)!.cacheLibraryImagesSettings),
@@ -74,17 +71,6 @@ class _DownloadsSettingsScreenState extends State<DownloadsSettingsScreen> {
           ),
           ListTile(
             // TODO real UI for this
-            title: Text(AppLocalizations.of(context)!.downloadAllPlaylistsSetting),
-            subtitle: Text(
-              AppLocalizations.of(context)!.downloadAllPlaylistsSettingWarning,
-              style: TextStyle(color: Colors.orange.shade700),
-            ),
-            trailing: DownloadButton(
-              item: DownloadStub.fromFinampCollection(FinampCollection(type: FinampCollectionType.allPlaylists)),
-            ),
-          ),
-          ListTile(
-            // TODO real UI for this
             title: Text(AppLocalizations.of(context)!.fiveLatestAlbumsSetting),
             subtitle: Text(AppLocalizations.of(context)!.fiveLatestAlbumsSettingSubtitle),
             trailing: DownloadButton(
@@ -100,6 +86,40 @@ class _DownloadsSettingsScreenState extends State<DownloadsSettingsScreen> {
           const DownloadSizeWarningCutoffTile(),
         ],
       ),
+    );
+  }
+}
+
+class PlaylistDownloadsSwitch extends ConsumerWidget {
+  const PlaylistDownloadsSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final downloads = GetIt.instance<DownloadsService>();
+    final strings = AppLocalizations.of(context)!;
+    final status = ref.watch(downloads.statusProvider((PlaylistDownloads.all, null)));
+    return SwitchListTile.adaptive(
+      title: Text(strings.autoDownloadPlaylists),
+      subtitle: Text(strings.autoDownloadPlaylistsHint),
+      value: status.isRequired,
+      onChanged: (enable) async {
+        try {
+          if (enable) {
+            await downloads.playlistDownloads.enable();
+          } else {
+            final confirmed = await showDialog<bool>(
+              context: context,
+              builder: (_) => ConfirmationPromptDialog(
+                promptText: strings.stopPlaylistDownloadsPrompt,
+                confirmButtonText: strings.stopPlaylistDownloads,
+              ),
+            );
+            if (confirmed ?? false) await downloads.deleteDownload(stub: PlaylistDownloads.all);
+          }
+        } catch (error) {
+          GlobalSnackbar.error(error);
+        }
+      },
     );
   }
 }

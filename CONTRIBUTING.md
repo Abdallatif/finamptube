@@ -45,6 +45,8 @@ dart format lib/l10n/
 dart format lib/
 ```
 
+[Playlist downloads](lib/services/playlist_downloads.dart) use the existing All Playlists collection to track which songs to keep. Its presence controls the switch in Settings. Automatic downloads use the chosen location or fall back to internal storage. They save originals unless the user selects automatic transcoding.
+
 ## Tests and continuous integration
 
 Run the following checks from the project root.
@@ -119,7 +121,7 @@ flutter test --no-pub tools/screenshots/gallery.dart
 flutter test --no-pub tools/screenshots/posters.dart
 ```
 
-The first command after setup captures nine phone views and two desktop views at double resolution. [The poster script](tools/screenshots/posters.dart) uses those PNGs for the README and Android listing. Review both sets of images and commit them with any fixture changes.
+The first command after setup captures ten phone views and two desktop views at double resolution. [The poster script](tools/screenshots/posters.dart) uses those PNGs for the README and Android listing. Review both sets of images and commit them with any fixture changes.
 
 The [vector logo](images/finamp_cropped.svg) supplies the app icons. Install `rsvg-convert` from librsvg and run both generators after changing the logo.
 

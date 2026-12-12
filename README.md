@@ -14,7 +14,7 @@
 
 You need a Jellyfin server with music and a user account. FinampTube plays your own files and includes no music or YouTube streams.
 
-[Get a build](#get-a-build) · [See all 11 screenshots](docs/screenshots.md) · [What changed from Finamp](#what-changed-from-finamp) · [Build from source](CONTRIBUTING.md)
+[Get a build](#get-a-build) · [See all 12 screenshots](docs/screenshots.md) · [What changed from Finamp](#what-changed-from-finamp) · [Build from source](CONTRIBUTING.md)
 
 ## Find a song and keep the queue
 
@@ -26,6 +26,18 @@ Tap a cover to play immediately. Use **Play next** to put a song first in line. 
 
 Open **Queue** to drag songs into order. The **Next Up** preview shows what will play. **Suggested songs** stay out of the queue until you choose one.
 
+## Listen offline
+
+Tap the **download arrow** at the top of Now Playing to save a song. A check mark means it’s ready to play offline.
+
+Use the **circled check** beside Refresh on Home or Suggested songs to turn on **Downloaded songs only**. This filters both places and remembers your choice across all four mixes. Online search still covers your library, and your queue stays in place.
+
+**Settings → Downloads → Automatically download playlists** starts enabled. FinampTube saves the songs in every playlist your Jellyfin account can access, across libraries. A large collection can take significant space. Mobile downloads require Wi-Fi by default.
+
+Playlist edits sync automatically, and **Downloads → Sync** checks for changes made elsewhere. Turning the switch off asks before removing local copies. Songs you saved separately or still need for another download stay on the device.
+
+[See the offline settings](docs/screenshots.md#offline-listening)
+
 ## What changed from Finamp
 
 FinampTube is an independent fork of [Finamp](https://github.com/finamp-app/finamp), based on [this upstream revision](https://github.com/finamp-app/finamp/commit/c5038f6d66ac679bf84bec8df13b3a78de660fc7).
@@ -33,6 +45,7 @@ FinampTube is an independent fork of [Finamp](https://github.com/finamp-app/fina
 - **Home** puts songs first with wide artwork, durations, artist portraits and direct playback controls.
 - **Recommendations** in **Settings → Home Screen** remember your choice of For you, Most Played, From playlists or Random.
 - **Now Playing** pairs animated cover art with timed lyrics, full screen, artist and album links, and a separate list of related songs.
+- **Offline listening** adds automatic playlist downloads, a download button in Now Playing and a shared downloads filter for recommendations.
 - **Queue controls** on each song card preserve upcoming tracks, including in shuffle mode.
 - **Search** matches Arabic, English and Arabizi across titles and artist credits, including downloaded songs in offline mode.
 - **Navigation** uses a dark theme, mobile tabs and a desktop sidebar, with custom sections and shortcuts under **Library**.

@@ -95,7 +95,10 @@ Future<_Queue> _mountFeed(WidgetTester tester, Size size, {String locale = 'en'}
       currentTrackMetadataProvider.overrideWithValue(const AsyncData(null)),
       FinampUserHelper.finampCurrentUserProvider.overrideWithValue(null),
       isDownloadingOrSyncingPollingProvider.overrideWithValue(false),
-      homeSongsProvider.overrideWith((ref, mode) async => mode == SongMix.mostPlayed ? tracks.sublist(1) : tracks),
+      homeSongsProvider.overrideWith((ref, mode) async {
+        if (ref.watch(finampSettingsProvider.downloadedRecommendationsOnly)) return tracks.take(1).toList();
+        return mode == SongMix.mostPlayed ? tracks.sublist(1) : tracks;
+      }),
       songSearchCatalogProvider.overrideWith((ref) => Stream.value((index: index, complete: true))),
       for (final artist in tracks.expand((t) => t.credits))
         itemByIdProvider(artist.id).overrideWith((ref) async => BaseItemDto(id: artist.id, type: 'MusicArtist')),
@@ -181,6 +184,41 @@ void main() {
     expect(find.text('Violet'), findsOneWidget);
     expect(find.text('No search results.'), findsNothing);
   });
+  testWidgets('download filter persists across mixes without limiting an online search', (tester) async {
+    await _mountFeed(tester, const Size(390, 844));
+    final filter = find.byTooltip('Downloaded songs only');
+    await tester.tap(filter);
+    await tester.pumpAndSettle();
+    expect(FinampSettingsHelper.finampSettings.downloadedRecommendationsOnly, isTrue);
+    expect(find.byIcon(Icons.offline_pin_rounded), findsOneWidget);
+    expect(find.text('Nour El Ain'), findsNothing);
+    await tester.tap(find.text('Most Played'));
+    await tester.pumpAndSettle();
+    expect(find.text('Violet'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'نور العين');
+    await tester.pump(const Duration(milliseconds: 220));
+    await tester.pumpAndSettle();
+    expect(find.text('Nour El Ain'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Nour El Ain'), findsNothing);
+    await tester.tap(filter);
+    await tester.pumpAndSettle();
+    expect(find.text('Nour El Ain'), findsOneWidget);
+    expect(FinampSettingsHelper.finampSettings.downloadedRecommendationsOnly, isFalse);
+  });
+
+  testWidgets('offline mode locks the filter without changing the saved online choice', (tester) async {
+    FinampSetters.setIsOffline(true);
+    await _mountFeed(tester, const Size(320, 680));
+    final filter = tester.widget<IconButton>(
+      find.byWidgetPredicate((widget) => widget is IconButton && widget.tooltip == 'Downloaded songs only'),
+    );
+    expect(filter.isSelected, isTrue);
+    expect(filter.onPressed, isNull);
+    expect(FinampSettingsHelper.finampSettings.downloadedRecommendationsOnly, isFalse);
+  });
+
   testWidgets('clearing a search returns to the same spot in the mix', (tester) async {
     await _mountFeed(tester, const Size(390, 844));
     await tester.drag(find.byType(SongCard).first, const Offset(0, -405));

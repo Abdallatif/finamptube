@@ -99,15 +99,24 @@ _SongLibrary? _watchLibrary(Ref ref) {
   final user = ref.watch(FinampUserHelper.finampCurrentUserProvider);
   final offline = ref.watch(finampSettingsProvider.isOffline);
   if (!offline && user == null) return null;
-  final includeUnknownLibrary = offline && ref.watch(finampSettingsProvider.showDownloadsWithUnknownLibrary);
-  return _SongLibrary(user?.currentView, offline: offline, includeUnknownLibrary: includeUnknownLibrary);
+  final downloadedOnly = offline || ref.watch(finampSettingsProvider.downloadedRecommendationsOnly);
+  final includeUnknownLibrary = downloadedOnly && ref.watch(finampSettingsProvider.showDownloadsWithUnknownLibrary);
+  final library = _SongLibrary(
+    user?.currentView,
+    viewId: user?.currentViewId,
+    downloadedOnly: downloadedOnly,
+    includeUnknownLibrary: includeUnknownLibrary,
+  );
+  if (downloadedOnly) watchPlayableTracks(ref, library._downloads);
+  return library;
 }
 
 class _SongLibrary {
-  _SongLibrary(this.view, {required this.offline, required this.includeUnknownLibrary});
+  _SongLibrary(this.view, {required this.viewId, required this.downloadedOnly, required this.includeUnknownLibrary});
 
   final BaseItemDto? view;
-  final bool offline;
+  final BaseItemId? viewId;
+  final bool downloadedOnly;
   final bool includeUnknownLibrary;
   final random = Random();
   (Object, StackTrace)? _failure;
@@ -138,7 +147,7 @@ class _SongLibrary {
     final downloads = await _read(
       () => _downloads.getAllTracks(
         onlyFavorites: onlyFavorites,
-        viewFilter: view?.id,
+        viewFilter: viewId,
         nullableViewFilters: includeUnknownLibrary,
       ),
     );
@@ -149,7 +158,7 @@ class _SongLibrary {
       onlyFavorites ? _loadRandomTracks(onlyFavorites: true) : _randomTracks;
 
   Future<List<BaseItemDto>> _loadRandomTracks({bool onlyFavorites = false}) async {
-    if (offline) {
+    if (downloadedOnly) {
       final tracks = onlyFavorites ? await _loadDownloadedTracks(onlyFavorites: true) : await _downloadedTracks;
       return _shuffledSample(tracks, _trackPoolLimit);
     }
@@ -165,7 +174,7 @@ class _SongLibrary {
   }
 
   Future<List<BaseItemDto>> mostPlayedTracks() async {
-    final tracks = offline
+    final tracks = downloadedOnly
         ? await _downloadedTracks
         : await _read(
             () => _api.getItems(
@@ -177,14 +186,14 @@ class _SongLibrary {
             ),
           );
     final played = _uniqueSongs(tracks).where((song) => _playCount(song) > 0).toList();
-    if (offline) {
+    if (downloadedOnly) {
       played.sort((left, right) => _playCount(right).compareTo(_playCount(left)));
     }
     return _shuffledSample(played.take(_trackPoolLimit), _trackPoolLimit);
   }
 
   Future<List<BaseItemDto>> relatedTracks(BaseItemDto track) async {
-    if (offline) return _downloadedTracks;
+    if (downloadedOnly) return _downloadedTracks;
 
     final artistIds = track.artistItems?.where((artist) => artist.id.raw.isNotEmpty).toList() ?? [];
     final albumArtistIds = track.albumArtists?.where((artist) => artist.id.raw.isNotEmpty).toList() ?? [];
@@ -218,7 +227,7 @@ class _SongLibrary {
   }
 
   Future<List<List<BaseItemDto>>> playlistTracks({BaseItemId? containing}) async {
-    final playlists = offline
+    final playlists = downloadedOnly
         ? (await _read(
             () => _downloads.getAllCollections(includeItemTypes: [BaseItemDtoType.playlist]),
           )).map((download) => download.baseItem).nonNulls.toList()
@@ -230,24 +239,31 @@ class _SongLibrary {
               limit: _playlistLimit,
             ),
           );
-    if (offline && containing == null) playlists.shuffle(random);
+    if (playlists.isEmpty) return [];
+    if (downloadedOnly && containing == null) playlists.shuffle(random);
+    // The track catalog applies the active library filter, including for cross-library playlists.
+    final eligibleTracks = downloadedOnly ? {for (final track in await _downloadedTracks) track.id: track} : null;
+    if (eligibleTracks?.isEmpty ?? false) return [];
 
     return Future.wait(
       playlists.take(_playlistLimit).map((playlist) async {
         final pageSize = containing == null ? _playlistPageSize : _relatedPlaylistPageSize;
-        final startIndex = containing == null ? random.nextInt(max(1, (playlist.childCount ?? 0) - pageSize + 1)) : 0;
-        final tracks = offline
-            ? await _read(() => _downloads.getCollectionTracks(playlist))
+        final tracks = downloadedOnly
+            // The current song can be a remote track in a locally known playlist.
+            ? await _read(() => _downloads.getCollectionTracks(playlist, playable: containing == null))
             : await _read(
                 () => _api.getItems(
                   parentItem: playlist,
                   includeItemTypes: "Audio",
-                  startIndex: startIndex,
+                  startIndex: containing == null
+                      ? random.nextInt(max(1, (playlist.childCount ?? 0) - pageSize + 1))
+                      : 0,
                   limit: pageSize,
                 ),
               );
         if (containing != null && !tracks.any((song) => song.id == containing)) return <BaseItemDto>[];
-        return _shuffledSample(_uniqueSongs(tracks), pageSize);
+        final eligible = eligibleTracks == null ? tracks : tracks.map((track) => eligibleTracks[track.id]).nonNulls;
+        return _shuffledSample(_uniqueSongs(eligible), pageSize);
       }),
     );
   }

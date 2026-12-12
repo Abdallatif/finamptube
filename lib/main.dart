@@ -289,16 +289,6 @@ Future<void> _setupDownloadsHelper() async {
   await fileDownloader.configure(globalConfig: (Config.checkAvailableSpace, 1024));
   await fileDownloader.resumeFromBackground();
   await downloadsService.startQueues();
-
-  if (!FinampSettingsHelper.finampSettings.hasDownloadedPlaylistInfo) {
-    GetIt.instance<FinampUserHelper>().runUserHook(() async {
-      await downloadsService.addDefaultPlaylistInfoDownload().catchError((Object e) {
-        // log error without snackbar, we don't want users to be greeted with errors on first launch
-        _mainLog.severe("Failed to download playlist metadata: $e");
-      });
-      FinampSetters.setHasDownloadedPlaylistInfo(true);
-    });
-  }
 }
 
 Future<void> _setupPlayOnService() async {
@@ -379,6 +369,22 @@ Future<void> _setupProviders({bool integrationTesting = false}) async {
   // Make sure that finampSettingsProvider always has a value available
   container.listen(finampSettingsProvider, (_, _) {});
   await container.read(finampSettingsProvider.future);
+
+  // The startup queue covers an existing account. Later sign-ins need
+  // their own pass, even when the user changes without restarting the app.
+  final downloads = GetIt.instance<DownloadsService>();
+  final startupSync = FinampSettingsHelper.finampSettings.resyncOnStartup;
+  var initial = true;
+  container.listen(
+    FinampUserHelper.finampCurrentUserProvider.select((user) => user == null ? null : (user.serverId, user.id)),
+    (_, account) {
+      if (account != null) {
+        unawaited(downloads.playlistDownloads.onSignIn(startupSyncScheduled: initial && startupSync));
+      }
+      initial = false;
+    },
+    fireImmediately: true,
+  );
 
   await initImageCache();
 

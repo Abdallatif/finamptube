@@ -77,6 +77,12 @@ Future<void> startNetworkAutomation() async {
     // Reconnect after every usable transport transition, including a return
     // from mobile data to Wi-Fi where the selected URL may not change.
     if (state != FinampConnectivityState.none) {
+      // Reconcile changes made elsewhere while this device was disconnected.
+      if (previous?.value == FinampConnectivityState.none ||
+          (previous?.value == FinampConnectivityState.cellular && state == FinampConnectivityState.localNetwork)) {
+        final playlists = GetIt.instance<DownloadsService>().playlistDownloads;
+        if (playlists.enabled) unawaited(playlists.refresh());
+      }
       _schedulePlayOnReconnect();
     }
   }, fireImmediately: true);

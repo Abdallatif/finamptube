@@ -1379,6 +1379,28 @@ extension FinampSetters on FinampSettingsHelper {
     ).put("FinampSettings", finampSettingsTemp);
   }
 
+  static void setDownloadedRecommendationsOnly(
+    bool newDownloadedRecommendationsOnly,
+  ) {
+    FinampSettings finampSettingsTemp = FinampSettingsHelper.finampSettings;
+    finampSettingsTemp.downloadedRecommendationsOnly =
+        newDownloadedRecommendationsOnly;
+    Hive.box<FinampSettings>(
+      "FinampSettings",
+    ).put("FinampSettings", finampSettingsTemp);
+  }
+
+  static void setHasInitializedPlaylistDownloads(
+    bool newHasInitializedPlaylistDownloads,
+  ) {
+    FinampSettings finampSettingsTemp = FinampSettingsHelper.finampSettings;
+    finampSettingsTemp.hasInitializedPlaylistDownloads =
+        newHasInitializedPlaylistDownloads;
+    Hive.box<FinampSettings>(
+      "FinampSettings",
+    ).put("FinampSettings", finampSettingsTemp);
+  }
+
   static void setBufferDuration(Duration newBufferDuration) {
     FinampSettings finampSettingsTemp = FinampSettingsHelper.finampSettings;
     finampSettingsTemp.bufferDuration = newBufferDuration;
@@ -1843,6 +1865,14 @@ extension FinampSettingsProviderSelectors on StreamProvider<FinampSettings> {
       .select((value) => value.requireValue.playerQueueLimit);
   ProviderListenable<String> get homeSongMix =>
       finampSettingsProvider.select((value) => value.requireValue.homeSongMix);
+  ProviderListenable<bool> get downloadedRecommendationsOnly =>
+      finampSettingsProvider.select(
+        (value) => value.requireValue.downloadedRecommendationsOnly,
+      );
+  ProviderListenable<bool> get hasInitializedPlaylistDownloads =>
+      finampSettingsProvider.select(
+        (value) => value.requireValue.hasInitializedPlaylistDownloads,
+      );
   ProviderListenable<DownloadProfile> get downloadTranscodingProfile =>
       finampSettingsProvider.select(
         (value) => value.requireValue.downloadTranscodingProfile,

@@ -117,12 +117,18 @@ class _SongFeedState extends ConsumerState<SongFeed> with AutomaticKeepAliveClie
     final home = widget.searchOnly && query != null ? null : ref.watch(homeSongsProvider(mode));
     final songs = query == null ? home! : ref.watch(songSearchProvider(query));
     final offline = ref.watch(finampSettingsProvider.isOffline);
+    final downloadsOnly = ref.watch(finampSettingsProvider.downloadedRecommendationsOnly);
+    ref.listen(finampSettingsProvider.downloadedRecommendationsOnly, (_, _) {
+      if (widget.query == null && _scroll.hasClients) _scroll.jumpTo(0);
+    });
     final empty = query != null
         ? context.l10n.noSearchResults
-        : mode == SongMix.playlists
-        ? context.l10n.songFeedEmptyPlaylists
         : offline
         ? context.l10n.songFeedEmptyOffline
+        : downloadsOnly
+        ? context.l10n.noDownloadedRecommendations
+        : mode == SongMix.playlists
+        ? context.l10n.songFeedEmptyPlaylists
         : context.l10n.songFeedEmpty;
     return SafeArea(
       top: false,
@@ -186,6 +192,28 @@ class _SongFeedState extends ConsumerState<SongFeed> with AutomaticKeepAliveClie
   }
 }
 
+class DownloadedRecommendationsButton extends ConsumerWidget {
+  const DownloadedRecommendationsButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final offline = ref.watch(finampSettingsProvider.isOffline);
+    final active = offline || ref.watch(finampSettingsProvider.downloadedRecommendationsOnly);
+    final colors = ColorScheme.of(context);
+    return IconButton(
+      isSelected: active,
+      onPressed: offline ? null : () => FinampSetters.setDownloadedRecommendationsOnly(!active),
+      tooltip: context.l10n.downloadedRecommendationsOnly,
+      icon: const Icon(Icons.offline_pin_outlined),
+      selectedIcon: const Icon(Icons.offline_pin_rounded),
+      style: IconButton.styleFrom(
+        foregroundColor: active ? colors.primary : colors.onSurfaceVariant,
+        backgroundColor: active ? colors.primary.withValues(alpha: .15) : null,
+      ),
+    );
+  }
+}
+
 class _MixBar extends StatefulWidget {
   const _MixBar({required this.inset, required this.selected, required this.onSelect, required this.onRefresh});
 
@@ -231,33 +259,43 @@ class _MixBarState extends State<_MixBar> {
       child: Row(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsetsDirectional.only(start: widget.inset, end: 8),
-              child: Row(
-                spacing: 8,
-                children: [
-                  for (final mode in SongMix.values)
-                    ChoiceChip(
-                      key: _keys[mode],
-                      selected: mode == widget.selected,
-                      label: Text(mode.label(context)),
-                      showCheckmark: false,
-                      selectedColor: colors.onSurface,
-                      backgroundColor: colors.surfaceContainerHigh,
-                      side: BorderSide.none,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
-                      labelStyle: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
-                        color: mode == widget.selected ? colors.surface : colors.onSurface,
+            child: ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (bounds) => LinearGradient(
+                begin: AlignmentDirectional.centerStart,
+                end: AlignmentDirectional.centerEnd,
+                colors: const [Colors.black, Colors.transparent],
+                stops: [1 - 18 / max(18, bounds.width), 1],
+              ).createShader(bounds, textDirection: Directionality.of(context)),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsetsDirectional.only(start: widget.inset, end: 18),
+                child: Row(
+                  spacing: 8,
+                  children: [
+                    for (final mode in SongMix.values)
+                      ChoiceChip(
+                        key: _keys[mode],
+                        selected: mode == widget.selected,
+                        label: Text(mode.label(context)),
+                        showCheckmark: false,
+                        selectedColor: colors.onSurface,
+                        backgroundColor: colors.surfaceContainerHigh,
+                        side: BorderSide.none,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+                        labelStyle: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: mode == widget.selected ? colors.surface : colors.onSurface,
+                        ),
+                        onSelected: (_) => widget.onSelect(mode),
                       ),
-                      onSelected: (_) => widget.onSelect(mode),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
+          const DownloadedRecommendationsButton(),
           IconButton(
             onPressed: widget.onRefresh,
             icon: const Icon(Icons.refresh_rounded),

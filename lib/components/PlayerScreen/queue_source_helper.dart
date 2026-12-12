@@ -181,15 +181,7 @@ Future<bool> removeFromPlaylist(
         entryIds: [playlistItemId],
       );
 
-      // re-sync playlist to delete removed item if not required anymore
-      final downloadsService = GetIt.instance<DownloadsService>();
-      unawaited(
-        downloadsService.resync(
-          DownloadStub.fromItem(type: DownloadItemType.collection, item: parent),
-          null,
-          keepSlow: true,
-        ),
-      );
+      unawaited(GetIt.instance<DownloadsService>().playlistDownloads.refresh(playlist: parent));
 
       playlistRemovalsCache.add(parent.id.raw + playlistItemId);
 
@@ -222,15 +214,7 @@ Future<bool> addItemsToPlaylist(BuildContext context, List<BaseItemDto> items, B
     }).toList(),
   );
 
-  // re-sync playlist to download added item if needed
-  final downloadsService = GetIt.instance<DownloadsService>();
-  unawaited(
-    downloadsService.resync(
-      DownloadStub.fromItem(type: DownloadItemType.collection, item: parent),
-      null,
-      keepSlow: true,
-    ),
-  );
+  unawaited(GetIt.instance<DownloadsService>().playlistDownloads.refresh(playlist: parent));
 
   GlobalSnackbar.message((scaffold) => AppLocalizations.of(context)!.confirmAddedToPlaylist, isConfirmation: true);
   return true;

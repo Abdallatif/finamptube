@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:finamp/models/finamp_models.dart';
 import 'package:finamp/models/jellyfin_models.dart';
 import 'package:finamp/services/downloads_service.dart';
@@ -72,19 +74,27 @@ class _Api extends Fake implements JellyfinApiHelper {
 }
 
 class _Downloads extends Fake implements DownloadsService {
-  _Downloads(this.tracks);
+  _Downloads(this.tracks) {
+    addTearDown(_trackChanges.close);
+  }
 
   final List<BaseItemDto> tracks;
   final playlists = <BaseItemDto, List<BaseItemDto>>{};
+  final trackLibraries = <BaseItemId, BaseItemId?>{};
+  final trackStates = <BaseItemId, DownloadItemState>{};
+  final playlistPlaybackFilters = <bool>[];
+  final _trackChanges = StreamController<void>.broadcast(sync: true);
   BaseItemId? requestedView;
-  bool? playablePlaylists;
+  int trackReads = 0;
 
   @override
-  final Map<DownloadItemState, int> downloadStatuses = {};
-  @override
-  final Stream<Map<DownloadItemState, int>> downloadStatusesStream = const Stream.empty();
-  @override
-  final Stream<void> offlineDeletesStream = const Stream.empty();
+  Stream<void> get playableTracksChanged => _trackChanges.stream;
+
+  void setState(BaseItemDto track, DownloadItemState state) {
+    final old = trackStates[track.id] ?? DownloadItemState.complete;
+    trackStates[track.id] = state;
+    if (old.isComplete != state.isComplete) _trackChanges.add(null);
+  }
 
   @override
   Future<List<DownloadStub>> getAllTracks({
@@ -96,7 +106,16 @@ class _Downloads extends Fake implements DownloadsService {
     BaseItemId? genreFilter,
   }) async {
     requestedView = viewFilter;
-    return tracks.map((track) => DownloadStub.fromItem(type: DownloadItemType.track, item: track)).toList();
+    trackReads++;
+    final matches = <DownloadStub>[];
+    for (final track in tracks) {
+      final library = trackLibraries.containsKey(track.id) ? trackLibraries[track.id] : _library.id;
+      final state = trackStates[track.id] ?? DownloadItemState.complete;
+      if (!state.isComplete || (onlyFavorites && track.userData?.isFavorite != true)) continue;
+      if (viewFilter != null && library != viewFilter && !(library == null && nullableViewFilters)) continue;
+      matches.add(DownloadStub.fromItem(type: DownloadItemType.track, item: track));
+    }
+    return matches;
   }
 
   @override
@@ -123,23 +142,33 @@ class _Downloads extends Fake implements DownloadsService {
     BaseItemId? genreFilter,
     bool onlyFavorites = false,
   }) async {
-    playablePlaylists = playable;
+    playlistPlaybackFilters.add(playable);
     return playlists[item] ?? [];
   }
 }
 
-Future<ProviderContainer> _container({bool offline = false, bool signedIn = true}) async {
-  final settings = FinampSettings(
-    downloadLocations: [],
-    downloadLocationsMap: {},
-    tabSortBy: {},
-    tabSortOrder: {},
-    homeScreenConfiguration: const FinampHomeScreenConfiguration(actions: [], sections: []),
-    gridImageSize: 160,
-    homeScreenImageSize: 160,
-    deviceId: "song-recommendations-fixture",
-    isOffline: offline,
-  );
+FinampSettings _settings({bool offline = false, bool downloadedOnly = false, bool allowUnknownLibrary = true}) =>
+    FinampSettings(
+      downloadLocations: [],
+      downloadLocationsMap: {},
+      tabSortBy: {},
+      tabSortOrder: {},
+      homeScreenConfiguration: const FinampHomeScreenConfiguration(actions: [], sections: []),
+      gridImageSize: 160,
+      homeScreenImageSize: 160,
+      deviceId: "song-recommendations-fixture",
+      isOffline: offline,
+      downloadedRecommendationsOnly: downloadedOnly,
+      showDownloadsWithUnknownLibrary: allowUnknownLibrary,
+    );
+
+Future<ProviderContainer> _container({
+  bool offline = false,
+  bool signedIn = true,
+  bool downloadedOnly = false,
+  bool allowUnknownLibrary = true,
+  Stream<FinampSettings>? settingsChanges,
+}) async {
   final user = FinampUser(
     id: "user",
     publicAddress: "https://example.test",
@@ -153,7 +182,13 @@ Future<ProviderContainer> _container({bool offline = false, bool signedIn = true
   );
   final container = ProviderContainer(
     overrides: [
-      finampSettingsProvider.overrideWith((ref) => Stream.value(settings)),
+      finampSettingsProvider.overrideWith(
+        (ref) =>
+            settingsChanges ??
+            Stream.value(
+              _settings(offline: offline, downloadedOnly: downloadedOnly, allowUnknownLibrary: allowUnknownLibrary),
+            ),
+      ),
       FinampUserHelper.finampCurrentUserProvider.overrideWithValue(signedIn ? user : null),
     ],
   );
@@ -265,6 +300,122 @@ void main() {
     expect(await container.read(homeSongsProvider(SongMix.playlists).future), [matching]);
     expect(await container.read(relatedSongsProvider(current).future), [matching]);
     expect(downloads.requestedView, _library.id);
-    expect(downloads.playablePlaylists, isTrue);
+    expect(downloads.playlistPlaybackFilters, contains(true));
   });
+
+  test(
+    "Downloaded recommendations scope every mix and related songs to playable library tracks while online",
+    () async {
+      final current = _song("streaming");
+      final local = _song("downloaded", plays: 10);
+      final replacing = _song("existing-file-awaiting-redownload");
+      final unrelated = _song("not-in-playlist");
+      final otherLibrary = _song("downloaded-in-other-library");
+      final unknownLibrary = _song("downloaded-in-unknown-library");
+      final queued = _song("queued");
+      final downloading = _song("downloading");
+      final metadataOnly = _song("metadata-only");
+      final downloads =
+          _Downloads([local, replacing, unrelated, otherLibrary, unknownLibrary, queued, downloading, metadataOnly])
+            ..trackLibraries[otherLibrary.id] = const BaseItemId("other-library")
+            ..trackLibraries[unknownLibrary.id] = null
+            ..trackStates[replacing.id] = DownloadItemState.needsRedownloadComplete
+            ..trackStates[queued.id] = DownloadItemState.enqueued
+            ..trackStates[downloading.id] = DownloadItemState.downloading
+            ..trackStates[metadataOnly.id] = DownloadItemState.notDownloaded
+            ..playlists[_playlist("mixed-library")] = [
+              current,
+              local,
+              local,
+              replacing,
+              otherLibrary,
+              unknownLibrary,
+              queued,
+              downloading,
+              metadataOnly,
+            ];
+      final api = _Api()..random = [current];
+      GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+      GetIt.instance.registerSingleton<DownloadsService>(downloads);
+
+      final container = await _container(downloadedOnly: true, allowUnknownLibrary: false);
+      for (final mix in SongMix.values) {
+        final songs = await container.read(homeSongsProvider(mix).future);
+        expect(songs, unorderedEquals([local, replacing, if (mix != SongMix.playlists) unrelated]), reason: mix.name);
+      }
+      expect(await container.read(relatedSongsProvider(current).future), unorderedEquals([local, replacing]));
+      expect(downloads.requestedView, _library.id);
+      expect(api.requests, isEmpty);
+    },
+  );
+
+  test("Changing the downloaded recommendation setting updates active Home and related results", () async {
+    final current = _song("current", artist: true);
+    final remote = _song("remote", artist: true);
+    final local = _song("downloaded", artist: true);
+    final downloads = _Downloads([local])..trackLibraries[local.id] = null;
+    final api = _Api()
+      ..random = [remote]
+      ..artist = [remote];
+    final settings = StreamController<FinampSettings>(sync: true);
+    addTearDown(settings.close);
+    settings.add(_settings());
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    GetIt.instance.registerSingleton<DownloadsService>(downloads);
+
+    final container = await _container(settingsChanges: settings.stream);
+    final home = homeSongsProvider(SongMix.random);
+    final related = relatedSongsProvider(current);
+    container.listen(home, (_, _) {});
+    container.listen(related, (_, _) {});
+    expect(await container.read(home.future), [remote]);
+    expect(await container.read(related.future), [remote]);
+
+    api.requests.clear();
+    settings.add(_settings(downloadedOnly: true));
+    await container.pump();
+    expect(await container.read(home.future), [local]);
+    expect(await container.read(related.future), [local]);
+    expect(api.requests, isEmpty);
+
+    settings.add(_settings());
+    await container.pump();
+    expect(await container.read(home.future), [remote]);
+    expect(await container.read(related.future), [remote]);
+    expect(api.requests, isNotEmpty);
+  });
+
+  test(
+    "Active downloaded recommendations update on completion and removal without reloading pending changes",
+    () async {
+      final current = _song("current", artist: true);
+      final first = _song("already-downloaded", artist: true);
+      final second = _song("new-download", artist: true);
+      final downloads = _Downloads([first, second])..trackStates[second.id] = DownloadItemState.enqueued;
+      GetIt.instance.registerSingleton<DownloadsService>(downloads);
+
+      final container = await _container(downloadedOnly: true);
+      final home = homeSongsProvider(SongMix.random);
+      final related = relatedSongsProvider(current);
+      container.listen(home, (_, _) {});
+      container.listen(related, (_, _) {});
+      expect(await container.read(home.future), [first]);
+      expect(await container.read(related.future), [first]);
+
+      final initialTrackReads = downloads.trackReads;
+      downloads.setState(second, DownloadItemState.downloading);
+      await container.pump();
+      expect(downloads.trackReads, initialTrackReads);
+
+      downloads.setState(second, DownloadItemState.complete);
+      await container.pump();
+      expect(await container.read(home.future), unorderedEquals([first, second]));
+      expect(await container.read(related.future), unorderedEquals([first, second]));
+
+      downloads.setState(first, DownloadItemState.notDownloaded);
+      await container.pump();
+      expect(await container.read(home.future), [second]);
+      expect(await container.read(related.future), [second]);
+    },
+  );
 }

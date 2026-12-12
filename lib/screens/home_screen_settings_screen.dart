@@ -51,6 +51,15 @@ class _HomeScreenSettingsScreenState extends State<HomeScreenSettingsScreen> {
                   child: Column(
                     children: [
                       const SongMixSelector(),
+                      Consumer(
+                        builder: (context, ref, _) => SwitchListTile.adaptive(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(context.l10n.downloadedRecommendationsOnly),
+                          subtitle: Text(context.l10n.downloadedRecommendationsHint),
+                          value: ref.watch(finampSettingsProvider.downloadedRecommendationsOnly),
+                          onChanged: FinampSetters.setDownloadedRecommendationsOnly,
+                        ),
+                      ),
                       QuickActionsSelector(useInlineLayout: constraints.maxWidth > minWidthForInlineLayout),
                       HomeScreenSectionsSelector(useInlineLayout: constraints.maxWidth > minWidthForInlineLayout),
                     ],

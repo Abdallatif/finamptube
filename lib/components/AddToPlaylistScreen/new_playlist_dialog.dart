@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:finamp/models/finamp_models.dart';
 import 'package:finamp/models/jellyfin_models.dart';
 import 'package:finamp/services/downloads_service.dart';
 import 'package:flutter/material.dart';
@@ -99,16 +98,7 @@ class _NewPlaylistDialogState extends State<NewPlaylistDialog> {
 
           GlobalSnackbar.message((scaffold) => AppLocalizations.of(scaffold)!.playlistCreated, isConfirmation: true);
 
-          // resync all playlists, so the new playlist automatically gets downloaded if all playlists should be downloaded
-
-          final downloadsService = GetIt.instance<DownloadsService>();
-          unawaited(
-            downloadsService.resync(
-              DownloadStub.fromFinampCollection(FinampCollection(type: FinampCollectionType.allPlaylists)),
-              null,
-              keepSlow: true,
-            ),
-          );
+          unawaited(GetIt.instance<DownloadsService>().playlistDownloads.refresh());
           return newId.id!;
         }),
         _name,

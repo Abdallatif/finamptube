@@ -188,15 +188,7 @@ class _PlaylistEditScreenState extends ConsumerState<PlaylistEditScreen> {
         }
         musicScreenRefreshStream.add(null); // refresh playlist content
         ref.invalidate(getAlbumOrPlaylistTracksProvider(playlist));
-        final downloadsService = GetIt.instance<DownloadsService>();
-        unawaited(
-          downloadsService.resync(
-            DownloadStub.fromItem(type: DownloadItemType.collection, item: playlist),
-            null,
-            keepSlow: true,
-            forceSync: true,
-          ),
-        );
+        unawaited(GetIt.instance<DownloadsService>().playlistDownloads.refresh(playlist: playlist, forceSync: true));
         if (!mounted) return;
         // GlobalSnackbar.message((context) => AppLocalizations.of(context)!.playlistUpdated, isConfirmation: true);
         // Trigger success flash before pop

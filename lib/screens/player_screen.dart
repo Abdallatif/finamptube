@@ -10,6 +10,7 @@ import 'package:finamp/components/PlayerScreen/album_chip.dart';
 import 'package:finamp/components/PlayerScreen/feature_chips.dart';
 import 'package:finamp/components/PlayerScreen/player_buttons.dart';
 import 'package:finamp/components/PlayerScreen/player_buttons_more.dart';
+import 'package:finamp/components/PlayerScreen/player_download_button.dart';
 import 'package:finamp/components/PlayerScreen/progress_slider.dart';
 import 'package:finamp/components/PlayerScreen/remix_stage.dart';
 import 'package:finamp/components/song_card.dart';
@@ -274,6 +275,7 @@ class _PlayerScreenContentState extends ConsumerState<_PlayerScreenContent> {
                   toolbarHeight: _defaultToolbarHeight,
                   scrolledUnderElevation: 0,
                   actions: [
+                    PlayerDownloadButton(key: ValueKey(track.id), track: track),
                     ValueListenableBuilder(
                       valueListenable: splitScreenAvailable,
                       builder: (context, available, _) => available
@@ -537,6 +539,7 @@ class _SuggestedSongs extends ConsumerWidget {
                   style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, letterSpacing: -.3),
                 ),
               ),
+              const DownloadedRecommendationsButton(),
               IconButton(
                 tooltip: context.l10n.refresh,
                 onPressed: () => ref.invalidate(provider),

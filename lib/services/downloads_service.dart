@@ -22,9 +22,16 @@ import '../models/finamp_models.dart';
 import '../models/jellyfin_models.dart';
 import 'downloads_service_backend.dart';
 import 'finamp_settings_helper.dart';
+import 'playlist_downloads.dart';
 
 const isarDatabaseName = "finamp_db.isar";
 const repairStepTrackingName = "repairStep";
+
+/// Keep local search and recommendations in step with the playable catalog.
+void watchPlayableTracks(Ref ref, DownloadsService downloads) {
+  final changes = downloads.playableTracksChanged.listen((_) => ref.invalidateSelf());
+  ref.onDispose(() => unawaited(changes.cancel()));
+}
 
 class DownloadsService {
   final _downloadsLogger = Logger("downloadsService");
@@ -35,11 +42,21 @@ class DownloadsService {
   late final downloadTaskQueue = IsarTaskQueue(this);
   late final deleteBuffer = DownloadsDeleteService(this);
   late final syncBuffer = DownloadsSyncService(this);
+  late final playlistDownloads = PlaylistDownloads(this, _finampUserHelper);
 
   // These track total downloads for the overview on the downloads screen
   final Map<DownloadItemState, int> downloadStatuses = {};
   late final Stream<Map<DownloadItemState, int>> downloadStatusesStream;
   final StreamController<Map<DownloadItemState, int>> _downloadStatusesStreamController = StreamController.broadcast();
+
+  // Track availability can change even if the total file count stays the same.
+  // Batch playlist transfers without reacting to artwork or progress updates.
+  final _playableTrackChanges = StreamController<void>.broadcast();
+  late final Stream<void> playableTracksChanged = _playableTrackChanges.stream.throttleTime(
+    const Duration(seconds: 1),
+    leading: false,
+    trailing: true,
+  );
 
   // This triggers refresh of music/artist screens on item deletion
   late final Stream<void> offlineDeletesStream;
@@ -456,7 +473,7 @@ class DownloadsService {
       syncItemDownloadSettings(canonItem);
     });
 
-    await resync(stub, viewId);
+    await resync(stub, viewId, keepSlow: stub.finampCollection?.type == FinampCollectionType.allPlaylists);
   }
 
   /// Removes the anchor link to an item and sync deletes it.  This will allow the
@@ -481,6 +498,12 @@ class DownloadsService {
     });
     if (canonItem == null) {
       return;
+    }
+    // Deleting during the initial sync is also an explicit opt-out, even if
+    // the app closes before the first sync completes.
+    if (stub.finampCollection?.type == FinampCollectionType.allPlaylists &&
+        !FinampSettingsHelper.finampSettings.hasInitializedPlaylistDownloads) {
+      FinampSetters.setHasInitializedPlaylistDownloads(true);
     }
     fullSpeedSync = true;
     try {
@@ -930,6 +953,9 @@ class DownloadsService {
         _isar.downloadItems.putSync(item, saveLinks: false);
       }
     } else {
+      if (item.type == DownloadItemType.track && item.state.isComplete != newState.isComplete) {
+        _playableTrackChanges.add(null);
+      }
       if (item.type.hasFiles) {
         downloadStatuses[item.state] = downloadStatuses[item.state]! - 1;
         downloadStatuses[newState] = downloadStatuses[newState]! + 1;
@@ -1320,22 +1346,10 @@ class DownloadsService {
     }
   }
 
-  Future<void> addDefaultPlaylistInfoDownload() async {
-    String? downloadLocation = FinampSettingsHelper.finampSettings.defaultDownloadLocation;
-    if (!FinampSettingsHelper.finampSettings.downloadLocationsMap.containsKey(downloadLocation)) {
-      downloadLocation = null;
-    }
-    downloadLocation ??= FinampSettingsHelper.finampSettings.internalTrackDir.id;
-
-    // Automatically download playlist metadata (to enhance the playlist actions dialog and offline mode)
-    await addDownload(
-      stub: DownloadStub.fromFinampCollection(FinampCollection(type: FinampCollectionType.allPlaylistsMetadata)),
-      transcodeProfile: DownloadProfile(
-        transcodeCodec: FinampTranscodingCodec.original,
-        downloadLocationId: downloadLocation,
-      ),
-    );
-  }
+  /// Whether the parent already owns this download, independent of file state.
+  bool isRequiredBy(DownloadStub child, DownloadStub parent) =>
+      _isar.downloadItems.getSync(parent.isarId)?.requires.filter().isarIdEqualTo(child.isarId).isNotEmptySync() ??
+      false;
 
   /// Gets an item which requires the given stub to be downloaded.  Used in
   /// DownloadButton tooltip for incidental downloads.

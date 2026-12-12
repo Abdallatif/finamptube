@@ -121,6 +121,8 @@ class DefaultSettings {
   static const isOffline = false;
   static const themeMode = ThemeMode.dark;
   static const homeSongMix = 'forYou';
+  static const downloadedRecommendationsOnly = false;
+  static const hasInitializedPlaylistDownloads = false;
   static const amoledTheme = false;
   static const Locale? locale = null;
   static const Color? accentColor = null;
@@ -482,6 +484,8 @@ class FinampSettings {
     this.previousTracksPersistenceMode = DefaultSettings.previousTracksPersistenceMode,
     required this.homeScreenConfiguration,
     this.homeSongMix = DefaultSettings.homeSongMix,
+    this.downloadedRecommendationsOnly = DefaultSettings.downloadedRecommendationsOnly,
+    this.hasInitializedPlaylistDownloads = DefaultSettings.hasInitializedPlaylistDownloads,
     required this.gridImageSize,
     required this.homeScreenImageSize,
     this.useAndroidGainEffect = DefaultSettings.useAndroidGainEffect,
@@ -1022,6 +1026,14 @@ class FinampSettings {
 
   @HiveField(167, defaultValue: DefaultSettings.homeSongMix)
   String homeSongMix;
+
+  @HiveField(168, defaultValue: DefaultSettings.downloadedRecommendationsOnly)
+  bool downloadedRecommendationsOnly;
+
+  // Once initialized, the All Playlists download itself represents the user's
+  // choice. Removing it in Downloads must survive restarts and settings resets.
+  @HiveField(169, defaultValue: DefaultSettings.hasInitializedPlaylistDownloads)
+  bool hasInitializedPlaylistDownloads;
 
   static Future<FinampSettings> create() async {
     final downloadLocation = await DownloadLocation.create(

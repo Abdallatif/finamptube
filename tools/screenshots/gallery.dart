@@ -15,6 +15,7 @@ import 'package:finamp/models/finamp_models.dart';
 import 'package:finamp/models/jellyfin_models.dart';
 import 'package:finamp/models/locale_adapter.dart';
 import 'package:finamp/models/theme_mode_adapter.dart';
+import 'package:finamp/screens/downloads_settings_screen.dart';
 import 'package:finamp/screens/home_screen_settings_screen.dart';
 import 'package:finamp/screens/music_screen.dart';
 import 'package:finamp/screens/player_screen.dart';
@@ -131,6 +132,11 @@ final _user = FinampUser(
   currentViewId: _view.id,
   views: {_view.id: _view},
 );
+
+class _User extends fixture.FixtureUser {
+  @override
+  FinampUser get currentUser => _user;
+}
 
 class _Downloads extends fixture.FixtureDownloads {
   @override
@@ -260,11 +266,12 @@ Future<void> _render(WidgetTester tester, String scene) async {
     queue.info.currentTrack = null;
     queue.current.add(null);
   }
+  final downloads = _Downloads();
   GetIt.instance
     ..registerSingleton<MusicPlayerBackgroundTask>(audio)
     ..registerSingleton<QueueService>(queue)
-    ..registerSingleton<FinampUserHelper>(fixture.FixtureUser())
-    ..registerSingleton<DownloadsService>(_Downloads())
+    ..registerSingleton<FinampUserHelper>(_User())
+    ..registerSingleton<DownloadsService>(downloads)
     ..registerSingleton<AudioServiceHelper>(fixture.FixtureAudioHelper())
     ..registerSingleton<JellyfinApiHelper>(_Api());
   final settings = FinampSettings(
@@ -281,6 +288,7 @@ Future<void> _render(WidgetTester tester, String scene) async {
     homeScreenImageSize: 160,
     deviceId: 'screenshot',
     showLyricsScreenAlbumPrelude: false,
+    downloadedRecommendationsOnly: scene == 'mix',
     enableVibration: false,
     useCoverAsBackground: false,
   );
@@ -289,6 +297,12 @@ Future<void> _render(WidgetTester tester, String scene) async {
   final container = ProviderContainer(
     overrides: [
       localThemeProvider.overrideWithValue(darkColorScheme),
+      if (playback) downloads.stateProvider.overrideWith((ref, stub) => Stream.value(null)),
+      downloads.statusProvider.overrideWith(
+        (ref, args) => args.$1.finampCollection?.type == FinampCollectionType.allPlaylists
+            ? DownloadItemStatus.required
+            : DownloadItemStatus.notNeeded,
+      ),
       currentAlbumImageProvider.overrideWithValue(playback ? FinampImage(_art.first) : const FinampImage.empty()),
       finampSettingsProvider.overrideWith((ref) => Stream.value(settings)),
       currentTrackMetadataProvider.overrideWithValue(AsyncData(playback ? _Metadata() : null)),
@@ -339,6 +353,7 @@ Future<void> _render(WidgetTester tester, String scene) async {
     'playlists' => const MusicScreen(initialTab: ContentType.playlists),
     'settings' => const SettingsScreen(),
     'mix' => const HomeScreenSettingsScreen(),
+    'downloads' => const DownloadsSettingsScreen(),
     _ => playback ? const PlayerScreen() : const MusicScreen(),
   };
   await tester.pumpWidget(
@@ -370,8 +385,6 @@ Future<void> _render(WidgetTester tester, String scene) async {
       await tester.tap(find.byType(QueueButton));
     case 'lyrics':
       await tester.tap(find.text('Lyrics'));
-    case 'mix':
-      await tester.tap(find.text('For you').first);
   }
   await tester.pumpAndSettle();
   await tester.runAsync(() async {
@@ -425,6 +438,7 @@ void main() {
     'search',
     'settings',
     'mix',
+    'downloads',
     'tracks',
     'playlists',
   ]) {

@@ -35,7 +35,7 @@ final songSearchCatalogProvider = StreamProvider.autoDispose<({SongSearchIndex i
   if (isOffline) {
     final downloads = GetIt.instance<DownloadsService>();
     final allowUnknownLibrary = ref.watch(finampSettingsProvider.showDownloadsWithUnknownLibrary);
-    _watchDownloadedTracks(ref, downloads);
+    watchPlayableTracks(ref, downloads);
     final tracks = await downloads.getAllTracks(viewFilter: libraryId, nullableViewFilters: allowUnknownLibrary);
     if (cancelled) return;
     index.addAll(tracks.map((track) => track.baseItem).nonNulls);
@@ -76,25 +76,6 @@ final songSearchCatalogProvider = StreamProvider.autoDispose<({SongSearchIndex i
     rethrow;
   }
 });
-
-void _watchDownloadedTracks(Ref ref, DownloadsService downloads) {
-  (int?, int?) playableCounts(Map<DownloadItemState, int> states) =>
-      (states[DownloadItemState.complete], states[DownloadItemState.needsRedownloadComplete]);
-
-  var lastCounts = playableCounts(downloads.downloadStatuses);
-  final statusChanges = downloads.downloadStatusesStream.listen((states) {
-    final nextCounts = playableCounts(states);
-    if (lastCounts != nextCounts) {
-      lastCounts = nextCounts;
-      ref.invalidateSelf();
-    }
-  });
-  final deletions = downloads.offlineDeletesStream.listen((_) => ref.invalidateSelf());
-  ref.onDispose(() {
-    unawaited(statusChanges.cancel());
-    unawaited(deletions.cancel());
-  });
-}
 
 final songSearchProvider = NotifierProvider.autoDispose
     .family<_SongSearchResults, AsyncValue<List<BaseItemDto>>, String>(_SongSearchResults.new);

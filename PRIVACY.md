@@ -6,6 +6,8 @@ FinampTube connects to the Jellyfin server you choose. Your server administrator
 
 The app keeps connection and sign-in details, preferences, artwork caches, queues and logs on your device. It stores downloaded music in your chosen download location. Files in shared locations may also be visible to other apps.
 
+FinampTube downloads songs from your accessible Jellyfin playlists by default. You can turn this off in **Settings → Downloads**. The download setting applies to the device and persists across sign-ins.
+
 Home and Tracks search build a temporary index of song titles and artist credits. FinampTube compares Arabic, English and Arabizi spellings locally. In offline mode it searches downloaded tracks.
 
 ## What leaves your device

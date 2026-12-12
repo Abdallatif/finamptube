@@ -23,12 +23,20 @@ These images show the Flutter screens with a fictional Jellyfin library. Select 
   <a href="../images/screenshots/playlists.png"><img src="../images/screenshots/playlists.png" width="390" alt="Playlists with artwork and track counts"></a>
 </p>
 
-## Lyrics and preferences
+## Lyrics and settings
 
 <p>
-  <a href="../images/screenshots/lyrics.png"><img src="../images/screenshots/lyrics.png" width="260" alt="Timed lyrics with the current word highlighted"></a>
-  <a href="../images/screenshots/settings.png"><img src="../images/screenshots/settings.png" width="260" alt="Settings for playback, downloads and appearance"></a>
-  <a href="../images/screenshots/mix.png"><img src="../images/screenshots/mix.png" width="260" alt="The four recommendation modes in Home Screen settings"></a>
+  <a href="../images/screenshots/lyrics.png"><img src="../images/screenshots/lyrics.png" width="390" alt="Timed lyrics with the current word highlighted"></a>
+  <a href="../images/screenshots/settings.png"><img src="../images/screenshots/settings.png" width="390" alt="Settings for playback, downloads and appearance"></a>
+</p>
+
+## Offline listening
+
+**Downloaded songs only** applies to Home and Suggested songs. **Automatically download playlists** keeps music from your playlists on this device.
+
+<p>
+  <a href="../images/screenshots/mix.png"><img src="../images/screenshots/mix.png" width="390" alt="Home Screen settings with Downloaded songs only enabled"></a>
+  <a href="../images/screenshots/downloads.png"><img src="../images/screenshots/downloads.png" width="390" alt="Downloads settings with automatic playlist downloads and Wi-Fi enabled"></a>
 </p>
 
 ## Desktop Home

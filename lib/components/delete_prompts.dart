@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:finamp/components/confirmation_prompt_dialog.dart';
 import 'package:finamp/components/global_snackbar.dart';
 import 'package:finamp/l10n/app_localizations.dart';
@@ -69,6 +71,10 @@ Future<void> askBeforeDeleteFromServerAndDevice(
           if (status.isRequired) {
             await downloadsService.deleteDownload(stub: stub);
             GlobalSnackbar.message((scaffold) => AppLocalizations.of(scaffold)!.itemDeletedSnackbar("device", type));
+          }
+
+          if (stub.baseItemType == BaseItemDtoType.playlist) {
+            unawaited(downloadsService.playlistDownloads.refresh());
           }
 
           if (context.mounted) {
