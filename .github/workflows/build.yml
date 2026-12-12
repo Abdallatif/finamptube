@@ -250,6 +250,13 @@ jobs:
       - name: Set up Rust for smtc_windows
         uses: hecrj/setup-rust-action@v2
 
+      - name: Install unzip for the Flutter SDK archive
+        shell: pwsh
+        run: |
+          if (!(Get-Command unzip -ErrorAction SilentlyContinue)) {
+            choco install unzip --yes --no-progress
+          }
+
       - name: Determine Flutter version
         id: flutter-version
         uses: ./.github/actions/flutter-version
