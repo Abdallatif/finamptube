@@ -75,7 +75,7 @@ Install Xcode and CocoaPods, then open `ios/Runner.xcworkspace` or `macos/Runner
 
 Run `flutter build ios --simulator` or `flutter build macos` for local builds. In the iOS simulator, choose **I/O → External Displays → CarPlay** to test the car interface. The iOS workflow checks compilation with `--no-codesign`.
 
-[The macOS workflow](.github/workflows/macos.yml) also runs independently from the Actions tab. It verifies the ad hoc signature and checks for both Apple silicon and Intel code before packaging the app. Use `shasum -a 256 -c FinampTube.dmg.sha256` in the extracted artifact directory to verify the disk image.
+[The macOS workflow](.github/workflows/macos.yml) also runs independently from the Actions tab. If one runner pool is busy, select another Mac runner when starting a manual run. The workflow verifies the ad hoc signature and checks for both Apple silicon and Intel code before packaging the app. Use `shasum -a 256 -c FinampTube.dmg.sha256` in the extracted artifact directory to verify the disk image.
 
 ## Windows
 
