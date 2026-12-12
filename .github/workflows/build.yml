@@ -142,6 +142,9 @@ jobs:
         timeout-minutes: 20
         run: flutter test integration_test/test_cases.dart -d 'iPhone 17'
 
+  build-macos:
+    uses: ./.github/workflows/macos.yml
+
   build-linux:
     name: Build Linux (${{ matrix.arch }})
     runs-on: ${{ matrix.os }}

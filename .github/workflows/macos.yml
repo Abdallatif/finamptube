@@ -1,0 +1,67 @@
+name: macOS
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: Build macOS
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Determine Flutter version
+        id: flutter-version
+        uses: ./.github/actions/flutter-version
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ steps.flutter-version.outputs.version }}
+          pub-cache: true
+
+      - name: Build universal app
+        run: |
+          flutter config --no-enable-macos-arm64-only
+          flutter pub get --enforce-lockfile
+          flutter build macos --release --no-pub
+
+      - name: Verify app and package disk image
+        run: |
+          app="build/macos/Build/Products/Release/FinampTube.app"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = com.abdallatif.finamptube
+          lipo "$app/Contents/MacOS/FinampTube" -verify_arch arm64 x86_64
+          lipo "$app/Contents/Frameworks/App.framework/App" -verify_arch arm64 x86_64
+          codesign --verify --deep --strict --verbose=2 "$app"
+
+          # Preserve framework symlinks, code signatures and executable bits inside the artifact.
+          stage=$(mktemp -d)
+          ditto "$app" "$stage/FinampTube.app"
+          ln -s /Applications "$stage/Applications"
+          hdiutil create -volname FinampTube -srcfolder "$stage" -format UDZO FinampTube.dmg
+          hdiutil verify FinampTube.dmg
+          shasum -a 256 FinampTube.dmg > FinampTube.dmg.sha256
+
+      - name: Upload macOS disk image and checksum
+        uses: actions/upload-artifact@v6
+        with:
+          name: finamptube-macos-universal
+          path: |
+            FinampTube.dmg
+            FinampTube.dmg.sha256
+          if-no-files-found: error
+          compression-level: 0

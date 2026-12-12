@@ -57,7 +57,7 @@ flutter analyze --no-pub lib test integration_test tools/screenshots assets/icon
 dart format --output=none --set-exit-if-changed lib/
 ```
 
-[Tests](.github/workflows/pr-healthchecks.yml) also verify generated files and splash screens. [Build](.github/workflows/build.yml) compiles Android, iOS, Linux and Windows on pushes to `redesign` and pull requests. Both workflows accept manual runs in GitHub Actions.
+[Tests](.github/workflows/pr-healthchecks.yml) also verify generated files and splash screens. [Build](.github/workflows/build.yml) compiles Android, iOS, macOS, Linux and Windows on pushes to `redesign` and pull requests. Both workflows accept manual runs in GitHub Actions.
 
 The [device tests](integration_test/test_cases.dart) use a public Jellyfin demo server and require network access. Run `flutter test integration_test/test_cases.dart -d DEVICE_ID` locally or enable `integration_tests` in a manual Build run. The demo catalog and server availability can change.
 
@@ -74,6 +74,8 @@ Android build 205 introduces the fork’s [store metadata](fastlane/metadata/and
 Install Xcode and CocoaPods, then open `ios/Runner.xcworkspace` or `macos/Runner.xcworkspace`. Choose your signing team and a bundle identifier you control for distribution. CarPlay on a physical device requires a provisioned CarPlay audio entitlement.
 
 Run `flutter build ios --simulator` or `flutter build macos` for local builds. In the iOS simulator, choose **I/O → External Displays → CarPlay** to test the car interface. The iOS workflow checks compilation with `--no-codesign`.
+
+[The macOS workflow](.github/workflows/macos.yml) also runs independently from the Actions tab. It verifies the ad hoc signature and checks for both Apple silicon and Intel code before packaging the app. Use `shasum -a 256 -c FinampTube.dmg.sha256` in the extracted artifact directory to verify the disk image.
 
 ## Windows
 
