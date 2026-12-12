@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#10101d">
+  <meta name="description" content="FinampTube is an open-source music player for your Jellyfin library. Explore a song-first feed, follow timed lyrics and take your playlists offline.">
+  <meta property="og:title" content="FinampTube — Your library. On rotation.">
+  <meta property="og:description" content="A song-first music player for your Jellyfin library, with timed lyrics, Arabizi search and offline playlists.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdallatif.github.io/finamptube/">
+  <meta property="og:image" content="https://abdallatif.github.io/finamptube/assets/desktop-player.webp">
+  <link rel="canonical" href="https://abdallatif.github.io/finamptube/">
+  <link rel="icon" href="assets/finamptube.png" type="image/png">
+  <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <title>FinampTube — Your library. On rotation.</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar wrap">
+    <a class="brand" href="./"><img src="assets/finamptube.png" width="34" height="34" alt="">FinampTube</a>
+    <nav aria-label="Main navigation">
+      <a href="#tour">Tour</a>
+      <a href="#search">Search</a>
+      <a class="nav-download" href="#download">Get the app</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="opening" aria-labelledby="hero-title">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span> A music player for Jellyfin</p>
+          <h1 id="hero-title">Your library.<br>On rotation.</h1>
+          <p class="hero-description">Pick a song by its cover. Follow the lyrics as it plays. Line up what’s next and take your playlists offline.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#download">Get FinampTube <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#tour">Take the tour <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+
+        <figure class="hero-screens">
+          <div class="device device-home">
+            <img src="assets/home.webp" width="540" height="1169" alt="FinampTube Home with a feed of songs and wide cover art" fetchpriority="high">
+          </div>
+          <div class="device device-player">
+            <img src="assets/player.webp" width="540" height="1169" alt="FinampTube Now Playing with a visualizer around the cover art and the current lyric" fetchpriority="high">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tour-section section-pad" id="tour" aria-labelledby="tour-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="tour-title">Start with a song.</h2>
+          <p>Browse like a video feed, with songs from your own Jellyfin library.</p>
+        </div>
+
+        <div class="tour-tabs" aria-label="App tour" hidden>
+          <button id="tab-home" type="button" aria-controls="panel-home">Home</button>
+          <button id="tab-player" type="button" aria-controls="panel-player">Now Playing</button>
+          <button id="tab-queue" type="button" aria-controls="panel-queue">Queue</button>
+          <button id="tab-offline" type="button" aria-controls="panel-offline">Offline</button>
+        </div>
+
+        <div class="tour-panel" id="panel-home">
+          <div class="panel-copy">
+            <h3>Find a cover that pulls you in.</h3>
+            <p>See big covers and artist portraits. Start with For you, revisit your most-played tracks, pull songs from playlists or let a random mix surprise you.</p>
+          </div>
+          <figure class="panel-screen panel-desktop">
+            <img src="assets/desktop-home.webp" width="1480" height="925" alt="FinampTube desktop Home with four mixes and a grid of song artwork" loading="lazy">
+          </figure>
+        </div>
+        <div class="tour-panel" id="panel-player">
+          <div class="panel-copy">
+            <h3>See the song unfold.</h3>
+            <p>Follow timed lyrics alongside animated cover art. Open full screen for a closer look, or find another track in Suggested songs.</p>
+          </div>
+          <figure class="panel-screen panel-desktop">
+            <img src="assets/desktop-player.webp" width="1480" height="925" alt="Desktop Now Playing with a radial visualizer, current lyric and suggestions" loading="lazy">
+          </figure>
+        </div>
+        <div class="tour-panel" id="panel-queue">
+          <div class="panel-copy">
+            <h3>Keep what’s coming next.</h3>
+            <p>Play a song now and keep the rest of your queue. Use Play next to put one at the front, or drag songs into the order you want.</p>
+          </div>
+          <figure class="panel-screen panel-phone">
+            <img src="assets/queue.webp" width="540" height="1169" alt="Mobile queue showing the current song and reorder handles for upcoming tracks" loading="lazy">
+          </figure>
+        </div>
+        <div class="tour-panel" id="panel-offline">
+          <div class="panel-copy">
+            <h3>Take your playlists offline.</h3>
+            <p>FinampTube can save your playlists automatically. Download a single song from Now Playing or switch to Downloaded songs only on Home and in Suggested songs.</p>
+          </div>
+          <figure class="panel-screen panel-phone">
+            <img src="assets/downloads.webp" width="540" height="1169" alt="Downloads settings with automatic playlist downloads and Wi-Fi only enabled" loading="lazy">
+          </figure>
+        </div>
+        <a class="gallery-link text-link" href="https://github.com/Abdallatif/finamptube/blob/redesign/docs/screenshots.md">See all app screenshots <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="search-section section-pad" id="search" aria-labelledby="search-title">
+      <div class="search-layout wrap">
+        <div class="section-heading">
+          <h2 id="search-title">Find it the way you type it.</h2>
+          <p>Search titles and artists in English, Arabic or Arabizi. Try <bdi>7abibi</bdi> and <bdi lang="ar">حبيبي</bdi> to find the same tracks.</p>
+        </div>
+        <div class="search-demo">
+          <div class="demo-header">
+            <span class="demo-dot" aria-hidden="true"></span>
+            <h3>Sample library</h3>
+          </div>
+          <div class="demo-controls" hidden>
+            <label class="search-field">
+              <span class="search-icon" aria-hidden="true"></span>
+              <span class="sr-only">Search the sample library</span>
+              <input id="demo-query" type="search" value="7abibi" dir="auto" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="examples" aria-label="Example searches">
+              <button type="button" data-query="7abibi">7abibi</button>
+              <button type="button" data-query="حبيبي" lang="ar">حبيبي</button>
+              <button type="button" data-query="Lina Vale">Lina Vale</button>
+            </div>
+          </div>
+          <p class="sr-only" id="result-count" role="status"></p>
+          <ul class="search-results" id="search-results">
+            <li><bdi class="track-title" lang="ar">حبيبي يا ليل</bdi><bdi class="track-artist" lang="ar">يزن كريم</bdi></li>
+            <li><bdi class="track-title" lang="ar">حبيبي</bdi><bdi class="track-artist" lang="ar">نور سليم</bdi></li>
+          </ul>
+          <p id="empty-results" class="empty-results" hidden>No matching songs. Try a title or an artist above.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section section-pad" id="download" aria-labelledby="download-title">
+      <div class="wrap download-layout">
+        <div class="download-copy section-heading">
+          <h2 id="download-title">Get FinampTube.</h2>
+          <p>Connect to a Jellyfin server with music and sign in with your Jellyfin account.</p>
+          <a class="button button-primary" href="https://github.com/Abdallatif/finamptube/actions/workflows/build.yml?query=branch%3Aredesign+is%3Asuccess">Open GitHub builds <span class="arrow" aria-hidden="true">↗</span></a>
+          <p class="build-note">Sign in to GitHub, open a successful build and download the artifact for your device.</p>
+        </div>
+
+        <dl class="platforms">
+          <div><dt>Android</dt><dd>Debug APK <code>finamptube-android-debug</code></dd></div>
+          <div><dt>macOS</dt><dd>Universal DMG for Apple silicon and Intel, macOS 13+ <code>finamptube-macos-universal</code><small>Ad hoc signed. macOS may ask for approval on first launch.</small></dd></div>
+          <div><dt>Windows</dt><dd>Portable ZIP for x64 <code>finamptube-windows-x64</code></dd></div>
+          <div><dt>Linux</dt><dd>Tarballs for x64 and ARM64 <code>finamptube-linux-x64</code><code>finamptube-linux-arm64</code></dd></div>
+          <div><dt>iOS</dt><dd><a href="https://github.com/Abdallatif/finamptube/blob/redesign/CONTRIBUTING.md#apple-platforms">Build with Flutter and Xcode <span aria-hidden="true">↗</span></a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div>
+      <a class="brand" href="./"><img src="assets/finamptube.png" width="32" height="32" alt="">FinampTube</a>
+      <p>An open-source fork of <a href="https://github.com/finamp-app/finamp">Finamp</a>.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/Abdallatif/finamptube">GitHub</a>
+      <a href="https://github.com/Abdallatif/finamptube/blob/redesign/PRIVACY.md">Privacy</a>
+      <a href="https://jellyfin.org/">Jellyfin</a>
+    </nav>
+  </footer>
+</body>
+</html>

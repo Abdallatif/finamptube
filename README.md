@@ -14,7 +14,7 @@
 
 You need a Jellyfin server with music and a user account. FinampTube plays your own files and includes no music or YouTube streams.
 
-[Get a build](#get-a-build) · [See all 12 screenshots](docs/screenshots.md) · [What changed from Finamp](#what-changed-from-finamp) · [Build from source](CONTRIBUTING.md)
+[Website](https://abdallatif.github.io/finamptube/) · [Get a build](#get-a-build) · [See all 12 screenshots](docs/screenshots.md) · [What changed from Finamp](#what-changed-from-finamp) · [Build from source](CONTRIBUTING.md)
 
 ## Find a song and keep the queue
 
