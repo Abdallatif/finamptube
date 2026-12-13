@@ -127,7 +127,7 @@ const _genericArtists = {
 class _Metadata {
   _Metadata(BaseItemDto song) {
     // Compilation credits are only a fallback when performer credits are absent.
-    void addArtists(List<NameIdPair>? items, List<String>? names) {
+    void addArtists(List<NameIdPair>? items, List<String?>? names) {
       for (final pair in items ?? const <NameIdPair>[]) {
         final name = _normalize(pair.name);
         if (_genericArtists.contains(name)) continue;
@@ -143,7 +143,7 @@ class _Metadata {
     }
 
     addArtists(song.artistItems, song.artists);
-    if (artists.isEmpty) addArtists(song.albumArtists, [?song.albumArtist]);
+    if (artists.isEmpty) addArtists(song.albumArtists, [song.albumArtist]);
     for (final genre in song.genreItems ?? const <NameLongIdPair>[]) {
       if (genre.id.raw.isNotEmpty) genreIds.add(genre.id);
       genres.add(_normalize(genre.name));
