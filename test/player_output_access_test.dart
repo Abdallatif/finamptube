@@ -382,7 +382,10 @@ void main() {
         openMenu: false,
         hideBottomActions: false,
         upcoming: BaseItemDto(id: const BaseItemId('queued'), type: 'Audio', name: 'Already queued'),
-        suggested: [BaseItemDto(id: const BaseItemId('suggested'), type: 'Audio', name: 'Try this one')],
+        suggested: [
+          BaseItemDto(id: const BaseItemId('queued'), type: 'Audio', name: 'Already queued'),
+          BaseItemDto(id: const BaseItemId('suggested'), type: 'Audio', name: 'Try this one'),
+        ],
       );
       await tester.tap(find.byTooltip('Full screen'));
       await tester.pumpAndSettle();
@@ -398,6 +401,7 @@ void main() {
       await tester.pumpAndSettle();
       expect((GetIt.instance<QueueService>() as FixtureQueue).commands, [('Try this one', true)]);
       expect(log.routes.map((route) => route.settings.name), ['/', PlayerScreen.routeName]);
+      expect(find.text('Already queued'), findsOneWidget);
       await tester.ensureVisible(find.text('Already queued'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Already queued'));

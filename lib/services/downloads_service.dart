@@ -1377,6 +1377,34 @@ class DownloadsService {
     return parent?.orderedChildren?.contains(childId);
   }
 
+  /// Read only playlist order and track IDs, including metadata-only entries.
+  /// Filtering out unavailable songs here would give them false neighbors.
+  Future<List<List<BaseItemId>>> playlistOrdersContaining(BaseItemId song) async {
+    final orders = await _isar.downloadItems
+        .where()
+        .typeEqualTo(DownloadItemType.collection)
+        .filter()
+        .baseItemTypeEqualTo(BaseItemDtoType.playlist)
+        .orderedChildrenElementEqualTo(DownloadStub.getHash(song.raw, DownloadItemType.track))
+        .orderedChildrenProperty()
+        .findAll();
+    final keys = orders.nonNulls.expand((order) => order).toSet();
+    final ids = <int, BaseItemId>{};
+    for (final batch in keys.toList().slices(500)) {
+      final tracks = await _isar.downloadItems
+          .where()
+          .anyOf<int, dynamic>(batch, (q, key) => q.isarIdEqualTo(key))
+          .idProperty()
+          .findAll();
+      for (final id in tracks) {
+        ids[DownloadStub.getHash(id, DownloadItemType.track)] = BaseItemId(id);
+      }
+    }
+    return [
+      for (final order in orders.nonNulls) [for (final key in order) ids[key] ?? const BaseItemId('')],
+    ];
+  }
+
   // This is for album/playlist screen
   /// Get all tracks in a collection, ordered correctly.  Used to show tracks on
   /// album/playlist screen.  Can return all tracks in the album/playlist or

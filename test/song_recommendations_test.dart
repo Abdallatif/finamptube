@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:audio_service/audio_service.dart';
 import 'package:finamp/models/finamp_models.dart';
 import 'package:finamp/models/jellyfin_models.dart';
 import 'package:finamp/services/downloads_service.dart';
 import 'package:finamp/services/finamp_settings_helper.dart';
 import 'package:finamp/services/finamp_user_helper.dart';
 import 'package:finamp/services/jellyfin_api_helper.dart';
+import 'package:finamp/services/playback_history_service.dart';
 import 'package:finamp/services/song_recommendations.dart';
 import 'package:finamp/services/song_search.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,13 +29,44 @@ BaseItemDto _song(String name, {int plays = 0, bool artist = false, bool genre =
 
 BaseItemDto _playlist(String name) => BaseItemDto(id: BaseItemId(name), name: name, type: "Playlist");
 
+class _History extends Fake implements PlaybackHistoryService {
+  _History(this.history);
+  @override
+  final List<FinampHistoryItem> history;
+}
+
 class _Api extends Fake implements JellyfinApiHelper {
+  Set<BaseItemId> excluded = {};
+  BaseItemDto? detail;
+  @override
+  Future<BaseItemDto> getItemById(BaseItemId itemId) async => detail ?? _song(itemId.raw);
+
   List<BaseItemDto> random = [];
   List<BaseItemDto> popular = [];
   List<BaseItemDto> artist = [];
   List<BaseItemDto> genre = [];
   List<BaseItemDto> favorites = [];
   bool failFavorites = false;
+  bool failMix = false;
+  Completer<List<BaseItemDto>>? pendingMix;
+  List<BaseItemDto> mix = [];
+  List<BaseItemDto> byId = [];
+  final mixRequests = <BaseItemId>[];
+  final byIdReads = <List<BaseItemId>>[];
+
+  @override
+  Future<List<BaseItemDto>?> getInstantMix(BaseItemDto parentItem, {int? limit}) async {
+    mixRequests.add(parentItem.id);
+    if (failMix) throw StateError("Mix unavailable");
+    return pendingMix?.future ?? Future.value(mix);
+  }
+
+  @override
+  Future<PlaylistInfo> getPlaylist(BaseItemId playlistId) async {
+    final tracks = playlists[BaseItemDto(id: playlistId)] ?? [];
+    return PlaylistInfo(itemIds: tracks.map((song) => song.id).toList());
+  }
+
   final playlists = <BaseItemDto, List<BaseItemDto>>{};
   final requests = <({BaseItemDto? parent, String? type, int? limit})>[];
 
@@ -60,6 +93,15 @@ class _Api extends Fake implements JellyfinApiHelper {
     int? limit,
   }) async {
     requests.add((parent: parentItem, type: includeItemTypes, limit: limit));
+    if (itemIds != null) {
+      byIdReads.add(itemIds);
+      expect(libraryFilter, _library.id);
+      return {
+        ...byId,
+        ...mix,
+        ...playlists.values.expand((songs) => songs),
+      }.where((song) => itemIds.contains(song.id) && !excluded.contains(song.id)).toList();
+    }
     if (includeItemTypes == "Playlist") return playlists.keys.toList();
     if (parentItem?.type == "Playlist") return playlists[parentItem];
     if (parentItem?.id == _artistId) return artist;
@@ -134,6 +176,12 @@ class _Downloads extends Fake implements DownloadsService {
   }) async => playlists.keys
       .map((playlist) => DownloadStub.fromItem(type: DownloadItemType.collection, item: playlist))
       .toList();
+
+  @override
+  Future<List<List<BaseItemId>>> playlistOrdersContaining(BaseItemId song) async => [
+    for (final playlist in playlists.values)
+      if (playlist.any((item) => item.id == song)) playlist.map((item) => item.id).toList(),
+  ];
 
   @override
   Future<List<BaseItemDto>> getCollectionTracks(
@@ -258,7 +306,7 @@ void main() {
     final api = _Api()
       ..artist = [current, allSignals, sameArtist]
       ..genre = [current, allSignals, sameGenre]
-      ..playlists[_playlist("matching")] = [current, allSignals, samePlaylist, samePlaylist]
+      ..playlists[_playlist("matching")..childCount = 4] = [current, allSignals, samePlaylist, samePlaylist]
       ..playlists[_playlist("unrelated")] = [unrelated];
     GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
 
@@ -267,15 +315,147 @@ void main() {
     expect(songs, [allSignals, sameArtist, samePlaylist, sameGenre]);
   });
 
-  test("Related falls back to unique random songs when the selected song has no matches", () async {
-    final current = _song("current");
-    final other = _song("other");
-    final api = _Api()..random = [current, other, other];
+  test("Resolves thin queue metadata before finding artist and genre matches", () async {
+    final artist = _song("artist", artist: true);
+    final genre = _song("genre", genre: true);
+    final api = _Api()
+      ..detail = _song("current", artist: true, genre: true)
+      ..artist = [artist]
+      ..genre = [genre];
     GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    final container = await _container();
+    expect(await container.read(relatedSongsProvider(_song("current")).future), [artist, genre]);
+  });
 
+  test("Fetches a learned follow-up even when absent from artist, genre and server mix results", () async {
+    final current = _song("current", artist: true);
+    final followUp = _song("played next");
+    final artist = _song("same artist", artist: true);
+    final start = DateTime.utc(2026);
+    FinampHistoryItem play(BaseItemDto song, int minute) => FinampHistoryItem(
+      item: FinampQueueItem(
+        source: QueueItemSource.fromBaseItem(song),
+        item: MediaItem(
+          id: "queue-$minute",
+          title: song.name!,
+          duration: const Duration(minutes: 3),
+          extras: {"itemJson": song.toJson()},
+        ),
+      ),
+      startTime: start.add(Duration(minutes: minute)),
+      endTime: start.add(Duration(minutes: minute + 3)),
+    );
+    final history = _History([
+      play(current, 0),
+      play(followUp, 3),
+      play(current, 12),
+      play(followUp, 15),
+      play(current, 57)..endTime = null,
+    ]);
+    final api = _Api()
+      ..artist = [artist]
+      ..byId = [followUp];
+    GetIt.instance.registerSingleton<PlaybackHistoryService>(history);
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    final container = await _container();
+    expect(await container.read(relatedSongsProvider(current).future), [followUp, artist]);
+    expect(api.byIdReads.single, [followUp.id]);
+  });
+
+  test("Drops a mix entry that cannot be resolved in the active library", () async {
+    final local = _song("available");
+    final excluded = _song("some other library");
+    final api = _Api()
+      ..mix = [excluded, local]
+      ..excluded = {excluded.id};
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    final container = await _container();
+    expect(await container.read(relatedSongsProvider(_song("current")).future), [local]);
+  });
+
+  test("An empty match stays empty instead of passing off random songs as related", () async {
+    final api = _Api()..random = [_song("not related", plays: 100)];
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    final container = await _container();
+    expect(await container.read(relatedSongsProvider(_song("current")).future), isEmpty);
+    expect(api.requests.where((request) => request.parent == _library), isEmpty);
+  });
+
+  test("Instant Mix gives sparse songs an ordered fallback and never repeats the seed", () async {
+    final current = _song("current");
+    final first = _song("first");
+    final second = _song("second");
+    final api = _Api()..mix = [current, first, first, second];
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    final container = await _container();
+    expect(await container.read(relatedSongsProvider(current).future), [first, second]);
+    expect(api.mixRequests, [current.id]);
+    expect(api.byIdReads.single, unorderedEquals([first.id, second.id]));
+  });
+
+  test("An unavailable Instant Mix does not hide a matching performer", () async {
+    final current = _song("current", artist: true);
+    final other = _song("artist song", artist: true);
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(
+      _Api()
+        ..failMix = true
+        ..artist = [other],
+    );
     final container = await _container();
     expect(await container.read(relatedSongsProvider(current).future), [other]);
-    expect(api.requests.where((request) => request.parent == _library), hasLength(1));
+  });
+
+  test("Online suggestions use synced playlist order beyond the old playlist and track cutoffs", () async {
+    final current = _song("current", artist: true);
+    final next = _song("next");
+    final sameArtist = _song("other artist track", artist: true);
+    final previous = _song("previous");
+    final downloads = _Downloads([]);
+    for (var i = 0; i < 10; i++) {
+      downloads.playlists[_playlist("unrelated-$i")] = [_song("skip-$i")];
+    }
+    final longPlaylist = [...List.generate(130, (i) => _song("distant-$i")), previous, current, next];
+    downloads.playlists[_playlist("concert")] = longPlaylist;
+    final api = _Api()
+      ..byId = longPlaylist
+      ..artist = [sameArtist];
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    GetIt.instance.registerSingleton<DownloadsService>(downloads);
+    final container = await _container();
+    final result = await container.read(relatedSongsProvider(current).future);
+    expect(result.take(3), [next, sameArtist, previous]);
+    expect(result, hasLength(24));
+    expect(api.byIdReads.single, hasLength(80));
+    expect(api.requests.where((request) => request.type == "Playlist"), isEmpty);
+    expect(downloads.trackReads, 0);
+  });
+
+  test("An unsynced long playlist uses ordered IDs without walking every server page", () async {
+    final current = _song("current");
+    final next = _song("next");
+    final playlist = _playlist("server")..childCount = 102;
+    final api = _Api()..playlists[playlist] = [...List.generate(100, (i) => _song("distant-$i")), current, next];
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    final container = await _container();
+    final result = await container.read(relatedSongsProvider(current).future);
+    expect(result.first, next);
+    expect(api.requests.where((request) => request.parent == playlist), isEmpty);
+    expect(api.byIdReads.single, hasLength(80));
+  });
+
+  test("Downloaded-only scoring keeps the original distance around an unavailable song", () async {
+    final current = _song("current", artist: true);
+    final nextPlayable = _song("after missing track");
+    final sameArtist = _song("same artist", artist: true);
+    final downloads = _Downloads([sameArtist, nextPlayable])
+      ..playlists[_playlist("ordered")] = [current, _song("missing"), nextPlayable];
+    final api = _Api()..mix = [_song("remote")];
+    GetIt.instance.registerSingleton<DownloadsService>(downloads);
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    final container = await _container(downloadedOnly: true);
+    expect(await container.read(relatedSongsProvider(current).future), [sameArtist, nextPlayable]);
+    expect(api.requests, isEmpty);
+    expect(api.mixRequests, isEmpty);
   });
 
   test("Offline search finds downloaded Arabic titles even without a current library", () async {
@@ -348,6 +528,31 @@ void main() {
       expect(api.requests, isEmpty);
     },
   );
+
+  test("Switching to downloaded-only drops pending server results before fetching any more tracks", () async {
+    final current = _song("playing", artist: true);
+    final local = _song("local", artist: true);
+    final pending = Completer<List<BaseItemDto>>();
+    final api = _Api()..pendingMix = pending;
+    final settings = StreamController<FinampSettings>(sync: true);
+    addTearDown(settings.close);
+    settings.add(_settings());
+    GetIt.instance.registerSingleton<JellyfinApiHelper>(api);
+    GetIt.instance.registerSingleton<DownloadsService>(_Downloads([local]));
+    final container = await _container(settingsChanges: settings.stream);
+    final provider = relatedSongsProvider(current);
+    container.listen(provider, (_, _) {});
+    await container.pump();
+    expect(api.mixRequests, [current.id]);
+    settings.add(_settings(downloadedOnly: true));
+    await container.pump();
+    expect(await container.read(provider.future), [local]);
+
+    pending.complete([_song("late server response")]);
+    await container.pump();
+    expect(api.byIdReads, isEmpty);
+    expect(await container.read(provider.future), [local]);
+  });
 
   test("Changing the downloaded recommendation setting updates active Home and related results", () async {
     final current = _song("current", artist: true);

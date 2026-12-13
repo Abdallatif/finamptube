@@ -263,7 +263,9 @@ class JellyfinApiHelper {
       List<BaseItemDto> output = [];
       // Limit itemIds per request to 200.  Execute up to 10 requests in parallel.
       for (final slice in itemIds!.slices(2000)) {
-        final futures = slice.slices(200).map((subSlice) => _fetchGetItemsResponse(itemIds: subSlice, fields: fields));
+        final futures = slice
+            .slices(200)
+            .map((subSlice) => _fetchGetItemsResponse(itemIds: subSlice, fields: fields, libraryFilter: libraryFilter));
         final results = await Future.wait(futures);
         for (var subSliceResult in results) {
           output.addAll(subSliceResult.items ?? []);
@@ -518,7 +520,7 @@ class JellyfinApiHelper {
         // that.
         response = await api.getItems(
           userId: currentUserId,
-          parentId: parentItem?.id,
+          parentId: parentItem?.id ?? (itemIds == null ? null : libraryFilter),
           includeItemTypes: includeItemTypes,
           recursive: recursive,
           sortBy: sortBy,

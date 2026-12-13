@@ -59,7 +59,9 @@ The fork keeps Finamp’s offline downloads, gapless playback, ReplayGain, trans
 
 **For you** rotates through favorites, frequently played songs, playlists and random picks. **From playlists** takes turns picking songs from sampled playlists. Refresh Home for another selection.
 
-Related songs use artist, genre and shared playlist matches. The app samples up to eight playlists to keep requests manageable. The visualizer follows playback time and lyric cues. Untimed lyrics advance in pairs, and instrumental tracks keep the artwork centered.
+**Suggested songs** gives priority to playlist neighbors and songs you’ve played after this track during the current session. FinampTube also considers artists, genres, tags and Jellyfin’s Instant Mix. Songs you just heard move down the list.
+
+The visualizer follows playback time and lyric cues. Untimed lyrics advance in pairs, and instrumental tracks keep the artwork centered.
 
 [Browse the desktop feed](images/screenshots/desktop-home.png) · [View Tracks, Playlists, Settings and more](docs/screenshots.md)
 

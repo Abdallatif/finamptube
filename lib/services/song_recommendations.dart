@@ -10,7 +10,10 @@ import 'downloads_service.dart';
 import 'finamp_settings_helper.dart';
 import 'finamp_user_helper.dart';
 import 'jellyfin_api_helper.dart';
+import 'playback_history_service.dart';
 import 'queue_service.dart';
+import 'related_song_ranking.dart';
+import 'song_transitions.dart';
 
 enum SongMix { forYou, mostPlayed, playlists, random }
 
@@ -59,35 +62,7 @@ final relatedSongsProvider = FutureProvider.autoDispose.family<List<BaseItemDto>
   final library = _watchLibrary(ref);
   if (library == null) return [];
 
-  final playlists = library.playlistTracks(containing: track.id);
-  final tracks = await library.relatedTracks(track);
-  final sharedPlaylists = <BaseItemId, int>{};
-  final playlistTracks = await playlists;
-  for (final playlist in playlistTracks) {
-    for (final song in playlist) {
-      sharedPlaylists.update(song.id, (count) => count + 1, ifAbsent: () => 1);
-    }
-  }
-
-  final artists = _artistKeys(track).toSet();
-  final genres = _genreKeys(track).toSet();
-  final seen = {track.id};
-  final ranked = <(BaseItemDto, int)>[];
-  for (final song in tracks.followedBy(playlistTracks.expand((playlist) => playlist))) {
-    if (!_isSong(song) || !seen.add(song.id)) continue;
-    final sameArtist = _artistKeys(song).any(artists.contains);
-    final sameGenre = _genreKeys(song).any(genres.contains);
-    final count = sharedPlaylists[song.id] ?? 0;
-    final score = (sameArtist ? 8 : 0) + (sameGenre ? 4 : 0) + count * 5;
-    if (score > 0) ranked.add((song, score));
-  }
-  ranked.shuffle(library.random);
-  ranked.sort((left, right) => right.$2.compareTo(left.$2));
-  if (ranked.isEmpty) {
-    final fallback = await library.randomTracks();
-    return library.finish(fallback.where((song) => song.id != track.id));
-  }
-  return library.finish(ranked.map((entry) => entry.$1));
+  return library.relatedSongs(track);
 });
 
 Future<void> playSongNow(BaseItemDto track) => GetIt.instance<QueueService>().playSingleSong(track, immediately: true);
@@ -107,6 +82,7 @@ _SongLibrary? _watchLibrary(Ref ref) {
     downloadedOnly: downloadedOnly,
     includeUnknownLibrary: includeUnknownLibrary,
   );
+  ref.onDispose(() => library._cancelled = true);
   if (downloadedOnly) watchPlayableTracks(ref, library._downloads);
   return library;
 }
@@ -120,12 +96,15 @@ class _SongLibrary {
   final bool includeUnknownLibrary;
   final random = Random();
   (Object, StackTrace)? _failure;
+  bool _cancelled = false;
   late final _api = GetIt.instance<JellyfinApiHelper>();
   late final _downloads = GetIt.instance<DownloadsService>();
   late final _downloadedTracks = _loadDownloadedTracks();
   late final _randomTracks = _loadRandomTracks();
 
   Future<List<T>> _read<T>(Future<List<T>?> Function() read) async {
+    // A track, account or offline-mode change can invalidate a pending lookup.
+    if (_cancelled) return [];
     try {
       return await read() ?? [];
     } catch (error, stack) {
@@ -192,21 +171,90 @@ class _SongLibrary {
     return _shuffledSample(played.take(_trackPoolLimit), _trackPoolLimit);
   }
 
-  Future<List<BaseItemDto>> relatedTracks(BaseItemDto track) async {
-    if (downloadedOnly) return _downloadedTracks;
+  Future<List<BaseItemDto>> relatedSongs(BaseItemDto track) async {
+    final history = GetIt.instance.isRegistered<PlaybackHistoryService>()
+        ? GetIt.instance<PlaybackHistoryService>().history
+        : const <FinampHistoryItem>[];
+    final transitions = songTransitions(track.id, history);
+    final orders = _playlistOrders(track.id);
+    final instantMix = downloadedOnly
+        ? Future.value(<BaseItemDto>[])
+        : _read(() => _api.getInstantMix(track, limit: _playlistPageSize));
+    // Tracks opened from a mix or an older queue may lack credits and genres.
+    final seed = await _resolveSeed(track);
+    final tracks = downloadedOnly ? _downloadedTracks : _relatedTracks(seed);
+    final playlists = playlistAffinity(track.id, await orders);
+    final mix = await instantMix;
+    final pool = await tracks;
+    if (_cancelled) return [];
 
+    if (!downloadedOnly) {
+      // Get the actual songs by ID, even when they did not make a top artist
+      // or genre page. One bounded request also fills sparse Instant Mix DTOs.
+      final neighbors = playlists.keys.toList()..sort((a, b) => playlists[b]!.compareTo(playlists[a]!));
+      final missing = {
+        ...transitions.following.keys,
+        ...neighbors.take(_relatedPlaylistPageSize),
+        for (final song in mix) song.id,
+      }..removeAll([track.id, for (final song in pool) song.id]);
+      if (missing.isNotEmpty) {
+        final songs = await _read(
+          () => _api.getItems(libraryFilter: viewId, includeItemTypes: "Audio", itemIds: missing.take(160).toList()),
+        );
+        pool.addAll(songs);
+      }
+    }
+
+    final ranked = rankRelatedSongs(
+      current: seed,
+      candidates: pool,
+      playlists: playlists,
+      following: transitions.following,
+      recent: transitions.recent,
+      instantMix: mix,
+      limit: _resultLimit,
+    );
+    return finish(ranked);
+  }
+
+  Future<BaseItemDto> _resolveSeed(BaseItemDto track) async {
+    if ((track.artistItems?.isNotEmpty ?? false) || (track.genreItems?.isNotEmpty ?? false)) return track;
+    if (downloadedOnly) {
+      return (await _downloadedTracks).where((song) => song.id == track.id).firstOrNull ?? track;
+    }
+    try {
+      final full = await _api.getItemById(track.id);
+      if (_isSong(full) && full.id == track.id) return full;
+    } catch (error) {
+      _logger.fine("Using the queue's song metadata", error);
+    }
+    return track;
+  }
+
+  Future<List<BaseItemDto>> _relatedTracks(BaseItemDto track) async {
     final artistIds = track.artistItems?.where((artist) => artist.id.raw.isNotEmpty).toList() ?? [];
     final albumArtistIds = track.albumArtists?.where((artist) => artist.id.raw.isNotEmpty).toList() ?? [];
-    final genreIds = track.genreItems?.where((genre) => genre.id.raw.isNotEmpty).toList() ?? [];
+    final genreIds = track.genreItems?.where((genre) => genre.id.raw.isNotEmpty) ?? [];
+    final artistName = track.artists?.firstOrNull ?? track.artistItems?.firstOrNull?.name ?? track.albumArtist;
     final requests = <Future<List<BaseItemDto>>>[
       for (final artist in (artistIds.isEmpty ? albumArtistIds : artistIds).take(2))
         _read(
           () => _api.getItems(
             parentItem: BaseItemDto(id: artist.id, name: artist.name, type: "MusicArtist"),
-            libraryFilter: view?.id,
+            libraryFilter: viewId,
             includeItemTypes: "Audio",
             artistType: artistIds.isEmpty ? ArtistType.albumArtist : ArtistType.artist,
-            sortBy: "Random",
+            sortBy: "PlayCount",
+            sortOrder: "Descending",
+            limit: _playlistPageSize,
+          ),
+        ),
+      if (artistIds.isEmpty && artistName != null && artistName.trim().isNotEmpty)
+        _read(
+          () => _api.getItems(
+            parentItem: view,
+            includeItemTypes: "Audio",
+            searchTerm: artistName,
             limit: _playlistPageSize,
           ),
         ),
@@ -216,52 +264,84 @@ class _SongLibrary {
             parentItem: view,
             includeItemTypes: "Audio",
             genreFilter: genre.id,
-            sortBy: "Random",
+            sortBy: "PlayCount",
+            sortOrder: "Descending",
             limit: _playlistPageSize,
           ),
         ),
-      // Older or incomplete metadata can have artist and genre names without IDs.
-      if ((artistIds.isEmpty && albumArtistIds.isEmpty) || genreIds.isEmpty) randomTracks(),
     ];
     return (await Future.wait(requests)).expand((tracks) => tracks).toList();
   }
 
-  Future<List<List<BaseItemDto>>> playlistTracks({BaseItemId? containing}) async {
+  Future<List<List<BaseItemId>>> _playlistOrders(BaseItemId seed) async {
+    if (GetIt.instance.isRegistered<DownloadsService>()) {
+      final local = await _read(() => _downloads.playlistOrdersContaining(seed));
+      if (local.isNotEmpty || downloadedOnly || _cancelled) return local;
+    }
+
+    // Sync may still be running or disabled. Prioritize the queue's source
+    // even when it is older than the most recently created playlists.
+    final current = GetIt.instance.isRegistered<QueueService>()
+        ? GetIt.instance<QueueService>().getCurrentTrack()
+        : null;
+    final source = current?.source;
+    final playlists = <BaseItemDto>{
+      if (source?.type == QueueItemSourceType.playlist && current?.baseItemId == seed)
+        BaseItemDto(id: BaseItemId(source!.id), type: "Playlist", childCount: source.item?.childCount),
+      ...await _read(
+        () => _api.getItems(
+          includeItemTypes: "Playlist",
+          sortBy: "DateCreated",
+          sortOrder: "Descending",
+          limit: _playlistLimit,
+        ),
+      ),
+    };
+    if (_cancelled) return [];
+    return Future.wait(
+      playlists.take(_playlistLimit).map((playlist) async {
+        // Long playlists expose ordered IDs without paging through their audio metadata.
+        if (playlist.childCount == null || playlist.childCount! > _relatedPlaylistPageSize) {
+          try {
+            final ids = (await _api.getPlaylist(playlist.id)).itemIds;
+            if (ids != null && ids.isNotEmpty) return ids;
+          } catch (error) {
+            _logger.fine("Playlist IDs unavailable, trying playlist items", error);
+          }
+        }
+        final songs = await _read(
+          () => _api.getItems(parentItem: playlist, includeItemTypes: "Audio", limit: _relatedPlaylistPageSize),
+        );
+        return songs.map((song) => song.id).toList();
+      }),
+    );
+  }
+
+  Future<List<List<BaseItemDto>>> playlistTracks() async {
     final playlists = downloadedOnly
         ? (await _read(
             () => _downloads.getAllCollections(includeItemTypes: [BaseItemDtoType.playlist]),
           )).map((download) => download.baseItem).nonNulls.toList()
-        : await _read(
-            () => _api.getItems(
-              includeItemTypes: "Playlist",
-              sortBy: containing == null ? "Random" : "DateCreated",
-              sortOrder: containing == null ? null : "Descending",
-              limit: _playlistLimit,
-            ),
-          );
+        : await _read(() => _api.getItems(includeItemTypes: "Playlist", sortBy: "Random", limit: _playlistLimit));
     if (playlists.isEmpty) return [];
-    if (downloadedOnly && containing == null) playlists.shuffle(random);
+    if (downloadedOnly) playlists.shuffle(random);
     // The track catalog applies the active library filter, including for cross-library playlists.
     final eligibleTracks = downloadedOnly ? {for (final track in await _downloadedTracks) track.id: track} : null;
     if (eligibleTracks?.isEmpty ?? false) return [];
 
     return Future.wait(
       playlists.take(_playlistLimit).map((playlist) async {
-        final pageSize = containing == null ? _playlistPageSize : _relatedPlaylistPageSize;
+        const pageSize = _playlistPageSize;
         final tracks = downloadedOnly
-            // The current song can be a remote track in a locally known playlist.
-            ? await _read(() => _downloads.getCollectionTracks(playlist, playable: containing == null))
+            ? await _read(() => _downloads.getCollectionTracks(playlist))
             : await _read(
                 () => _api.getItems(
                   parentItem: playlist,
                   includeItemTypes: "Audio",
-                  startIndex: containing == null
-                      ? random.nextInt(max(1, (playlist.childCount ?? 0) - pageSize + 1))
-                      : 0,
+                  startIndex: random.nextInt(max(1, (playlist.childCount ?? 0) - pageSize + 1)),
                   limit: pageSize,
                 ),
               );
-        if (containing != null && !tracks.any((song) => song.id == containing)) return <BaseItemDto>[];
         final eligible = eligibleTracks == null ? tracks : tracks.map((track) => eligibleTracks[track.id]).nonNulls;
         return _shuffledSample(_uniqueSongs(eligible), pageSize);
       }),
@@ -317,24 +397,3 @@ Iterable<BaseItemDto> _roundRobin(Iterable<Iterable<BaseItemDto>> groups) sync* 
     }
   }
 }
-
-Iterable<String> _artistKeys(BaseItemDto track) => [
-  for (final artist in [...?track.artistItems, ...?track.albumArtists])
-    if (artist.id.raw.isNotEmpty) "id:${artist.id.raw}",
-  ..._nameKeys([
-    ...?track.artists,
-    track.albumArtist,
-    for (final artist in [...?track.artistItems, ...?track.albumArtists]) artist.name,
-  ]),
-];
-
-Iterable<String> _genreKeys(BaseItemDto track) => [
-  for (final genre in track.genreItems ?? const <NameLongIdPair>[])
-    if (genre.id.raw.isNotEmpty) "id:${genre.id.raw}",
-  ..._nameKeys([...?track.genres, for (final genre in track.genreItems ?? const <NameLongIdPair>[]) genre.name]),
-];
-
-Iterable<String> _nameKeys(Iterable<String?> names) => names.nonNulls
-    .map((name) => name.trim().toLowerCase())
-    .where((name) => name.isNotEmpty)
-    .map((name) => "name:$name");

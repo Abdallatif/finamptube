@@ -527,6 +527,12 @@ class _SuggestedSongs extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = relatedSongsProvider(track);
     final suggestions = ref.watch(provider);
+    // Queue edits should update the list without fetching suggestions again.
+    final queue = ref.watch(QueueService.queueProvider);
+    final upcoming = {
+      ...?queue?.nextUp.map((entry) => entry.baseItemId),
+      ...?queue?.queue.take(3).map((entry) => entry.baseItemId),
+    };
     return SliverMainAxisGroup(
       slivers: [
         const SliverToBoxAdapter(child: _UpNext()),
@@ -553,7 +559,8 @@ class _SuggestedSongs extends ConsumerWidget {
           error: (_, _) => SliverToBoxAdapter(
             child: SongFeedMessage(message: context.l10n.errorLoadingItems, retry: () => ref.invalidate(provider)),
           ),
-          data: (tracks) {
+          data: (songs) {
+            final tracks = songs.where((song) => !upcoming.contains(song.id)).toList();
             if (tracks.isEmpty) {
               return SliverToBoxAdapter(child: SongFeedMessage(message: context.l10n.songFeedEmptyRelated));
             }
